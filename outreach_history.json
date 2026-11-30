@@ -2083,7 +2083,20 @@
     "urn:li:activity:7532384722887483392",
     "urn:li:activity:7532337714793267200",
     "urn:li:activity:7533022019357954048",
-    "urn:li:activity:7533021707260059649"
+    "urn:li:activity:7533021707260059649",
+    "urn:li:activity:7533066917402537984",
+    "urn:li:activity:7533060644422668288",
+    "urn:li:activity:7533060220944785408",
+    "urn:li:activity:7533057941281792001",
+    "urn:li:activity:7533055676563181569",
+    "urn:li:activity:7533054708064681985",
+    "urn:li:activity:7533043315575844864",
+    "urn:li:activity:7533043354608070656",
+    "urn:li:activity:7533043424711569408",
+    "urn:li:activity:7533043268654198784",
+    "urn:li:activity:7533037631606079488",
+    "urn:li:activity:7533030776578273282",
+    "urn:li:activity:7533028284930883584"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3243,7 +3256,10 @@
     "hr@herleads.com",
     "recruitment@junzo.my",
     "petercmwong@gmail.com",
-    "Nitish@Spruceinfotech.com"
+    "Nitish@Spruceinfotech.com",
+    "hr@talentmeshsolutions.com",
+    "Sujatha@compugra.com",
+    "hr@oouraa.com"
   ],
   "contacted_details": [
     {
@@ -25277,6 +25293,136 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-11-30T10:12:25.633873"
+    },
+    {
+      "urn": "urn:li:activity:7533066917402537984",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533066917402537984",
+      "email": "hr@talentmeshsolutions.com",
+      "thread_id": "1a22b5ba8d623007",
+      "message_id": "1a22b5ba8d623007",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:17.685921"
+    },
+    {
+      "urn": "urn:li:activity:7533060644422668288",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533060644422668288",
+      "email": "Sujatha@compugra.com",
+      "thread_id": "1a22b5bb3ae94cc3",
+      "message_id": "1a22b5bb3ae94cc3",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:20.116870"
+    },
+    {
+      "urn": "urn:li:activity:7533060220944785408",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533060220944785408",
+      "email": "Sujatha@compugra.com",
+      "thread_id": "1a22b5bbc4ab56e3",
+      "message_id": "1a22b5bbc4ab56e3",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:22.397398"
+    },
+    {
+      "urn": "urn:li:activity:7533057941281792001",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533057941281792001",
+      "email": "globaltalent607@gmail.com",
+      "thread_id": "1a22b5bc44bdfc39",
+      "message_id": "1a22b5bc44bdfc39",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:24.778915"
+    },
+    {
+      "urn": "urn:li:activity:7533055676563181569",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533055676563181569",
+      "email": "archanaa.srivastav@vitimcloud.com",
+      "thread_id": "1a22b5bcf2803808",
+      "message_id": "1a22b5bcf2803808",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:27.159324"
+    },
+    {
+      "urn": "urn:li:activity:7533054708064681985",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533054708064681985",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a22b5bd75d6b479",
+      "message_id": "1a22b5bd75d6b479",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:29.542702"
+    },
+    {
+      "urn": "urn:li:activity:7533043315575844864",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533043315575844864",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a22b5be07a84c2c",
+      "message_id": "1a22b5be07a84c2c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:31.779290"
+    },
+    {
+      "urn": "urn:li:activity:7533043354608070656",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533043354608070656",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a22b5be893275fa",
+      "message_id": "1a22b5be893275fa",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:34.250978"
+    },
+    {
+      "urn": "urn:li:activity:7533043424711569408",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533043424711569408",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a22b5bf2e844566",
+      "message_id": "1a22b5bf2e844566",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:36.684305"
+    },
+    {
+      "urn": "urn:li:activity:7533043268654198784",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533043268654198784",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a22b5bfce1d6b4e",
+      "message_id": "1a22b5bfce1d6b4e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:39.050662"
+    },
+    {
+      "urn": "urn:li:activity:7533037631606079488",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533037631606079488",
+      "email": "hr@oouraa.com",
+      "thread_id": "1a22b5c07ba78ad4",
+      "message_id": "1a22b5c07ba78ad4",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:41.552805"
+    },
+    {
+      "urn": "urn:li:activity:7533030776578273282",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533030776578273282",
+      "email": "Khalil@weradioactive.com",
+      "thread_id": "1a22b5c19a0d916e",
+      "message_id": "1a22b5c19a0d916e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:46.196682"
+    },
+    {
+      "urn": "urn:li:activity:7533028284930883584",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533028284930883584",
+      "email": "recruitment@arkavanta.com",
+      "thread_id": "1a22b5c21177ac71",
+      "message_id": "1a22b5c21177ac71",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T12:59:48.615196"
     }
   ]
 }
