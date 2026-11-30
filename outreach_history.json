@@ -2096,7 +2096,12 @@
     "urn:li:activity:7533043268654198784",
     "urn:li:activity:7533037631606079488",
     "urn:li:activity:7533030776578273282",
-    "urn:li:activity:7533028284930883584"
+    "urn:li:activity:7533028284930883584",
+    "urn:li:activity:7533091396426272768",
+    "urn:li:activity:7533075454912765952",
+    "urn:li:activity:7533068396889018368",
+    "urn:li:activity:7533068122241626112",
+    "urn:li:activity:7533068216995045376"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -25423,6 +25428,56 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-11-30T12:59:48.615196"
+    },
+    {
+      "urn": "urn:li:activity:7533091396426272768",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533091396426272768",
+      "email": "info@higherup.in",
+      "thread_id": "1a22be391d11de79",
+      "message_id": "1a22be391d11de79",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T15:27:44.651341"
+    },
+    {
+      "urn": "urn:li:activity:7533075454912765952",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533075454912765952",
+      "email": "siddhartha.pal@msrscorp.com",
+      "thread_id": "1a22be39ab0c4709",
+      "message_id": "1a22be39ab0c4709",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T15:27:46.870105"
+    },
+    {
+      "urn": "urn:li:activity:7533068396889018368",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533068396889018368",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a22be3a5698aaae",
+      "message_id": "1a22be3a5698aaae",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T15:27:49.434949"
+    },
+    {
+      "urn": "urn:li:activity:7533068122241626112",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533068122241626112",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a22be3ad96d159e",
+      "message_id": "1a22be3ad96d159e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T15:27:52.224826"
+    },
+    {
+      "urn": "urn:li:activity:7533068216995045376",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533068216995045376",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a22be3b92ba5a13",
+      "message_id": "1a22be3b92ba5a13",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-11-30T15:27:54.497438"
     }
   ]
 }
