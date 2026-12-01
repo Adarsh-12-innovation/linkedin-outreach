@@ -2112,7 +2112,9 @@
     "urn:li:activity:7533111467836051456",
     "urn:li:activity:7533106660870057984",
     "urn:li:activity:7533100066815926272",
-    "urn:li:activity:7533092545342451713"
+    "urn:li:activity:7533092545342451713",
+    "urn:li:activity:7533305827760254976",
+    "urn:li:activity:7533280354905014272"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3278,7 +3280,9 @@
     "hr@oouraa.com",
     "anjali@secureminds.pro",
     "shivansh.t@amritconsultancy.com",
-    "alok.s@amritconsultancy.com"
+    "alok.s@amritconsultancy.com",
+    "deepakn@arborteksys.com",
+    "Melissa.gant@bluebixinc.com"
   ],
   "contacted_details": [
     {
@@ -25602,6 +25606,26 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-11-30T21:21:19.278949"
+    },
+    {
+      "urn": "urn:li:activity:7533305827760254976",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533305827760254976",
+      "email": "deepakn@arborteksys.com",
+      "thread_id": "1a22fd45b2e7d540",
+      "message_id": "1a22fd45b2e7d540",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T09:49:36.825151"
+    },
+    {
+      "urn": "urn:li:activity:7533280354905014272",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533280354905014272",
+      "email": "Melissa.gant@bluebixinc.com",
+      "thread_id": "1a22fd46a2910006",
+      "message_id": "1a22fd46a2910006",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T09:49:41.175868"
     }
   ]
 }
