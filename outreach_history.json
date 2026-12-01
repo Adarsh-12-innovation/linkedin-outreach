@@ -2118,7 +2118,13 @@
     "urn:li:activity:7533419277979119616",
     "urn:li:activity:7533409213738536960",
     "urn:li:activity:7533405244471324672",
-    "urn:li:activity:7533400048471117824"
+    "urn:li:activity:7533400048471117824",
+    "urn:li:activity:7533449426309386241",
+    "urn:li:activity:7533437697005203456",
+    "urn:li:activity:7533428893106663424",
+    "urn:li:activity:7533425917067411456",
+    "urn:li:activity:7533425646069469185",
+    "urn:li:activity:7533416684875837440"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3288,7 +3294,9 @@
     "deepakn@arborteksys.com",
     "Melissa.gant@bluebixinc.com",
     "Vivek.pradhan@ansrsource.com",
-    "remya-saras@dyneits.com"
+    "remya-saras@dyneits.com",
+    "Charan@icsglobalsoft.com",
+    "ankit@net2source.ae"
   ],
   "contacted_details": [
     {
@@ -25672,6 +25680,66 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-01T12:40:25.925328"
+    },
+    {
+      "urn": "urn:li:activity:7533449426309386241",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533449426309386241",
+      "email": "yashika.jain@rayosys.com",
+      "thread_id": "1a230d99d7628ed2",
+      "message_id": "1a230d99d7628ed2",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T14:34:58.776155"
+    },
+    {
+      "urn": "urn:li:activity:7533437697005203456",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533437697005203456",
+      "email": "Charan@icsglobalsoft.com",
+      "thread_id": "1a230d9a6bb5ee71",
+      "message_id": "1a230d9a6bb5ee71",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T14:35:01.050055"
+    },
+    {
+      "urn": "urn:li:activity:7533428893106663424",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533428893106663424",
+      "email": "geethika@icsglobalsoft.com",
+      "thread_id": "1a230d9aebfb75b2",
+      "message_id": "1a230d9aebfb75b2",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T14:35:03.335684"
+    },
+    {
+      "urn": "urn:li:activity:7533425917067411456",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533425917067411456",
+      "email": "upendrareddy@sidramtech.com",
+      "thread_id": "1a230d9b63360e1b",
+      "message_id": "1a230d9b63360e1b",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T14:35:05.674324"
+    },
+    {
+      "urn": "urn:li:activity:7533425646069469185",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533425646069469185",
+      "email": "upendrareddy@sidramtech.com",
+      "thread_id": "1a230d9c050085c5",
+      "message_id": "1a230d9c050085c5",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T14:35:07.927952"
+    },
+    {
+      "urn": "urn:li:activity:7533416684875837440",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533416684875837440",
+      "email": "ankit@net2source.ae",
+      "thread_id": "1a230d9c9cca1beb",
+      "message_id": "1a230d9c9cca1beb",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T14:35:10.112612"
     }
   ]
 }
