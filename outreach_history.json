@@ -2124,7 +2124,11 @@
     "urn:li:activity:7533428893106663424",
     "urn:li:activity:7533425917067411456",
     "urn:li:activity:7533425646069469185",
-    "urn:li:activity:7533416684875837440"
+    "urn:li:activity:7533416684875837440",
+    "urn:li:activity:7533484332821233664",
+    "urn:li:activity:7533481877374984192",
+    "urn:li:activity:7533476698517016576",
+    "urn:li:activity:7533463084036931584"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3296,7 +3300,8 @@
     "Vivek.pradhan@ansrsource.com",
     "remya-saras@dyneits.com",
     "Charan@icsglobalsoft.com",
-    "ankit@net2source.ae"
+    "ankit@net2source.ae",
+    "recruitindia29@gmail.com"
   ],
   "contacted_details": [
     {
@@ -25317,9 +25322,10 @@
       "email": "recruitment@arkavanta.com",
       "thread_id": "1a22ac2d18682c15",
       "message_id": "1a22ac2d18682c15",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T10:12:20.699494"
+      "timestamp": "2026-11-30T10:12:20.699494",
+      "followup_timestamp": "2026-12-01T16:51:22.158771"
     },
     {
       "urn": "urn:li:activity:7533021707260059649",
@@ -25327,9 +25333,10 @@
       "email": "Nitish@Spruceinfotech.com",
       "thread_id": "1a22ac2e3c92f4b2",
       "message_id": "1a22ac2e3c92f4b2",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T10:12:25.633873"
+      "timestamp": "2026-11-30T10:12:25.633873",
+      "followup_timestamp": "2026-12-01T16:51:24.383763"
     },
     {
       "urn": "urn:li:activity:7533066917402537984",
@@ -25740,6 +25747,46 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-01T14:35:10.112612"
+    },
+    {
+      "urn": "urn:li:activity:7533484332821233664",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533484332821233664",
+      "email": "recruitment@arkavanta.com",
+      "thread_id": "1a23156567d01254",
+      "message_id": "1a23156567d01254",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T16:51:12.222456"
+    },
+    {
+      "urn": "urn:li:activity:7533481877374984192",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533481877374984192",
+      "email": "globaltalent607@gmail.com",
+      "thread_id": "1a23156633b06035",
+      "message_id": "1a23156633b06035",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T16:51:15.120850"
+    },
+    {
+      "urn": "urn:li:activity:7533476698517016576",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533476698517016576",
+      "email": "talentrecruiter062@gmail.com",
+      "thread_id": "1a231566c0aef47c",
+      "message_id": "1a231566c0aef47c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T16:51:17.468408"
+    },
+    {
+      "urn": "urn:li:activity:7533463084036931584",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533463084036931584",
+      "email": "recruitindia29@gmail.com",
+      "thread_id": "1a2315674757378c",
+      "message_id": "1a2315674757378c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T16:51:19.890375"
     }
   ]
 }
