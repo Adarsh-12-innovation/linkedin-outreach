@@ -2131,7 +2131,9 @@
     "urn:li:activity:7533463084036931584",
     "urn:li:activity:7533506202681503744",
     "urn:li:activity:7533501153679130624",
-    "urn:li:activity:7533478888518283264"
+    "urn:li:activity:7533478888518283264",
+    "urn:li:activity:7533569535057158144",
+    "urn:li:activity:7533556814932635649"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3305,7 +3307,9 @@
     "Charan@icsglobalsoft.com",
     "ankit@net2source.ae",
     "recruitindia29@gmail.com",
-    "luv.kumar.rao@gmail.com"
+    "luv.kumar.rao@gmail.com",
+    "hrindia@cloudninetek.com",
+    "hans@aetalentsgroup.com"
   ],
   "contacted_details": [
     {
@@ -25489,9 +25493,10 @@
       "email": "info@higherup.in",
       "thread_id": "1a22be391d11de79",
       "message_id": "1a22be391d11de79",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T15:27:44.651341"
+      "timestamp": "2026-11-30T15:27:44.651341",
+      "followup_timestamp": "2026-12-01T23:04:50.601746"
     },
     {
       "urn": "urn:li:activity:7533075454912765952",
@@ -25499,9 +25504,10 @@
       "email": "siddhartha.pal@msrscorp.com",
       "thread_id": "1a22be39ab0c4709",
       "message_id": "1a22be39ab0c4709",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T15:27:46.870105"
+      "timestamp": "2026-11-30T15:27:46.870105",
+      "followup_timestamp": "2026-12-01T23:04:52.902257"
     },
     {
       "urn": "urn:li:activity:7533068396889018368",
@@ -25509,9 +25515,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22be3a5698aaae",
       "message_id": "1a22be3a5698aaae",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T15:27:49.434949"
+      "timestamp": "2026-11-30T15:27:49.434949",
+      "followup_timestamp": "2026-12-01T23:04:55.154251"
     },
     {
       "urn": "urn:li:activity:7533068122241626112",
@@ -25519,9 +25526,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22be3ad96d159e",
       "message_id": "1a22be3ad96d159e",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T15:27:52.224826"
+      "timestamp": "2026-11-30T15:27:52.224826",
+      "followup_timestamp": "2026-12-01T23:04:57.436214"
     },
     {
       "urn": "urn:li:activity:7533068216995045376",
@@ -25529,9 +25537,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22be3b92ba5a13",
       "message_id": "1a22be3b92ba5a13",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T15:27:54.497438"
+      "timestamp": "2026-11-30T15:27:54.497438",
+      "followup_timestamp": "2026-12-01T23:04:59.692866"
     },
     {
       "urn": "urn:li:activity:7533130113316671488",
@@ -25832,6 +25841,26 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-01T18:44:12.817950"
+    },
+    {
+      "urn": "urn:li:activity:7533569535057158144",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533569535057158144",
+      "email": "hrindia@cloudninetek.com",
+      "thread_id": "1a232ac4e303949f",
+      "message_id": "1a232ac4e303949f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T23:04:43.403199"
+    },
+    {
+      "urn": "urn:li:activity:7533556814932635649",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533556814932635649",
+      "email": "hans@aetalentsgroup.com",
+      "thread_id": "1a232ac63642b7cf",
+      "message_id": "1a232ac63642b7cf",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T23:04:48.321333"
     }
   ]
 }
