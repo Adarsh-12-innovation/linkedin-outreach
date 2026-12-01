@@ -2114,7 +2114,11 @@
     "urn:li:activity:7533100066815926272",
     "urn:li:activity:7533092545342451713",
     "urn:li:activity:7533305827760254976",
-    "urn:li:activity:7533280354905014272"
+    "urn:li:activity:7533280354905014272",
+    "urn:li:activity:7533419277979119616",
+    "urn:li:activity:7533409213738536960",
+    "urn:li:activity:7533405244471324672",
+    "urn:li:activity:7533400048471117824"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3282,7 +3286,9 @@
     "shivansh.t@amritconsultancy.com",
     "alok.s@amritconsultancy.com",
     "deepakn@arborteksys.com",
-    "Melissa.gant@bluebixinc.com"
+    "Melissa.gant@bluebixinc.com",
+    "Vivek.pradhan@ansrsource.com",
+    "remya-saras@dyneits.com"
   ],
   "contacted_details": [
     {
@@ -25626,6 +25632,46 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-01T09:49:41.175868"
+    },
+    {
+      "urn": "urn:li:activity:7533419277979119616",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533419277979119616",
+      "email": "Vivek.pradhan@ansrsource.com",
+      "thread_id": "1a23070a48698dbc",
+      "message_id": "1a23070a48698dbc",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T12:40:19.327858"
+    },
+    {
+      "urn": "urn:li:activity:7533409213738536960",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533409213738536960",
+      "email": "remya-saras@dyneits.com",
+      "thread_id": "1a23070adb2a7ce0",
+      "message_id": "1a23070adb2a7ce0",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T12:40:21.476762"
+    },
+    {
+      "urn": "urn:li:activity:7533405244471324672",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533405244471324672",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a23070b4980b020",
+      "message_id": "1a23070b4980b020",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T12:40:23.725694"
+    },
+    {
+      "urn": "urn:li:activity:7533400048471117824",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533400048471117824",
+      "email": "daniya.m@flycatchtech.com",
+      "thread_id": "1a23070bff80884c",
+      "message_id": "1a23070bff80884c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-01T12:40:25.925328"
     }
   ]
 }
