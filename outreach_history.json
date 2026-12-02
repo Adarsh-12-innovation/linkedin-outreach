@@ -2149,7 +2149,11 @@
     "urn:li:activity:7533655614963523584",
     "urn:li:activity:7533655203678511104",
     "urn:li:activity:7533655264902914048",
-    "urn:li:activity:7533634455299760128"
+    "urn:li:activity:7533634455299760128",
+    "urn:li:activity:7533772257882673152",
+    "urn:li:activity:7533771970635808768",
+    "urn:li:activity:7533768137536708608",
+    "urn:li:activity:7533767264899289088"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3328,7 +3332,8 @@
     "hans@aetalentsgroup.com",
     "hr@aiindia.ai",
     "sumit@cloudingest.com",
-    "vineet.c@echoitsol.com"
+    "vineet.c@echoitsol.com",
+    "jobs@alpha-consultants.in"
   ],
   "contacted_details": [
     {
@@ -26050,6 +26055,46 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-02T10:16:00.246980"
+    },
+    {
+      "urn": "urn:li:activity:7533772257882673152",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533772257882673152",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a235a159e6940db",
+      "message_id": "1a235a159e6940db",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T12:51:36.290115"
+    },
+    {
+      "urn": "urn:li:activity:7533771970635808768",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533771970635808768",
+      "email": "jobs@alpha-consultants.in",
+      "thread_id": "1a235a16852af61f",
+      "message_id": "1a235a16852af61f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T12:51:40.835922"
+    },
+    {
+      "urn": "urn:li:activity:7533768137536708608",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533768137536708608",
+      "email": "parminder@cortexbleu.com",
+      "thread_id": "1a235a17d59424b4",
+      "message_id": "1a235a17d59424b4",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T12:51:45.630474"
+    },
+    {
+      "urn": "urn:li:activity:7533767264899289088",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533767264899289088",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a235a186774a19a",
+      "message_id": "1a235a186774a19a",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T12:51:48.062061"
     }
   ]
 }
