@@ -2160,7 +2160,10 @@
     "urn:li:activity:7533798576385175552",
     "urn:li:activity:7533797017828036610",
     "urn:li:activity:7533796604965888000",
-    "urn:li:activity:7533794621441699840"
+    "urn:li:activity:7533794621441699840",
+    "urn:li:activity:7533835044398800896",
+    "urn:li:activity:7533833897432969218",
+    "urn:li:activity:7533794979857731584"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3341,7 +3344,10 @@
     "sumit@cloudingest.com",
     "vineet.c@echoitsol.com",
     "jobs@alpha-consultants.in",
-    "sana.shaik@progifytech.com"
+    "sana.shaik@progifytech.com",
+    "smallik@solutionmindz.com",
+    "Teja@vergilremnant.com",
+    "sharma.shruti@thecompetenza.com"
   ],
   "contacted_details": [
     {
@@ -25700,9 +25706,10 @@
       "email": "deepakn@arborteksys.com",
       "thread_id": "1a22fd45b2e7d540",
       "message_id": "1a22fd45b2e7d540",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-01T09:49:36.825151"
+      "timestamp": "2026-12-01T09:49:36.825151",
+      "followup_timestamp": "2026-12-02T16:07:33.532898"
     },
     {
       "urn": "urn:li:activity:7533280354905014272",
@@ -25710,9 +25717,10 @@
       "email": "Melissa.gant@bluebixinc.com",
       "thread_id": "1a22fd46a2910006",
       "message_id": "1a22fd46a2910006",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-01T09:49:41.175868"
+      "timestamp": "2026-12-01T09:49:41.175868",
+      "followup_timestamp": "2026-12-02T16:07:36.006018"
     },
     {
       "urn": "urn:li:activity:7533419277979119616",
@@ -26173,6 +26181,36 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-02T15:05:49.682938"
+    },
+    {
+      "urn": "urn:li:activity:7533835044398800896",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533835044398800896",
+      "email": "smallik@solutionmindz.com",
+      "thread_id": "1a2365499f2f4867",
+      "message_id": "1a2365499f2f4867",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T16:07:23.906070"
+    },
+    {
+      "urn": "urn:li:activity:7533833897432969218",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533833897432969218",
+      "email": "Teja@vergilremnant.com",
+      "thread_id": "1a23654aae971303",
+      "message_id": "1a23654aae971303",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T16:07:28.738763"
+    },
+    {
+      "urn": "urn:li:activity:7533794979857731584",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533794979857731584",
+      "email": "sharma.shruti@thecompetenza.com",
+      "thread_id": "1a23654b5fd69c83",
+      "message_id": "1a23654b5fd69c83",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T16:07:31.070618"
     }
   ]
 }
