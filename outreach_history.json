@@ -2153,7 +2153,14 @@
     "urn:li:activity:7533772257882673152",
     "urn:li:activity:7533771970635808768",
     "urn:li:activity:7533768137536708608",
-    "urn:li:activity:7533767264899289088"
+    "urn:li:activity:7533767264899289088",
+    "urn:li:activity:7533818257502314497",
+    "urn:li:activity:7533815647332409344",
+    "urn:li:activity:7533800941951606784",
+    "urn:li:activity:7533798576385175552",
+    "urn:li:activity:7533797017828036610",
+    "urn:li:activity:7533796604965888000",
+    "urn:li:activity:7533794621441699840"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3333,7 +3340,8 @@
     "hr@aiindia.ai",
     "sumit@cloudingest.com",
     "vineet.c@echoitsol.com",
-    "jobs@alpha-consultants.in"
+    "jobs@alpha-consultants.in",
+    "sana.shaik@progifytech.com"
   ],
   "contacted_details": [
     {
@@ -26095,6 +26103,76 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-02T12:51:48.062061"
+    },
+    {
+      "urn": "urn:li:activity:7533818257502314497",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533818257502314497",
+      "email": "globaltalent607@gmail.com",
+      "thread_id": "1a2361c048f694ce",
+      "message_id": "1a2361c048f694ce",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T15:05:35.917786"
+    },
+    {
+      "urn": "urn:li:activity:7533815647332409344",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533815647332409344",
+      "email": "globaltalent607@gmail.com",
+      "thread_id": "1a2361c0f3d1464e",
+      "message_id": "1a2361c0f3d1464e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T15:05:38.380529"
+    },
+    {
+      "urn": "urn:li:activity:7533800941951606784",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533800941951606784",
+      "email": "sana.shaik@progifytech.com",
+      "thread_id": "1a2361c17f9a1cc4",
+      "message_id": "1a2361c17f9a1cc4",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T15:05:40.660880"
+    },
+    {
+      "urn": "urn:li:activity:7533798576385175552",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533798576385175552",
+      "email": "recruitment@arkavanta.com",
+      "thread_id": "1a2361c1f6f93353",
+      "message_id": "1a2361c1f6f93353",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T15:05:42.794883"
+    },
+    {
+      "urn": "urn:li:activity:7533797017828036610",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533797017828036610",
+      "email": "sana.shaik@progifytech.com",
+      "thread_id": "1a2361c2994d3f24",
+      "message_id": "1a2361c2994d3f24",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T15:05:45.118825"
+    },
+    {
+      "urn": "urn:li:activity:7533796604965888000",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533796604965888000",
+      "email": "recruitment@arkavanta.com",
+      "thread_id": "1a2361c30e3bf2ba",
+      "message_id": "1a2361c30e3bf2ba",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T15:05:47.439808"
+    },
+    {
+      "urn": "urn:li:activity:7533794621441699840",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533794621441699840",
+      "email": "hyder@progifytech.com",
+      "thread_id": "1a2361c3a674b53d",
+      "message_id": "1a2361c3a674b53d",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T15:05:49.682938"
     }
   ]
 }
