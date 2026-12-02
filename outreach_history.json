@@ -2163,7 +2163,10 @@
     "urn:li:activity:7533794621441699840",
     "urn:li:activity:7533835044398800896",
     "urn:li:activity:7533833897432969218",
-    "urn:li:activity:7533794979857731584"
+    "urn:li:activity:7533794979857731584",
+    "urn:li:activity:7533879564104523777",
+    "urn:li:activity:7533858976619466752",
+    "urn:li:activity:7533856994298851329"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3347,7 +3350,8 @@
     "sana.shaik@progifytech.com",
     "smallik@solutionmindz.com",
     "Teja@vergilremnant.com",
-    "sharma.shruti@thecompetenza.com"
+    "sharma.shruti@thecompetenza.com",
+    "nancy@roxiler.com"
   ],
   "contacted_details": [
     {
@@ -25728,9 +25732,10 @@
       "email": "Vivek.pradhan@ansrsource.com",
       "thread_id": "1a23070a48698dbc",
       "message_id": "1a23070a48698dbc",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-01T12:40:19.327858"
+      "timestamp": "2026-12-01T12:40:19.327858",
+      "followup_timestamp": "2026-12-02T18:49:03.570003"
     },
     {
       "urn": "urn:li:activity:7533409213738536960",
@@ -25738,9 +25743,10 @@
       "email": "remya-saras@dyneits.com",
       "thread_id": "1a23070adb2a7ce0",
       "message_id": "1a23070adb2a7ce0",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-01T12:40:21.476762"
+      "timestamp": "2026-12-01T12:40:21.476762",
+      "followup_timestamp": "2026-12-02T18:49:05.856684"
     },
     {
       "urn": "urn:li:activity:7533405244471324672",
@@ -25748,9 +25754,10 @@
       "email": "rishitha.b@martinettechnologies.com",
       "thread_id": "1a23070b4980b020",
       "message_id": "1a23070b4980b020",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-01T12:40:23.725694"
+      "timestamp": "2026-12-01T12:40:23.725694",
+      "followup_timestamp": "2026-12-02T18:49:08.168571"
     },
     {
       "urn": "urn:li:activity:7533400048471117824",
@@ -25758,9 +25765,10 @@
       "email": "daniya.m@flycatchtech.com",
       "thread_id": "1a23070bff80884c",
       "message_id": "1a23070bff80884c",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-01T12:40:25.925328"
+      "timestamp": "2026-12-01T12:40:25.925328",
+      "followup_timestamp": "2026-12-02T18:49:10.469604"
     },
     {
       "urn": "urn:li:activity:7533449426309386241",
@@ -26211,6 +26219,36 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-02T16:07:31.070618"
+    },
+    {
+      "urn": "urn:li:activity:7533879564104523777",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533879564104523777",
+      "email": "info@aarnikshasolutions.com",
+      "thread_id": "1a236e87cbfd7eb9",
+      "message_id": "1a236e87cbfd7eb9",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T18:48:55.979976"
+    },
+    {
+      "urn": "urn:li:activity:7533858976619466752",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533858976619466752",
+      "email": "nancy@roxiler.com",
+      "thread_id": "1a236e8866097369",
+      "message_id": "1a236e8866097369",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T18:48:58.767154"
+    },
+    {
+      "urn": "urn:li:activity:7533856994298851329",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533856994298851329",
+      "email": "nancy@roxiler.com",
+      "thread_id": "1a236e8901f05411",
+      "message_id": "1a236e8901f05411",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T18:49:01.254885"
     }
   ]
 }
