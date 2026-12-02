@@ -2133,7 +2133,23 @@
     "urn:li:activity:7533501153679130624",
     "urn:li:activity:7533478888518283264",
     "urn:li:activity:7533569535057158144",
-    "urn:li:activity:7533556814932635649"
+    "urn:li:activity:7533556814932635649",
+    "urn:li:activity:7533746795697590273",
+    "urn:li:activity:7533682383787741184",
+    "urn:li:activity:7533667528749957120",
+    "urn:li:activity:7533660562254340096",
+    "urn:li:activity:7533660025467310080",
+    "urn:li:activity:7533658839661993984",
+    "urn:li:activity:7533657949014151170",
+    "urn:li:activity:7533657043484962816",
+    "urn:li:activity:7533657100242305024",
+    "urn:li:activity:7533657145502986242",
+    "urn:li:activity:7533657209956741122",
+    "urn:li:activity:7533655471753383937",
+    "urn:li:activity:7533655614963523584",
+    "urn:li:activity:7533655203678511104",
+    "urn:li:activity:7533655264902914048",
+    "urn:li:activity:7533634455299760128"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3309,7 +3325,10 @@
     "recruitindia29@gmail.com",
     "luv.kumar.rao@gmail.com",
     "hrindia@cloudninetek.com",
-    "hans@aetalentsgroup.com"
+    "hans@aetalentsgroup.com",
+    "hr@aiindia.ai",
+    "sumit@cloudingest.com",
+    "vineet.c@echoitsol.com"
   ],
   "contacted_details": [
     {
@@ -25548,9 +25567,10 @@
       "email": "jagrati.jadhav@devadvantages.com",
       "thread_id": "1a22d26e97461aa6",
       "message_id": "1a22d26e97461aa6",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:20:55.599305"
+      "timestamp": "2026-11-30T21:20:55.599305",
+      "followup_timestamp": "2026-12-02T10:16:02.547240"
     },
     {
       "urn": "urn:li:activity:7533122818604118017",
@@ -25558,9 +25578,10 @@
       "email": "recruitment@arkavanta.com",
       "thread_id": "1a22d26f2098a62f",
       "message_id": "1a22d26f2098a62f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:20:58.046136"
+      "timestamp": "2026-11-30T21:20:58.046136",
+      "followup_timestamp": "2026-12-02T10:16:04.787649"
     },
     {
       "urn": "urn:li:activity:7533122707157082112",
@@ -25568,9 +25589,10 @@
       "email": "recruitment@arkavanta.com",
       "thread_id": "1a22d26fb4531087",
       "message_id": "1a22d26fb4531087",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:00.350320"
+      "timestamp": "2026-11-30T21:21:00.350320",
+      "followup_timestamp": "2026-12-02T10:16:07.013414"
     },
     {
       "urn": "urn:li:activity:7533113288059154432",
@@ -25578,7 +25600,7 @@
       "email": "anjali@secureminds.pro",
       "thread_id": "1a22d270489b94bb",
       "message_id": "1a22d270489b94bb",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-11-30T21:21:02.983370"
     },
@@ -25588,9 +25610,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22d27103e2f66b",
       "message_id": "1a22d27103e2f66b",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:05.474452"
+      "timestamp": "2026-11-30T21:21:05.474452",
+      "followup_timestamp": "2026-12-02T10:16:09.567765"
     },
     {
       "urn": "urn:li:activity:7533111364333170688",
@@ -25598,9 +25621,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22d2718e770cb9",
       "message_id": "1a22d2718e770cb9",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:07.705716"
+      "timestamp": "2026-11-30T21:21:07.705716",
+      "followup_timestamp": "2026-12-02T10:16:11.888363"
     },
     {
       "urn": "urn:li:activity:7533111405701677056",
@@ -25608,9 +25632,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22d2722bdd57f4",
       "message_id": "1a22d2722bdd57f4",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:10.057748"
+      "timestamp": "2026-11-30T21:21:10.057748",
+      "followup_timestamp": "2026-12-02T10:16:14.174207"
     },
     {
       "urn": "urn:li:activity:7533111467836051456",
@@ -25618,9 +25643,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22d272da3dedbe",
       "message_id": "1a22d272da3dedbe",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:12.691881"
+      "timestamp": "2026-11-30T21:21:12.691881",
+      "followup_timestamp": "2026-12-02T10:16:16.414447"
     },
     {
       "urn": "urn:li:activity:7533106660870057984",
@@ -25628,9 +25654,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a22d27355d9918e",
       "message_id": "1a22d27355d9918e",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:15.242178"
+      "timestamp": "2026-11-30T21:21:15.242178",
+      "followup_timestamp": "2026-12-02T10:16:18.644153"
     },
     {
       "urn": "urn:li:activity:7533100066815926272",
@@ -25638,9 +25665,10 @@
       "email": "shivansh.t@amritconsultancy.com",
       "thread_id": "1a22d273ff15339e",
       "message_id": "1a22d273ff15339e",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:17.221377"
+      "timestamp": "2026-11-30T21:21:17.221377",
+      "followup_timestamp": "2026-12-02T10:16:20.855171"
     },
     {
       "urn": "urn:li:activity:7533092545342451713",
@@ -25648,9 +25676,10 @@
       "email": "alok.s@amritconsultancy.com",
       "thread_id": "1a22d274778bb346",
       "message_id": "1a22d274778bb346",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-11-30T21:21:19.278949"
+      "timestamp": "2026-11-30T21:21:19.278949",
+      "followup_timestamp": "2026-12-02T10:16:23.098431"
     },
     {
       "urn": "urn:li:activity:7533305827760254976",
@@ -25861,6 +25890,166 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-01T23:04:48.321333"
+    },
+    {
+      "urn": "urn:li:activity:7533746795697590273",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533746795697590273",
+      "email": "hr@aiindia.ai",
+      "thread_id": "1a235125e38cb3e5",
+      "message_id": "1a235125e38cb3e5",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:25.918710"
+    },
+    {
+      "urn": "urn:li:activity:7533682383787741184",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533682383787741184",
+      "email": "sumit@cloudingest.com",
+      "thread_id": "1a23512661820faa",
+      "message_id": "1a23512661820faa",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:28.031694"
+    },
+    {
+      "urn": "urn:li:activity:7533667528749957120",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533667528749957120",
+      "email": "vineet.c@echoitsol.com",
+      "thread_id": "1a2351270c546a43",
+      "message_id": "1a2351270c546a43",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:30.622579"
+    },
+    {
+      "urn": "urn:li:activity:7533660562254340096",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533660562254340096",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a235127b23e9c34",
+      "message_id": "1a235127b23e9c34",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:33.359588"
+    },
+    {
+      "urn": "urn:li:activity:7533660025467310080",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533660025467310080",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a2351284cf2bf32",
+      "message_id": "1a2351284cf2bf32",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:35.616621"
+    },
+    {
+      "urn": "urn:li:activity:7533658839661993984",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533658839661993984",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a235128d77edf23",
+      "message_id": "1a235128d77edf23",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:37.888255"
+    },
+    {
+      "urn": "urn:li:activity:7533657949014151170",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533657949014151170",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512971f8d6e1",
+      "message_id": "1a23512971f8d6e1",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:40.143160"
+    },
+    {
+      "urn": "urn:li:activity:7533657043484962816",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533657043484962816",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a235129e2534fc2",
+      "message_id": "1a235129e2534fc2",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:42.414496"
+    },
+    {
+      "urn": "urn:li:activity:7533657100242305024",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533657100242305024",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512a9361a768",
+      "message_id": "1a23512a9361a768",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:44.687461"
+    },
+    {
+      "urn": "urn:li:activity:7533657145502986242",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533657145502986242",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512b145274c5",
+      "message_id": "1a23512b145274c5",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:46.935117"
+    },
+    {
+      "urn": "urn:li:activity:7533657209956741122",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533657209956741122",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512b85e08815",
+      "message_id": "1a23512b85e08815",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:49.230952"
+    },
+    {
+      "urn": "urn:li:activity:7533655471753383937",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533655471753383937",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512c2988bc10",
+      "message_id": "1a23512c2988bc10",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:51.563267"
+    },
+    {
+      "urn": "urn:li:activity:7533655614963523584",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533655614963523584",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512cdb6f550c",
+      "message_id": "1a23512cdb6f550c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:53.872172"
+    },
+    {
+      "urn": "urn:li:activity:7533655203678511104",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533655203678511104",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512d5391c8fe",
+      "message_id": "1a23512d5391c8fe",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:56.139909"
+    },
+    {
+      "urn": "urn:li:activity:7533655264902914048",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533655264902914048",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a23512dcbc9ab40",
+      "message_id": "1a23512dcbc9ab40",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:15:58.325248"
+    },
+    {
+      "urn": "urn:li:activity:7533634455299760128",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533634455299760128",
+      "email": "sonali.khedekar@nityo.com",
+      "thread_id": "1a23512e59190c6e",
+      "message_id": "1a23512e59190c6e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-02T10:16:00.246980"
     }
   ]
 }
