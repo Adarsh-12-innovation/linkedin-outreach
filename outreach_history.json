@@ -2184,7 +2184,14 @@
     "urn:li:activity:7534132415519182849",
     "urn:li:activity:7534132441402408960",
     "urn:li:activity:7534132443080159233",
-    "urn:li:activity:7534131609281875969"
+    "urn:li:activity:7534131609281875969",
+    "urn:li:activity:7534183553740398593",
+    "urn:li:activity:7534171506692694017",
+    "urn:li:activity:7534164021042900992",
+    "urn:li:activity:7534160243157700608",
+    "urn:li:activity:7534159123865788416",
+    "urn:li:activity:7534151841605959680",
+    "urn:li:activity:7534147886553624576"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3377,7 +3384,12 @@
     "jayasri.bhaskaran@timusconsulting.com",
     "rishabh.jaswal@linkageit.com",
     "Praveen.kv@watsonite.com",
-    "nandini.g@sapmindsconsulting.com"
+    "nandini.g@sapmindsconsulting.com",
+    "navnika@fairfieldconsultancy.com",
+    "amruthadevarapalli4@gmail.com",
+    "swetha.u@onasglobal.com",
+    "rohan.dhiman@ktekresourcing.com",
+    "afiyalahzr@gmail.com"
   ],
   "contacted_details": [
     {
@@ -26469,6 +26481,76 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-03T13:05:46.649554"
+    },
+    {
+      "urn": "urn:li:activity:7534183553740398593",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534183553740398593",
+      "email": "navnika@fairfieldconsultancy.com",
+      "thread_id": "1a23b49a137f00fd",
+      "message_id": "1a23b49a137f00fd",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T15:13:31.455793"
+    },
+    {
+      "urn": "urn:li:activity:7534171506692694017",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534171506692694017",
+      "email": "jobs@proximagenesis.com",
+      "thread_id": "1a23b49a87566559",
+      "message_id": "1a23b49a87566559",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T15:13:33.699185"
+    },
+    {
+      "urn": "urn:li:activity:7534164021042900992",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534164021042900992",
+      "email": "hr@sparkinfosol.com",
+      "thread_id": "1a23b49bcae0d1f2",
+      "message_id": "1a23b49bcae0d1f2",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T15:13:38.689733"
+    },
+    {
+      "urn": "urn:li:activity:7534160243157700608",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534160243157700608",
+      "email": "amruthadevarapalli4@gmail.com",
+      "thread_id": "1a23b49c6af0be8e",
+      "message_id": "1a23b49c6af0be8e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T15:13:40.953510"
+    },
+    {
+      "urn": "urn:li:activity:7534159123865788416",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534159123865788416",
+      "email": "swetha.u@onasglobal.com",
+      "thread_id": "1a23b49d016efb1c",
+      "message_id": "1a23b49d016efb1c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T15:13:43.707322"
+    },
+    {
+      "urn": "urn:li:activity:7534151841605959680",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534151841605959680",
+      "email": "rohan.dhiman@ktekresourcing.com",
+      "thread_id": "1a23b49da0901e5d",
+      "message_id": "1a23b49da0901e5d",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T15:13:46.507850"
+    },
+    {
+      "urn": "urn:li:activity:7534147886553624576",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534147886553624576",
+      "email": "afiyalahzr@gmail.com",
+      "thread_id": "1a23b49e53aa0c94",
+      "message_id": "1a23b49e53aa0c94",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T15:13:48.654833"
     }
   ]
 }
