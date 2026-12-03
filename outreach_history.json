@@ -2195,7 +2195,11 @@
     "urn:li:activity:7534213751462371328",
     "urn:li:activity:7534200102601695232",
     "urn:li:activity:7534199354270621696",
-    "urn:li:activity:7534189551460704256"
+    "urn:li:activity:7534189551460704256",
+    "urn:li:activity:7534217273629261824",
+    "urn:li:activity:7534216269202477056",
+    "urn:li:activity:7534215365766094849",
+    "urn:li:activity:7534215133347147776"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3395,7 +3399,8 @@
     "rohan.dhiman@ktekresourcing.com",
     "afiyalahzr@gmail.com",
     "nidhibalar754@gmail.com",
-    "hr@futureitservice.info"
+    "hr@futureitservice.info",
+    "talentacquisition@constelglobal.com"
   ],
   "contacted_details": [
     {
@@ -26613,6 +26618,46 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-03T16:54:44.367764"
+    },
+    {
+      "urn": "urn:li:activity:7534217273629261824",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534217273629261824",
+      "email": "talentacquisition@constelglobal.com",
+      "thread_id": "1a23be985f7730f3",
+      "message_id": "1a23be985f7730f3",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T18:08:09.804654"
+    },
+    {
+      "urn": "urn:li:activity:7534216269202477056",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534216269202477056",
+      "email": "daniya.m@flycatchtech.com",
+      "thread_id": "1a23be9976634153",
+      "message_id": "1a23be9976634153",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T18:08:14.600843"
+    },
+    {
+      "urn": "urn:li:activity:7534215365766094849",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534215365766094849",
+      "email": "hr@cstechnologysolution.com",
+      "thread_id": "1a23be9a162dc308",
+      "message_id": "1a23be9a162dc308",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T18:08:16.900865"
+    },
+    {
+      "urn": "urn:li:activity:7534215133347147776",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534215133347147776",
+      "email": "hr@cstechnologysolution.com",
+      "thread_id": "1a23be9a8ed76e71",
+      "message_id": "1a23be9a8ed76e71",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T18:08:19.148126"
     }
   ]
 }
