@@ -2174,7 +2174,17 @@
     "urn:li:activity:7534121991994470400",
     "urn:li:activity:7534103626609356800",
     "urn:li:activity:7534103670905384961",
-    "urn:li:activity:7534012736255553536"
+    "urn:li:activity:7534012736255553536",
+    "urn:li:activity:7534152393190608896",
+    "urn:li:activity:7534151294295502849",
+    "urn:li:activity:7534148522053459969",
+    "urn:li:activity:7534144578879352832",
+    "urn:li:activity:7534144432263303168",
+    "urn:li:activity:7534137280572084224",
+    "urn:li:activity:7534132415519182849",
+    "urn:li:activity:7534132441402408960",
+    "urn:li:activity:7534132443080159233",
+    "urn:li:activity:7534131609281875969"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3361,7 +3371,13 @@
     "sharma.shruti@thecompetenza.com",
     "nancy@roxiler.com",
     "hr_consulting@wattlecorp.com",
-    "tekhire035@gmail.com"
+    "tekhire035@gmail.com",
+    "ashwini@spadtek.com",
+    "akruti.nikam@oaktreecloud.com",
+    "jayasri.bhaskaran@timusconsulting.com",
+    "rishabh.jaswal@linkageit.com",
+    "Praveen.kv@watsonite.com",
+    "nandini.g@sapmindsconsulting.com"
   ],
   "contacted_details": [
     {
@@ -26353,6 +26369,106 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-03T11:19:16.402313"
+    },
+    {
+      "urn": "urn:li:activity:7534152393190608896",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534152393190608896",
+      "email": "hasini.rageesh@vitimcloud.com",
+      "thread_id": "1a23ad44b1fbb4ca",
+      "message_id": "1a23ad44b1fbb4ca",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:21.926877"
+    },
+    {
+      "urn": "urn:li:activity:7534151294295502849",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534151294295502849",
+      "email": "ashwini@spadtek.com",
+      "thread_id": "1a23ad4558d3da8d",
+      "message_id": "1a23ad4558d3da8d",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:24.272155"
+    },
+    {
+      "urn": "urn:li:activity:7534148522053459969",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534148522053459969",
+      "email": "akruti.nikam@oaktreecloud.com",
+      "thread_id": "1a23ad45e4825b52",
+      "message_id": "1a23ad45e4825b52",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:26.580930"
+    },
+    {
+      "urn": "urn:li:activity:7534144578879352832",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534144578879352832",
+      "email": "pragya.d@sapmindsconsulting.com",
+      "thread_id": "1a23ad467ff2adce",
+      "message_id": "1a23ad467ff2adce",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:28.716559"
+    },
+    {
+      "urn": "urn:li:activity:7534144432263303168",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534144432263303168",
+      "email": "recruitment@arkavanta.com",
+      "thread_id": "1a23ad46e9dc8584",
+      "message_id": "1a23ad46e9dc8584",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:30.969575"
+    },
+    {
+      "urn": "urn:li:activity:7534137280572084224",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534137280572084224",
+      "email": "jayasri.bhaskaran@timusconsulting.com",
+      "thread_id": "1a23ad47708db503",
+      "message_id": "1a23ad47708db503",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:33.006080"
+    },
+    {
+      "urn": "urn:li:activity:7534132415519182849",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534132415519182849",
+      "email": "rishabh.jaswal@linkageit.com",
+      "thread_id": "1a23ad487ae0c86f",
+      "message_id": "1a23ad487ae0c86f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:37.006644"
+    },
+    {
+      "urn": "urn:li:activity:7534132441402408960",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534132441402408960",
+      "email": "archanaa.srivastav@vitimcloud.com",
+      "thread_id": "1a23ad4999ddc7f7",
+      "message_id": "1a23ad4999ddc7f7",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:41.636291"
+    },
+    {
+      "urn": "urn:li:activity:7534132443080159233",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534132443080159233",
+      "email": "Praveen.kv@watsonite.com",
+      "thread_id": "1a23ad4a3c30ef4f",
+      "message_id": "1a23ad4a3c30ef4f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:44.128465"
+    },
+    {
+      "urn": "urn:li:activity:7534131609281875969",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534131609281875969",
+      "email": "nandini.g@sapmindsconsulting.com",
+      "thread_id": "1a23ad4ad7d1ee70",
+      "message_id": "1a23ad4ad7d1ee70",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-03T13:05:46.649554"
     }
   ]
 }
