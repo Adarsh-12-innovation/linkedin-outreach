@@ -2207,7 +2207,12 @@
     "urn:li:activity:7534524287303712769",
     "urn:li:activity:7534523803352064000",
     "urn:li:activity:7534478216934367232",
-    "urn:li:activity:7534534752717115392"
+    "urn:li:activity:7534534752717115392",
+    "urn:li:activity:7534586598370500608",
+    "urn:li:activity:7534573230800625664",
+    "urn:li:activity:7534573310123274240",
+    "urn:li:activity:7534573381145292800",
+    "urn:li:activity:7534573166397145088"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -26361,9 +26366,10 @@
       "email": "pragya.d@sapmindsconsulting.com",
       "thread_id": "1a23a72db81077f9",
       "message_id": "1a23a72db81077f9",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:18:56.520145"
+      "timestamp": "2026-12-03T11:18:56.520145",
+      "followup_timestamp": "2026-12-04T18:21:34.972978"
     },
     {
       "urn": "urn:li:activity:7534126644404441089",
@@ -26371,9 +26377,10 @@
       "email": "tanya.g@ekloudservices.com",
       "thread_id": "1a23a72e24f53370",
       "message_id": "1a23a72e24f53370",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:18:58.517546"
+      "timestamp": "2026-12-03T11:18:58.517546",
+      "followup_timestamp": "2026-12-04T18:21:37.753271"
     },
     {
       "urn": "urn:li:activity:7534125590283653120",
@@ -26381,9 +26388,10 @@
       "email": "sathvika.y@martinettechnologies.com",
       "thread_id": "1a23a72f6e644297",
       "message_id": "1a23a72f6e644297",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:19:03.360347"
+      "timestamp": "2026-12-03T11:19:03.360347",
+      "followup_timestamp": "2026-12-04T18:21:40.304028"
     },
     {
       "urn": "urn:li:activity:7534124062009217025",
@@ -26391,9 +26399,10 @@
       "email": "rishitha.b@martinettechnologies.com",
       "thread_id": "1a23a72fe98ceee8",
       "message_id": "1a23a72fe98ceee8",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:19:05.581002"
+      "timestamp": "2026-12-03T11:19:05.581002",
+      "followup_timestamp": "2026-12-04T18:21:43.016953"
     },
     {
       "urn": "urn:li:activity:7534121991994470400",
@@ -26401,9 +26410,10 @@
       "email": "sanjana.patel@huemot.com",
       "thread_id": "1a23a7307f1a200c",
       "message_id": "1a23a7307f1a200c",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:19:07.873623"
+      "timestamp": "2026-12-03T11:19:07.873623",
+      "followup_timestamp": "2026-12-04T18:21:45.813004"
     },
     {
       "urn": "urn:li:activity:7534103626609356800",
@@ -26411,9 +26421,10 @@
       "email": "hr_consulting@wattlecorp.com",
       "thread_id": "1a23a7317f843a7d",
       "message_id": "1a23a7317f843a7d",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:19:11.827603"
+      "timestamp": "2026-12-03T11:19:11.827603",
+      "followup_timestamp": "2026-12-04T18:21:48.281423"
     },
     {
       "urn": "urn:li:activity:7534103670905384961",
@@ -26421,9 +26432,10 @@
       "email": "hr_consulting@wattlecorp.com",
       "thread_id": "1a23a731ee39d16f",
       "message_id": "1a23a731ee39d16f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:19:14.081066"
+      "timestamp": "2026-12-03T11:19:14.081066",
+      "followup_timestamp": "2026-12-04T18:21:50.749085"
     },
     {
       "urn": "urn:li:activity:7534012736255553536",
@@ -26431,9 +26443,10 @@
       "email": "tekhire035@gmail.com",
       "thread_id": "1a23a7329eaa789d",
       "message_id": "1a23a7329eaa789d",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-03T11:19:16.402313"
+      "timestamp": "2026-12-03T11:19:16.402313",
+      "followup_timestamp": "2026-12-04T18:21:53.446085"
     },
     {
       "urn": "urn:li:activity:7534152393190608896",
@@ -26764,6 +26777,56 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-04T16:02:11.941000"
+    },
+    {
+      "urn": "urn:li:activity:7534586598370500608",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534586598370500608",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a2411bf3835479b",
+      "message_id": "1a2411bf3835479b",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-04T18:21:21.486139"
+    },
+    {
+      "urn": "urn:li:activity:7534573230800625664",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534573230800625664",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a2411bfef81c0a6",
+      "message_id": "1a2411bfef81c0a6",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-04T18:21:24.430835"
+    },
+    {
+      "urn": "urn:li:activity:7534573310123274240",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534573310123274240",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a2411c085bc6a54",
+      "message_id": "1a2411c085bc6a54",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-04T18:21:27.229710"
+    },
+    {
+      "urn": "urn:li:activity:7534573381145292800",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534573381145292800",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a2411c15e1a0cfe",
+      "message_id": "1a2411c15e1a0cfe",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-04T18:21:29.942621"
+    },
+    {
+      "urn": "urn:li:activity:7534573166397145088",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7534573166397145088",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a2411c1e9f8b81f",
+      "message_id": "1a2411c1e9f8b81f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-04T18:21:32.325708"
     }
   ]
 }
