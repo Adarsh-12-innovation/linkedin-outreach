@@ -2216,7 +2216,8 @@
     "urn:li:activity:7534852279997407232",
     "urn:li:activity:7534828503788093440",
     "urn:li:activity:7534828529654349824",
-    "urn:li:activity:7534828559694155776"
+    "urn:li:activity:7534828559694155776",
+    "urn:li:activity:7535538212514111489"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -26728,9 +26729,10 @@
       "email": "niha@sapphiresoftwaresolutions.com",
       "thread_id": "1a23f9397310af62",
       "message_id": "1a23f9397310af62",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T11:12:47.927506"
+      "timestamp": "2026-12-04T11:12:47.927506",
+      "followup_timestamp": "2026-12-07T10:57:25.815406"
     },
     {
       "urn": "urn:li:activity:7534531720226762752",
@@ -26738,9 +26740,10 @@
       "email": "hr@aethercoretechnologies.in",
       "thread_id": "1a240583478d5f55",
       "message_id": "1a240583478d5f55",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T14:47:33.659764"
+      "timestamp": "2026-12-04T14:47:33.659764",
+      "followup_timestamp": "2026-12-07T10:57:28.426883"
     },
     {
       "urn": "urn:li:activity:7534531588588466176",
@@ -26748,9 +26751,10 @@
       "email": "resume@fiddleleafsolutions.com",
       "thread_id": "1a240583f0f82bc5",
       "message_id": "1a240583f0f82bc5",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T14:47:36.535694"
+      "timestamp": "2026-12-04T14:47:36.535694",
+      "followup_timestamp": "2026-12-07T10:57:30.702183"
     },
     {
       "urn": "urn:li:activity:7534524245528178688",
@@ -26758,9 +26762,10 @@
       "email": "Khalil@weradioactive.com",
       "thread_id": "1a240584a4ff39d2",
       "message_id": "1a240584a4ff39d2",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T14:47:38.840276"
+      "timestamp": "2026-12-04T14:47:38.840276",
+      "followup_timestamp": "2026-12-07T10:57:33.198453"
     },
     {
       "urn": "urn:li:activity:7534524287303712769",
@@ -26768,9 +26773,10 @@
       "email": "Khalil@weradioactive.com",
       "thread_id": "1a2405853488e321",
       "message_id": "1a2405853488e321",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T14:47:41.060944"
+      "timestamp": "2026-12-04T14:47:41.060944",
+      "followup_timestamp": "2026-12-07T10:57:35.665232"
     },
     {
       "urn": "urn:li:activity:7534523803352064000",
@@ -26778,9 +26784,10 @@
       "email": "Khalil@weradioactive.com",
       "thread_id": "1a240585b57556e5",
       "message_id": "1a240585b57556e5",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T14:47:43.286835"
+      "timestamp": "2026-12-04T14:47:43.286835",
+      "followup_timestamp": "2026-12-07T10:57:38.381815"
     },
     {
       "urn": "urn:li:activity:7534478216934367232",
@@ -26788,9 +26795,10 @@
       "email": "Khalil@weradioactive.com",
       "thread_id": "1a240586fab385f7",
       "message_id": "1a240586fab385f7",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T14:47:48.216881"
+      "timestamp": "2026-12-04T14:47:48.216881",
+      "followup_timestamp": "2026-12-07T10:57:40.766996"
     },
     {
       "urn": "urn:li:activity:7534534752717115392",
@@ -26798,7 +26806,7 @@
       "email": "nidhibalar754@gmail.com",
       "thread_id": "1a2409c8a7950d13",
       "message_id": "1a2409c8a7950d13",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-04T16:02:11.941000"
     },
@@ -26808,9 +26816,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a2411bf3835479b",
       "message_id": "1a2411bf3835479b",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T18:21:21.486139"
+      "timestamp": "2026-12-04T18:21:21.486139",
+      "followup_timestamp": "2026-12-07T10:57:44.878318"
     },
     {
       "urn": "urn:li:activity:7534573230800625664",
@@ -26818,9 +26827,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a2411bfef81c0a6",
       "message_id": "1a2411bfef81c0a6",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T18:21:24.430835"
+      "timestamp": "2026-12-04T18:21:24.430835",
+      "followup_timestamp": "2026-12-07T10:57:47.264159"
     },
     {
       "urn": "urn:li:activity:7534573310123274240",
@@ -26828,9 +26838,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a2411c085bc6a54",
       "message_id": "1a2411c085bc6a54",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T18:21:27.229710"
+      "timestamp": "2026-12-04T18:21:27.229710",
+      "followup_timestamp": "2026-12-07T10:57:49.730667"
     },
     {
       "urn": "urn:li:activity:7534573381145292800",
@@ -26838,9 +26849,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a2411c15e1a0cfe",
       "message_id": "1a2411c15e1a0cfe",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T18:21:29.942621"
+      "timestamp": "2026-12-04T18:21:29.942621",
+      "followup_timestamp": "2026-12-07T10:57:52.363855"
     },
     {
       "urn": "urn:li:activity:7534573166397145088",
@@ -26848,9 +26860,10 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a2411c1e9f8b81f",
       "message_id": "1a2411c1e9f8b81f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-04T18:21:32.325708"
+      "timestamp": "2026-12-04T18:21:32.325708",
+      "followup_timestamp": "2026-12-07T10:57:54.913943"
     },
     {
       "urn": "urn:li:activity:7534852279997407232",
@@ -26858,9 +26871,10 @@
       "email": "rishitha.b@martinettechnologies.com",
       "thread_id": "1a244da919dea137",
       "message_id": "1a244da919dea137",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-05T11:48:24.933686"
+      "timestamp": "2026-12-05T11:48:24.933686",
+      "followup_timestamp": "2026-12-07T10:57:57.380165"
     },
     {
       "urn": "urn:li:activity:7534828503788093440",
@@ -26868,9 +26882,10 @@
       "email": "Khalil@weradioactive.com",
       "thread_id": "1a244da99d0dd203",
       "message_id": "1a244da99d0dd203",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-05T11:48:27.190986"
+      "timestamp": "2026-12-05T11:48:27.190986",
+      "followup_timestamp": "2026-12-07T10:57:59.847786"
     },
     {
       "urn": "urn:li:activity:7534828529654349824",
@@ -26878,9 +26893,10 @@
       "email": "Khalil@weradioactive.com",
       "thread_id": "1a244daa3aa650c4",
       "message_id": "1a244daa3aa650c4",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-05T11:48:29.444398"
+      "timestamp": "2026-12-05T11:48:29.444398",
+      "followup_timestamp": "2026-12-07T10:58:02.117336"
     },
     {
       "urn": "urn:li:activity:7534828559694155776",
@@ -26888,9 +26904,20 @@
       "email": "Khalil@weradioactive.com",
       "thread_id": "1a244daaca391e11",
       "message_id": "1a244daaca391e11",
+      "followed_up": true,
+      "source": "search",
+      "timestamp": "2026-12-05T11:48:32.187219",
+      "followup_timestamp": "2026-12-07T10:58:04.537479"
+    },
+    {
+      "urn": "urn:li:activity:7535538212514111489",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535538212514111489",
+      "email": "talent@brightaxis.ai",
+      "thread_id": "1a24ef891421b092",
+      "message_id": "1a24ef891421b092",
       "followed_up": false,
       "source": "search",
-      "timestamp": "2026-12-05T11:48:32.187219"
+      "timestamp": "2026-12-07T10:57:23.164000"
     }
   ]
 }
