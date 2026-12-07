@@ -2229,7 +2229,10 @@
     "urn:li:activity:7535626749381054464",
     "urn:li:activity:7535594212482891776",
     "urn:li:activity:7535586477406298112",
-    "urn:li:activity:7535651274432786433"
+    "urn:li:activity:7535651274432786433",
+    "urn:li:activity:7535638383520473088",
+    "urn:li:activity:7535635354653966336",
+    "urn:li:activity:7535635211720658944"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3440,7 +3443,8 @@
     "inderpreetk@toshiconsulting.com",
     "nidhi.balar754@gmail.com",
     "Shivani.singh@appzime.com",
-    "rabiulhasanwevdev@outlook.com"
+    "rabiulhasanwevdev@outlook.com",
+    "Soniya.raghuwanshi@huemot.com"
   ],
   "contacted_details": [
     {
@@ -27059,6 +27063,36 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-07T16:09:59.356204"
+    },
+    {
+      "urn": "urn:li:activity:7535638383520473088",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535638383520473088",
+      "email": "Soniya.raghuwanshi@huemot.com",
+      "thread_id": "1a2503d21b98afde",
+      "message_id": "1a2503d21b98afde",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-07T16:51:53.517478"
+    },
+    {
+      "urn": "urn:li:activity:7535635354653966336",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535635354653966336",
+      "email": "Niharika.sahu@huemot.com",
+      "thread_id": "1a2503d2aab43b18",
+      "message_id": "1a2503d2aab43b18",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-07T16:51:56.248078"
+    },
+    {
+      "urn": "urn:li:activity:7535635211720658944",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535635211720658944",
+      "email": "vedika.pakhale@huemot.com",
+      "thread_id": "1a2503d359fb048b",
+      "message_id": "1a2503d359fb048b",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-07T16:51:58.494020"
     }
   ]
 }
