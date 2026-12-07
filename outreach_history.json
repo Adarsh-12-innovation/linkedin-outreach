@@ -2225,7 +2225,10 @@
     "urn:li:activity:7535595266242932736",
     "urn:li:activity:7535587321954590720",
     "urn:li:activity:7535583050240532480",
-    "urn:li:activity:7535577617006014464"
+    "urn:li:activity:7535577617006014464",
+    "urn:li:activity:7535626749381054464",
+    "urn:li:activity:7535594212482891776",
+    "urn:li:activity:7535586477406298112"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3433,7 +3436,10 @@
     "sai.tvn@glidersys.com",
     "hr@lexavate.com",
     "immuaaz78@gmail.com",
-    "inderpreetk@toshiconsulting.com"
+    "inderpreetk@toshiconsulting.com",
+    "nidhi.balar754@gmail.com",
+    "Shivani.singh@appzime.com",
+    "rabiulhasanwevdev@outlook.com"
   ],
   "contacted_details": [
     {
@@ -27012,6 +27018,36 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-07T13:34:15.949506"
+    },
+    {
+      "urn": "urn:li:activity:7535626749381054464",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535626749381054464",
+      "email": "nidhi.balar754@gmail.com",
+      "thread_id": "1a24fc53f74d8c06",
+      "message_id": "1a24fc53f74d8c06",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-07T14:40:57.232402"
+    },
+    {
+      "urn": "urn:li:activity:7535594212482891776",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535594212482891776",
+      "email": "Shivani.singh@appzime.com",
+      "thread_id": "1a24fc5491c1a539",
+      "message_id": "1a24fc5491c1a539",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-07T14:40:59.703079"
+    },
+    {
+      "urn": "urn:li:activity:7535586477406298112",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535586477406298112",
+      "email": "rabiulhasanwevdev@outlook.com",
+      "thread_id": "1a24fc55348aa0be",
+      "message_id": "1a24fc55348aa0be",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-07T14:41:02.249389"
     }
   ]
 }
