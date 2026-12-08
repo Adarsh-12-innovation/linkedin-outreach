@@ -2234,7 +2234,10 @@
     "urn:li:activity:7535635354653966336",
     "urn:li:activity:7535635211720658944",
     "urn:li:activity:7535682816307748865",
-    "urn:li:activity:7535668851007438848"
+    "urn:li:activity:7535668851007438848",
+    "urn:li:activity:7535928421479030784",
+    "urn:li:activity:7535926253841768448",
+    "urn:li:activity:7535922917205942272"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3446,7 +3449,9 @@
     "nidhi.balar754@gmail.com",
     "Shivani.singh@appzime.com",
     "rabiulhasanwevdev@outlook.com",
-    "Soniya.raghuwanshi@huemot.com"
+    "Soniya.raghuwanshi@huemot.com",
+    "Shruti.s@mindtelglobal.com",
+    "Varalakshmi.P@ashudividend.com"
   ],
   "contacted_details": [
     {
@@ -27115,6 +27120,36 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-07T18:30:12.054547"
+    },
+    {
+      "urn": "urn:li:activity:7535928421479030784",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535928421479030784",
+      "email": "Shruti.s@mindtelglobal.com",
+      "thread_id": "1a2541e473158a59",
+      "message_id": "1a2541e473158a59",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T10:56:40.227754"
+    },
+    {
+      "urn": "urn:li:activity:7535926253841768448",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535926253841768448",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a2541e4f4f3f08f",
+      "message_id": "1a2541e4f4f3f08f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T10:56:42.277437"
+    },
+    {
+      "urn": "urn:li:activity:7535922917205942272",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535922917205942272",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a2541e579dd1633",
+      "message_id": "1a2541e579dd1633",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T10:56:44.318438"
     }
   ]
 }
