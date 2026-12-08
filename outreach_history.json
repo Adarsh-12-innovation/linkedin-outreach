@@ -2237,7 +2237,18 @@
     "urn:li:activity:7535668851007438848",
     "urn:li:activity:7535928421479030784",
     "urn:li:activity:7535926253841768448",
-    "urn:li:activity:7535922917205942272"
+    "urn:li:activity:7535922917205942272",
+    "urn:li:activity:7535962250742829056",
+    "urn:li:activity:7535956778342096896",
+    "urn:li:activity:7535955948226650112",
+    "urn:li:activity:7535954768356368384",
+    "urn:li:activity:7535949952888373248",
+    "urn:li:activity:7535949554689597440",
+    "urn:li:activity:7535939039577710593",
+    "urn:li:activity:7535938637880893440",
+    "urn:li:activity:7535937283871547392",
+    "urn:li:activity:7535935480194994176",
+    "urn:li:activity:7535914497845239808"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -27150,6 +27161,116 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-08T10:56:44.318438"
+    },
+    {
+      "urn": "urn:li:activity:7535962250742829056",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535962250742829056",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a2549871e78a87b",
+      "message_id": "1a2549871e78a87b",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:06.443450"
+    },
+    {
+      "urn": "urn:li:activity:7535956778342096896",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535956778342096896",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a2549879804bd7d",
+      "message_id": "1a2549879804bd7d",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:08.328285"
+    },
+    {
+      "urn": "urn:li:activity:7535955948226650112",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535955948226650112",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a254987e7e255da",
+      "message_id": "1a254987e7e255da",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:10.203057"
+    },
+    {
+      "urn": "urn:li:activity:7535954768356368384",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535954768356368384",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a25498872bd1b47",
+      "message_id": "1a25498872bd1b47",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:12.067397"
+    },
+    {
+      "urn": "urn:li:activity:7535949952888373248",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535949952888373248",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a254988e2861325",
+      "message_id": "1a254988e2861325",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:13.992397"
+    },
+    {
+      "urn": "urn:li:activity:7535949554689597440",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535949554689597440",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a2549895cc730b7",
+      "message_id": "1a2549895cc730b7",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:15.887576"
+    },
+    {
+      "urn": "urn:li:activity:7535939039577710593",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535939039577710593",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a254989c6068726",
+      "message_id": "1a254989c6068726",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:17.771969"
+    },
+    {
+      "urn": "urn:li:activity:7535938637880893440",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535938637880893440",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a25498a53559d6a",
+      "message_id": "1a25498a53559d6a",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:19.671578"
+    },
+    {
+      "urn": "urn:li:activity:7535937283871547392",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535937283871547392",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a25498ac7b13964",
+      "message_id": "1a25498ac7b13964",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:21.546259"
+    },
+    {
+      "urn": "urn:li:activity:7535935480194994176",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535935480194994176",
+      "email": "shifa@sourcebae.com",
+      "thread_id": "1a25498b54e69e58",
+      "message_id": "1a25498b54e69e58",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:24.027372"
+    },
+    {
+      "urn": "urn:li:activity:7535914497845239808",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535914497845239808",
+      "email": "chanda@pylonmc.com",
+      "thread_id": "1a25498bdee2582a",
+      "message_id": "1a25498bdee2582a",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T13:10:26.090285"
     }
   ]
 }
