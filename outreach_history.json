@@ -2248,7 +2248,15 @@
     "urn:li:activity:7535938637880893440",
     "urn:li:activity:7535937283871547392",
     "urn:li:activity:7535935480194994176",
-    "urn:li:activity:7535914497845239808"
+    "urn:li:activity:7535914497845239808",
+    "urn:li:activity:7536020411491377153",
+    "urn:li:activity:7536013521352949760",
+    "urn:li:activity:7536010011995439106",
+    "urn:li:activity:7535991279114166274",
+    "urn:li:activity:7535986494289797120",
+    "urn:li:activity:7535984332901859329",
+    "urn:li:activity:7535977553447170049",
+    "urn:li:activity:7535973187369480193"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3462,7 +3470,10 @@
     "rabiulhasanwevdev@outlook.com",
     "Soniya.raghuwanshi@huemot.com",
     "Shruti.s@mindtelglobal.com",
-    "Varalakshmi.P@ashudividend.com"
+    "Varalakshmi.P@ashudividend.com",
+    "svconsultants213@gmail.com",
+    "hr@synfowebs.com",
+    "shivam@interactivetbs.com"
   ],
   "contacted_details": [
     {
@@ -26958,9 +26969,10 @@
       "email": "talent@brightaxis.ai",
       "thread_id": "1a24ef891421b092",
       "message_id": "1a24ef891421b092",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T10:57:23.164000"
+      "timestamp": "2026-12-07T10:57:23.164000",
+      "followup_timestamp": "2026-12-08T16:32:48.502395"
     },
     {
       "urn": "urn:li:activity:7535602333955723264",
@@ -27271,6 +27283,86 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-08T13:10:26.090285"
+    },
+    {
+      "urn": "urn:li:activity:7536020411491377153",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536020411491377153",
+      "email": "svconsultants213@gmail.com",
+      "thread_id": "1a25551b93d234c9",
+      "message_id": "1a25551b93d234c9",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:28.882317"
+    },
+    {
+      "urn": "urn:li:activity:7536013521352949760",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536013521352949760",
+      "email": "rikhitapadmaa@gmail.com",
+      "thread_id": "1a25551c493cfcbb",
+      "message_id": "1a25551c493cfcbb",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:32.325043"
+    },
+    {
+      "urn": "urn:li:activity:7536010011995439106",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536010011995439106",
+      "email": "harsha@code1.dev",
+      "thread_id": "1a25551cea3385f4",
+      "message_id": "1a25551cea3385f4",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:34.626541"
+    },
+    {
+      "urn": "urn:li:activity:7535991279114166274",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535991279114166274",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a25551d7388aa20",
+      "message_id": "1a25551d7388aa20",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:36.828265"
+    },
+    {
+      "urn": "urn:li:activity:7535986494289797120",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535986494289797120",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a25551df944bf95",
+      "message_id": "1a25551df944bf95",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:38.829619"
+    },
+    {
+      "urn": "urn:li:activity:7535984332901859329",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535984332901859329",
+      "email": "hr@synfowebs.com",
+      "thread_id": "1a25551e8aec2f6d",
+      "message_id": "1a25551e8aec2f6d",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:41.295157"
+    },
+    {
+      "urn": "urn:li:activity:7535977553447170049",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535977553447170049",
+      "email": "shivam@interactivetbs.com",
+      "thread_id": "1a25551f06b96587",
+      "message_id": "1a25551f06b96587",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:43.485456"
+    },
+    {
+      "urn": "urn:li:activity:7535973187369480193",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535973187369480193",
+      "email": "jessiev@secondtalent.com",
+      "thread_id": "1a25551faa565be9",
+      "message_id": "1a25551faa565be9",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-08T16:32:46.147765"
     }
   ]
 }
