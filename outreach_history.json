@@ -2270,7 +2270,8 @@
     "urn:li:activity:7536299043334041600",
     "urn:li:activity:7536292805854302209",
     "urn:li:activity:7536318242483486720",
-    "urn:li:activity:7536360943069429760"
+    "urn:li:activity:7536360943069429760",
+    "urn:li:activity:7536392732047536128"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3494,7 +3495,8 @@
     "hr@orogoo.com",
     "sreethu.u@apideltech.com",
     "jobs@nyneinfo.com",
-    "tejeswara.u@izeetek.com"
+    "tejeswara.u@izeetek.com",
+    "hirewithmeenal@outlook.com"
   ],
   "contacted_details": [
     {
@@ -27197,9 +27199,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a2541e4f4f3f08f",
       "message_id": "1a2541e4f4f3f08f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T10:56:42.277437"
+      "timestamp": "2026-12-08T10:56:42.277437",
+      "followup_timestamp": "2026-12-09T18:20:53.919088"
     },
     {
       "urn": "urn:li:activity:7535922917205942272",
@@ -27207,9 +27210,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a2541e579dd1633",
       "message_id": "1a2541e579dd1633",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T10:56:44.318438"
+      "timestamp": "2026-12-08T10:56:44.318438",
+      "followup_timestamp": "2026-12-09T18:20:56.376528"
     },
     {
       "urn": "urn:li:activity:7535962250742829056",
@@ -27540,6 +27544,16 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-09T16:41:52.815758"
+    },
+    {
+      "urn": "urn:li:activity:7536392732047536128",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536392732047536128",
+      "email": "hirewithmeenal@outlook.com",
+      "thread_id": "1a25adb4aa61e04a",
+      "message_id": "1a25adb4aa61e04a",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T18:20:51.359446"
     }
   ]
 }
