@@ -2256,7 +2256,9 @@
     "urn:li:activity:7535986494289797120",
     "urn:li:activity:7535984332901859329",
     "urn:li:activity:7535977553447170049",
-    "urn:li:activity:7535973187369480193"
+    "urn:li:activity:7535973187369480193",
+    "urn:li:activity:7536259488744595456",
+    "urn:li:activity:7536189492911656960"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3473,7 +3475,9 @@
     "Varalakshmi.P@ashudividend.com",
     "svconsultants213@gmail.com",
     "hr@synfowebs.com",
-    "shivam@interactivetbs.com"
+    "shivam@interactivetbs.com",
+    "ram.k@exaways.com",
+    "ajain@infoobject.com"
   ],
   "contacted_details": [
     {
@@ -26980,9 +26984,10 @@
       "email": "chinni@compugra.com",
       "thread_id": "1a24f87e87326973",
       "message_id": "1a24f87e87326973",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:33:57.441114"
+      "timestamp": "2026-12-07T13:33:57.441114",
+      "followup_timestamp": "2026-12-09T10:23:14.722357"
     },
     {
       "urn": "urn:li:activity:7535596378626945024",
@@ -26990,9 +26995,10 @@
       "email": "deepti@toshiconsulting.in",
       "thread_id": "1a24f87f3985ed7c",
       "message_id": "1a24f87f3985ed7c",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:33:59.574468"
+      "timestamp": "2026-12-07T13:33:59.574468",
+      "followup_timestamp": "2026-12-09T10:23:17.354218"
     },
     {
       "urn": "urn:li:activity:7535595791302868992",
@@ -27000,9 +27006,10 @@
       "email": "sai.tvn@glidersys.com",
       "thread_id": "1a24f87fa5c2d9fa",
       "message_id": "1a24f87fa5c2d9fa",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:34:01.651239"
+      "timestamp": "2026-12-07T13:34:01.651239",
+      "followup_timestamp": "2026-12-09T10:23:19.685994"
     },
     {
       "urn": "urn:li:activity:7535595850069327872",
@@ -27010,9 +27017,10 @@
       "email": "sai.tvn@glidersys.com",
       "thread_id": "1a24f8802b0ab6ea",
       "message_id": "1a24f8802b0ab6ea",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:34:03.771639"
+      "timestamp": "2026-12-07T13:34:03.771639",
+      "followup_timestamp": "2026-12-09T10:23:22.231056"
     },
     {
       "urn": "urn:li:activity:7535595266242932736",
@@ -27020,9 +27028,10 @@
       "email": "hr@sparkinfosol.com",
       "thread_id": "1a24f88182428e7e",
       "message_id": "1a24f88182428e7e",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:34:09.398160"
+      "timestamp": "2026-12-07T13:34:09.398160",
+      "followup_timestamp": "2026-12-09T10:23:24.940988"
     },
     {
       "urn": "urn:li:activity:7535587321954590720",
@@ -27030,9 +27039,10 @@
       "email": "hr@lexavate.com",
       "thread_id": "1a24f8820b70cc05",
       "message_id": "1a24f8820b70cc05",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:34:11.691911"
+      "timestamp": "2026-12-07T13:34:11.691911",
+      "followup_timestamp": "2026-12-09T10:23:28.269239"
     },
     {
       "urn": "urn:li:activity:7535583050240532480",
@@ -27040,9 +27050,10 @@
       "email": "immuaaz78@gmail.com",
       "thread_id": "1a24f882b73e6950",
       "message_id": "1a24f882b73e6950",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:34:13.941018"
+      "timestamp": "2026-12-07T13:34:13.941018",
+      "followup_timestamp": "2026-12-09T10:23:30.618143"
     },
     {
       "urn": "urn:li:activity:7535577617006014464",
@@ -27050,9 +27061,10 @@
       "email": "inderpreetk@toshiconsulting.com",
       "thread_id": "1a24f8833b93b879",
       "message_id": "1a24f8833b93b879",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T13:34:15.949506"
+      "timestamp": "2026-12-07T13:34:15.949506",
+      "followup_timestamp": "2026-12-09T10:23:33.565557"
     },
     {
       "urn": "urn:li:activity:7535626749381054464",
@@ -27060,7 +27072,7 @@
       "email": "nidhi.balar754@gmail.com",
       "thread_id": "1a24fc53f74d8c06",
       "message_id": "1a24fc53f74d8c06",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-07T14:40:57.232402"
     },
@@ -27070,9 +27082,10 @@
       "email": "Shivani.singh@appzime.com",
       "thread_id": "1a24fc5491c1a539",
       "message_id": "1a24fc5491c1a539",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T14:40:59.703079"
+      "timestamp": "2026-12-07T14:40:59.703079",
+      "followup_timestamp": "2026-12-09T10:23:36.605799"
     },
     {
       "urn": "urn:li:activity:7535586477406298112",
@@ -27080,9 +27093,10 @@
       "email": "rabiulhasanwevdev@outlook.com",
       "thread_id": "1a24fc55348aa0be",
       "message_id": "1a24fc55348aa0be",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T14:41:02.249389"
+      "timestamp": "2026-12-07T14:41:02.249389",
+      "followup_timestamp": "2026-12-09T10:23:38.988339"
     },
     {
       "urn": "urn:li:activity:7535651274432786433",
@@ -27090,9 +27104,10 @@
       "email": "chinni@compugra.com",
       "thread_id": "1a25016c3fa57df6",
       "message_id": "1a25016c3fa57df6",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T16:09:59.356204"
+      "timestamp": "2026-12-07T16:09:59.356204",
+      "followup_timestamp": "2026-12-09T10:23:41.785016"
     },
     {
       "urn": "urn:li:activity:7535638383520473088",
@@ -27100,9 +27115,10 @@
       "email": "Soniya.raghuwanshi@huemot.com",
       "thread_id": "1a2503d21b98afde",
       "message_id": "1a2503d21b98afde",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T16:51:53.517478"
+      "timestamp": "2026-12-07T16:51:53.517478",
+      "followup_timestamp": "2026-12-09T10:23:44.581226"
     },
     {
       "urn": "urn:li:activity:7535635354653966336",
@@ -27110,9 +27126,10 @@
       "email": "Niharika.sahu@huemot.com",
       "thread_id": "1a2503d2aab43b18",
       "message_id": "1a2503d2aab43b18",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T16:51:56.248078"
+      "timestamp": "2026-12-07T16:51:56.248078",
+      "followup_timestamp": "2026-12-09T10:23:47.544417"
     },
     {
       "urn": "urn:li:activity:7535635211720658944",
@@ -27120,9 +27137,10 @@
       "email": "vedika.pakhale@huemot.com",
       "thread_id": "1a2503d359fb048b",
       "message_id": "1a2503d359fb048b",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T16:51:58.494020"
+      "timestamp": "2026-12-07T16:51:58.494020",
+      "followup_timestamp": "2026-12-09T10:23:50.183392"
     },
     {
       "urn": "urn:li:activity:7535682816307748865",
@@ -27130,7 +27148,7 @@
       "email": "hasini.rageesh@vitimcloud.com",
       "thread_id": "1a2509719ea51a91",
       "message_id": "1a2509719ea51a91",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-07T18:30:09.835119"
     },
@@ -27140,9 +27158,10 @@
       "email": "sonali.girhe@follextechnology.com",
       "thread_id": "1a2509722d6fda77",
       "message_id": "1a2509722d6fda77",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-07T18:30:12.054547"
+      "timestamp": "2026-12-07T18:30:12.054547",
+      "followup_timestamp": "2026-12-09T10:23:53.463379"
     },
     {
       "urn": "urn:li:activity:7535928421479030784",
@@ -27363,6 +27382,26 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-08T16:32:46.147765"
+    },
+    {
+      "urn": "urn:li:activity:7536259488744595456",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536259488744595456",
+      "email": "ram.k@exaways.com",
+      "thread_id": "1a25925f36ba835a",
+      "message_id": "1a25925f36ba835a",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T10:23:09.221951"
+    },
+    {
+      "urn": "urn:li:activity:7536189492911656960",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536189492911656960",
+      "email": "ajain@infoobject.com",
+      "thread_id": "1a25925fe1936abc",
+      "message_id": "1a25925fe1936abc",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T10:23:12.257371"
     }
   ]
 }
