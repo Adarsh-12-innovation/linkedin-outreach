@@ -2269,7 +2269,8 @@
     "urn:li:activity:7536307735563264001",
     "urn:li:activity:7536299043334041600",
     "urn:li:activity:7536292805854302209",
-    "urn:li:activity:7536318242483486720"
+    "urn:li:activity:7536318242483486720",
+    "urn:li:activity:7536360943069429760"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -27185,9 +27186,10 @@
       "email": "Shruti.s@mindtelglobal.com",
       "thread_id": "1a2541e473158a59",
       "message_id": "1a2541e473158a59",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T10:56:40.227754"
+      "timestamp": "2026-12-08T10:56:40.227754",
+      "followup_timestamp": "2026-12-09T16:41:55.282915"
     },
     {
       "urn": "urn:li:activity:7535926253841768448",
@@ -27528,6 +27530,16 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-09T14:46:54.407759"
+    },
+    {
+      "urn": "urn:li:activity:7536360943069429760",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536360943069429760",
+      "email": "Shivani.s.soni@oaktreecloud.com",
+      "thread_id": "1a25a80af9015742",
+      "message_id": "1a25a80af9015742",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T16:41:52.815758"
     }
   ]
 }
