@@ -2258,7 +2258,17 @@
     "urn:li:activity:7535977553447170049",
     "urn:li:activity:7535973187369480193",
     "urn:li:activity:7536259488744595456",
-    "urn:li:activity:7536189492911656960"
+    "urn:li:activity:7536189492911656960",
+    "urn:li:activity:7536331206850736128",
+    "urn:li:activity:7536325343402696704",
+    "urn:li:activity:7536320187260829696",
+    "urn:li:activity:7536318050229383169",
+    "urn:li:activity:7536312973334749184",
+    "urn:li:activity:7536309617656492033",
+    "urn:li:activity:7536307858624364545",
+    "urn:li:activity:7536307735563264001",
+    "urn:li:activity:7536299043334041600",
+    "urn:li:activity:7536292805854302209"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3477,7 +3487,11 @@
     "hr@synfowebs.com",
     "shivam@interactivetbs.com",
     "ram.k@exaways.com",
-    "ajain@infoobject.com"
+    "ajain@infoobject.com",
+    "info@softcodess.com",
+    "hr@orogoo.com",
+    "sreethu.u@apideltech.com",
+    "jobs@nyneinfo.com"
   ],
   "contacted_details": [
     {
@@ -27402,6 +27416,106 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-09T10:23:12.257371"
+    },
+    {
+      "urn": "urn:li:activity:7536331206850736128",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536331206850736128",
+      "email": "Varalakshmi.P@ashudividend.com",
+      "thread_id": "1a259bb3e871a03f",
+      "message_id": "1a259bb3e871a03f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:13.787860"
+    },
+    {
+      "urn": "urn:li:activity:7536325343402696704",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536325343402696704",
+      "email": "info@softcodess.com",
+      "thread_id": "1a259bb482546e9d",
+      "message_id": "1a259bb482546e9d",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:16.111405"
+    },
+    {
+      "urn": "urn:li:activity:7536320187260829696",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536320187260829696",
+      "email": "hr@orogoo.com",
+      "thread_id": "1a259bb50e2cbe54",
+      "message_id": "1a259bb50e2cbe54",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:18.182667"
+    },
+    {
+      "urn": "urn:li:activity:7536318050229383169",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536318050229383169",
+      "email": "info@softcodess.com",
+      "thread_id": "1a259bb5967d81f0",
+      "message_id": "1a259bb5967d81f0",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:20.440125"
+    },
+    {
+      "urn": "urn:li:activity:7536312973334749184",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536312973334749184",
+      "email": "sreethu.u@apideltech.com",
+      "thread_id": "1a259bb6d5455be5",
+      "message_id": "1a259bb6d5455be5",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:25.499726"
+    },
+    {
+      "urn": "urn:li:activity:7536309617656492033",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536309617656492033",
+      "email": "archanaa.srivastav@vitimcloud.com",
+      "thread_id": "1a259bb75ad24fd3",
+      "message_id": "1a259bb75ad24fd3",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:27.954991"
+    },
+    {
+      "urn": "urn:li:activity:7536307858624364545",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536307858624364545",
+      "email": "HR@vitimcloud.com",
+      "thread_id": "1a259bb7e2867f33",
+      "message_id": "1a259bb7e2867f33",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:30.165554"
+    },
+    {
+      "urn": "urn:li:activity:7536307735563264001",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536307735563264001",
+      "email": "HR@vitimcloud.com",
+      "thread_id": "1a259bb88272408b",
+      "message_id": "1a259bb88272408b",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:32.701985"
+    },
+    {
+      "urn": "urn:li:activity:7536299043334041600",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536299043334041600",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a259bb930f89a39",
+      "message_id": "1a259bb930f89a39",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:34.918278"
+    },
+    {
+      "urn": "urn:li:activity:7536292805854302209",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536292805854302209",
+      "email": "jobs@nyneinfo.com",
+      "thread_id": "1a259bb9bfd03a7f",
+      "message_id": "1a259bb9bfd03a7f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T13:06:37.110977"
     }
   ]
 }
