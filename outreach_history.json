@@ -2268,7 +2268,8 @@
     "urn:li:activity:7536307858624364545",
     "urn:li:activity:7536307735563264001",
     "urn:li:activity:7536299043334041600",
-    "urn:li:activity:7536292805854302209"
+    "urn:li:activity:7536292805854302209",
+    "urn:li:activity:7536318242483486720"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3491,7 +3492,8 @@
     "info@softcodess.com",
     "hr@orogoo.com",
     "sreethu.u@apideltech.com",
-    "jobs@nyneinfo.com"
+    "jobs@nyneinfo.com",
+    "tejeswara.u@izeetek.com"
   ],
   "contacted_details": [
     {
@@ -27516,6 +27518,16 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-09T13:06:37.110977"
+    },
+    {
+      "urn": "urn:li:activity:7536318242483486720",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536318242483486720",
+      "email": "tejeswara.u@izeetek.com",
+      "thread_id": "1a25a17685dfe97c",
+      "message_id": "1a25a17685dfe97c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-09T14:46:54.407759"
     }
   ]
 }
