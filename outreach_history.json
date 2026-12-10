@@ -2284,7 +2284,9 @@
     "urn:li:activity:7536726013733576705",
     "urn:li:activity:7536716735832289280",
     "urn:li:activity:7536704475080753152",
-    "urn:li:activity:7536699535482474496"
+    "urn:li:activity:7536699535482474496",
+    "urn:li:activity:7536751516133588992",
+    "urn:li:activity:7536742512313556992"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3513,7 +3515,9 @@
     "Sujaan.gurjar@4mationpartners.com",
     "shravani.v@martinettechnologies.com",
     "chaithanya.j@eslabs.net",
-    "hr@harihans.co.in"
+    "hr@harihans.co.in",
+    "careers@civicdatalab.in",
+    "rsharma1@forcecraver.com"
   ],
   "contacted_details": [
     {
@@ -27446,9 +27450,10 @@
       "email": "ram.k@exaways.com",
       "thread_id": "1a25925f36ba835a",
       "message_id": "1a25925f36ba835a",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T10:23:09.221951"
+      "timestamp": "2026-12-09T10:23:09.221951",
+      "followup_timestamp": "2026-12-10T17:51:39.054342"
     },
     {
       "urn": "urn:li:activity:7536189492911656960",
@@ -27456,7 +27461,7 @@
       "email": "ajain@infoobject.com",
       "thread_id": "1a25925fe1936abc",
       "message_id": "1a25925fe1936abc",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-09T10:23:12.257371"
     },
@@ -27719,6 +27724,26 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-10T15:28:47.983152"
+    },
+    {
+      "urn": "urn:li:activity:7536751516133588992",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536751516133588992",
+      "email": "careers@civicdatalab.in",
+      "thread_id": "1a25fe6d8507add2",
+      "message_id": "1a25fe6d8507add2",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T17:51:34.227589"
+    },
+    {
+      "urn": "urn:li:activity:7536742512313556992",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536742512313556992",
+      "email": "rsharma1@forcecraver.com",
+      "thread_id": "1a25fe6e198fd876",
+      "message_id": "1a25fe6e198fd876",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T17:51:36.225859"
     }
   ]
 }
