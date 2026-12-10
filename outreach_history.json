@@ -2271,7 +2271,10 @@
     "urn:li:activity:7536292805854302209",
     "urn:li:activity:7536318242483486720",
     "urn:li:activity:7536360943069429760",
-    "urn:li:activity:7536392732047536128"
+    "urn:li:activity:7536392732047536128",
+    "urn:li:activity:7536662294999494656",
+    "urn:li:activity:7536660262167142400",
+    "urn:li:activity:7536619673816133632"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -27221,9 +27224,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a2549871e78a87b",
       "message_id": "1a2549871e78a87b",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:06.443450"
+      "timestamp": "2026-12-08T13:10:06.443450",
+      "followup_timestamp": "2026-12-10T11:41:04.776872"
     },
     {
       "urn": "urn:li:activity:7535956778342096896",
@@ -27231,9 +27235,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a2549879804bd7d",
       "message_id": "1a2549879804bd7d",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:08.328285"
+      "timestamp": "2026-12-08T13:10:08.328285",
+      "followup_timestamp": "2026-12-10T11:41:07.479940"
     },
     {
       "urn": "urn:li:activity:7535955948226650112",
@@ -27241,9 +27246,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a254987e7e255da",
       "message_id": "1a254987e7e255da",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:10.203057"
+      "timestamp": "2026-12-08T13:10:10.203057",
+      "followup_timestamp": "2026-12-10T11:41:10.560267"
     },
     {
       "urn": "urn:li:activity:7535954768356368384",
@@ -27251,9 +27257,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a25498872bd1b47",
       "message_id": "1a25498872bd1b47",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:12.067397"
+      "timestamp": "2026-12-08T13:10:12.067397",
+      "followup_timestamp": "2026-12-10T11:41:13.485500"
     },
     {
       "urn": "urn:li:activity:7535949952888373248",
@@ -27261,9 +27268,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a254988e2861325",
       "message_id": "1a254988e2861325",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:13.992397"
+      "timestamp": "2026-12-08T13:10:13.992397",
+      "followup_timestamp": "2026-12-10T11:41:16.174152"
     },
     {
       "urn": "urn:li:activity:7535949554689597440",
@@ -27271,9 +27279,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a2549895cc730b7",
       "message_id": "1a2549895cc730b7",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:15.887576"
+      "timestamp": "2026-12-08T13:10:15.887576",
+      "followup_timestamp": "2026-12-10T11:41:18.896945"
     },
     {
       "urn": "urn:li:activity:7535939039577710593",
@@ -27281,9 +27290,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a254989c6068726",
       "message_id": "1a254989c6068726",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:17.771969"
+      "timestamp": "2026-12-08T13:10:17.771969",
+      "followup_timestamp": "2026-12-10T11:41:21.687549"
     },
     {
       "urn": "urn:li:activity:7535938637880893440",
@@ -27291,9 +27301,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a25498a53559d6a",
       "message_id": "1a25498a53559d6a",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:19.671578"
+      "timestamp": "2026-12-08T13:10:19.671578",
+      "followup_timestamp": "2026-12-10T11:41:23.905491"
     },
     {
       "urn": "urn:li:activity:7535937283871547392",
@@ -27301,9 +27312,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a25498ac7b13964",
       "message_id": "1a25498ac7b13964",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:21.546259"
+      "timestamp": "2026-12-08T13:10:21.546259",
+      "followup_timestamp": "2026-12-10T11:41:26.508407"
     },
     {
       "urn": "urn:li:activity:7535935480194994176",
@@ -27311,9 +27323,10 @@
       "email": "shifa@sourcebae.com",
       "thread_id": "1a25498b54e69e58",
       "message_id": "1a25498b54e69e58",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T13:10:24.027372"
+      "timestamp": "2026-12-08T13:10:24.027372",
+      "followup_timestamp": "2026-12-10T11:41:29.200841"
     },
     {
       "urn": "urn:li:activity:7535914497845239808",
@@ -27321,7 +27334,7 @@
       "email": "chanda@pylonmc.com",
       "thread_id": "1a25498bdee2582a",
       "message_id": "1a25498bdee2582a",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-08T13:10:26.090285"
     },
@@ -27331,9 +27344,10 @@
       "email": "svconsultants213@gmail.com",
       "thread_id": "1a25551b93d234c9",
       "message_id": "1a25551b93d234c9",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:28.882317"
+      "timestamp": "2026-12-08T16:32:28.882317",
+      "followup_timestamp": "2026-12-10T11:41:32.829952"
     },
     {
       "urn": "urn:li:activity:7536013521352949760",
@@ -27341,9 +27355,10 @@
       "email": "rikhitapadmaa@gmail.com",
       "thread_id": "1a25551c493cfcbb",
       "message_id": "1a25551c493cfcbb",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:32.325043"
+      "timestamp": "2026-12-08T16:32:32.325043",
+      "followup_timestamp": "2026-12-10T11:41:35.083467"
     },
     {
       "urn": "urn:li:activity:7536010011995439106",
@@ -27351,9 +27366,10 @@
       "email": "harsha@code1.dev",
       "thread_id": "1a25551cea3385f4",
       "message_id": "1a25551cea3385f4",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:34.626541"
+      "timestamp": "2026-12-08T16:32:34.626541",
+      "followup_timestamp": "2026-12-10T11:41:37.387212"
     },
     {
       "urn": "urn:li:activity:7535991279114166274",
@@ -27361,9 +27377,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a25551d7388aa20",
       "message_id": "1a25551d7388aa20",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:36.828265"
+      "timestamp": "2026-12-08T16:32:36.828265",
+      "followup_timestamp": "2026-12-10T11:41:40.074482"
     },
     {
       "urn": "urn:li:activity:7535986494289797120",
@@ -27371,9 +27388,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a25551df944bf95",
       "message_id": "1a25551df944bf95",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:38.829619"
+      "timestamp": "2026-12-08T16:32:38.829619",
+      "followup_timestamp": "2026-12-10T11:41:42.903408"
     },
     {
       "urn": "urn:li:activity:7535984332901859329",
@@ -27381,9 +27399,10 @@
       "email": "hr@synfowebs.com",
       "thread_id": "1a25551e8aec2f6d",
       "message_id": "1a25551e8aec2f6d",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:41.295157"
+      "timestamp": "2026-12-08T16:32:41.295157",
+      "followup_timestamp": "2026-12-10T11:41:45.681134"
     },
     {
       "urn": "urn:li:activity:7535977553447170049",
@@ -27391,9 +27410,10 @@
       "email": "shivam@interactivetbs.com",
       "thread_id": "1a25551f06b96587",
       "message_id": "1a25551f06b96587",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:43.485456"
+      "timestamp": "2026-12-08T16:32:43.485456",
+      "followup_timestamp": "2026-12-10T11:41:48.222906"
     },
     {
       "urn": "urn:li:activity:7535973187369480193",
@@ -27401,9 +27421,10 @@
       "email": "jessiev@secondtalent.com",
       "thread_id": "1a25551faa565be9",
       "message_id": "1a25551faa565be9",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-08T16:32:46.147765"
+      "timestamp": "2026-12-08T16:32:46.147765",
+      "followup_timestamp": "2026-12-10T11:41:50.685882"
     },
     {
       "urn": "urn:li:activity:7536259488744595456",
@@ -27554,6 +27575,36 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-09T18:20:51.359446"
+    },
+    {
+      "urn": "urn:li:activity:7536662294999494656",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536662294999494656",
+      "email": "nafeeshabano@zenzarttech.com",
+      "thread_id": "1a25e9385213dc16",
+      "message_id": "1a25e9385213dc16",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T11:40:56.056211"
+    },
+    {
+      "urn": "urn:li:activity:7536660262167142400",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536660262167142400",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a25e938e00fc37c",
+      "message_id": "1a25e938e00fc37c",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T11:40:58.460252"
+    },
+    {
+      "urn": "urn:li:activity:7536619673816133632",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536619673816133632",
+      "email": "hirewithmeenal@outlook.com",
+      "thread_id": "1a25e93980256c8e",
+      "message_id": "1a25e93980256c8e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T11:41:01.065784"
     }
   ]
 }
