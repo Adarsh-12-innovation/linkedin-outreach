@@ -2286,7 +2286,9 @@
     "urn:li:activity:7536704475080753152",
     "urn:li:activity:7536699535482474496",
     "urn:li:activity:7536751516133588992",
-    "urn:li:activity:7536742512313556992"
+    "urn:li:activity:7536742512313556992",
+    "urn:li:activity:7533811093094240258",
+    "urn:li:activity:7536806066760638464"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3517,7 +3519,9 @@
     "chaithanya.j@eslabs.net",
     "hr@harihans.co.in",
     "careers@civicdatalab.in",
-    "rsharma1@forcecraver.com"
+    "rsharma1@forcecraver.com",
+    "priyamunde004@gmail.com",
+    "kanishka@gloriousstaffinggroup.com"
   ],
   "contacted_details": [
     {
@@ -27471,9 +27475,10 @@
       "email": "Varalakshmi.P@ashudividend.com",
       "thread_id": "1a259bb3e871a03f",
       "message_id": "1a259bb3e871a03f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T13:06:13.787860"
+      "timestamp": "2026-12-09T13:06:13.787860",
+      "followup_timestamp": "2026-12-10T20:19:36.189861"
     },
     {
       "urn": "urn:li:activity:7536325343402696704",
@@ -27481,9 +27486,10 @@
       "email": "info@softcodess.com",
       "thread_id": "1a259bb482546e9d",
       "message_id": "1a259bb482546e9d",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T13:06:16.111405"
+      "timestamp": "2026-12-09T13:06:16.111405",
+      "followup_timestamp": "2026-12-10T20:19:37.726194"
     },
     {
       "urn": "urn:li:activity:7536320187260829696",
@@ -27491,7 +27497,7 @@
       "email": "hr@orogoo.com",
       "thread_id": "1a259bb50e2cbe54",
       "message_id": "1a259bb50e2cbe54",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-09T13:06:18.182667"
     },
@@ -27501,9 +27507,10 @@
       "email": "info@softcodess.com",
       "thread_id": "1a259bb5967d81f0",
       "message_id": "1a259bb5967d81f0",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T13:06:20.440125"
+      "timestamp": "2026-12-09T13:06:20.440125",
+      "followup_timestamp": "2026-12-10T20:19:39.334502"
     },
     {
       "urn": "urn:li:activity:7536312973334749184",
@@ -27511,9 +27518,10 @@
       "email": "sreethu.u@apideltech.com",
       "thread_id": "1a259bb6d5455be5",
       "message_id": "1a259bb6d5455be5",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T13:06:25.499726"
+      "timestamp": "2026-12-09T13:06:25.499726",
+      "followup_timestamp": "2026-12-10T20:19:40.856017"
     },
     {
       "urn": "urn:li:activity:7536309617656492033",
@@ -27521,7 +27529,7 @@
       "email": "archanaa.srivastav@vitimcloud.com",
       "thread_id": "1a259bb75ad24fd3",
       "message_id": "1a259bb75ad24fd3",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-09T13:06:27.954991"
     },
@@ -27531,7 +27539,7 @@
       "email": "HR@vitimcloud.com",
       "thread_id": "1a259bb7e2867f33",
       "message_id": "1a259bb7e2867f33",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-09T13:06:30.165554"
     },
@@ -27541,7 +27549,7 @@
       "email": "HR@vitimcloud.com",
       "thread_id": "1a259bb88272408b",
       "message_id": "1a259bb88272408b",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-09T13:06:32.701985"
     },
@@ -27551,9 +27559,10 @@
       "email": "rishitha.b@martinettechnologies.com",
       "thread_id": "1a259bb930f89a39",
       "message_id": "1a259bb930f89a39",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T13:06:34.918278"
+      "timestamp": "2026-12-09T13:06:34.918278",
+      "followup_timestamp": "2026-12-10T20:19:42.704983"
     },
     {
       "urn": "urn:li:activity:7536292805854302209",
@@ -27561,9 +27570,10 @@
       "email": "jobs@nyneinfo.com",
       "thread_id": "1a259bb9bfd03a7f",
       "message_id": "1a259bb9bfd03a7f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T13:06:37.110977"
+      "timestamp": "2026-12-09T13:06:37.110977",
+      "followup_timestamp": "2026-12-10T20:19:44.192847"
     },
     {
       "urn": "urn:li:activity:7536318242483486720",
@@ -27571,9 +27581,10 @@
       "email": "tejeswara.u@izeetek.com",
       "thread_id": "1a25a17685dfe97c",
       "message_id": "1a25a17685dfe97c",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T14:46:54.407759"
+      "timestamp": "2026-12-09T14:46:54.407759",
+      "followup_timestamp": "2026-12-10T20:19:45.718007"
     },
     {
       "urn": "urn:li:activity:7536360943069429760",
@@ -27581,7 +27592,7 @@
       "email": "Shivani.s.soni@oaktreecloud.com",
       "thread_id": "1a25a80af9015742",
       "message_id": "1a25a80af9015742",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
       "timestamp": "2026-12-09T16:41:52.815758"
     },
@@ -27591,9 +27602,10 @@
       "email": "hirewithmeenal@outlook.com",
       "thread_id": "1a25adb4aa61e04a",
       "message_id": "1a25adb4aa61e04a",
-      "followed_up": false,
+      "followed_up": true,
       "source": "search",
-      "timestamp": "2026-12-09T18:20:51.359446"
+      "timestamp": "2026-12-09T18:20:51.359446",
+      "followup_timestamp": "2026-12-10T20:19:47.334660"
     },
     {
       "urn": "urn:li:activity:7536662294999494656",
@@ -27744,6 +27756,24 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-10T17:51:36.225859"
+    },
+    {
+      "urn": "urn:li:activity:7533811093094240258",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533811093094240258",
+      "email": "priyamunde004@gmail.com",
+      "thread_id": "1a2619c7045a71e7",
+      "message_id": "1a2619c7045a71e7",
+      "followed_up": false,
+      "timestamp": "2026-12-10T20:19:32.718248"
+    },
+    {
+      "urn": "urn:li:activity:7536806066760638464",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536806066760638464",
+      "email": "kanishka@gloriousstaffinggroup.com",
+      "thread_id": "1a2619c796b05d54",
+      "message_id": "1a2619c796b05d54",
+      "followed_up": false,
+      "timestamp": "2026-12-10T20:19:34.630809"
     }
   ]
 }
