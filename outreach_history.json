@@ -2274,7 +2274,13 @@
     "urn:li:activity:7536392732047536128",
     "urn:li:activity:7536662294999494656",
     "urn:li:activity:7536660262167142400",
-    "urn:li:activity:7536619673816133632"
+    "urn:li:activity:7536619673816133632",
+    "urn:li:activity:7536686766410600448",
+    "urn:li:activity:7536680947929485314",
+    "urn:li:activity:7536680799836864512",
+    "urn:li:activity:7536679925802672129",
+    "urn:li:activity:7536674318316113920",
+    "urn:li:activity:7536671094569689088"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3499,7 +3505,10 @@
     "sreethu.u@apideltech.com",
     "jobs@nyneinfo.com",
     "tejeswara.u@izeetek.com",
-    "hirewithmeenal@outlook.com"
+    "hirewithmeenal@outlook.com",
+    "Sujaan.gurjar@4mationpartners.com",
+    "shravani.v@martinettechnologies.com",
+    "chaithanya.j@eslabs.net"
   ],
   "contacted_details": [
     {
@@ -27605,6 +27614,66 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-10T11:41:01.065784"
+    },
+    {
+      "urn": "urn:li:activity:7536686766410600448",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536686766410600448",
+      "email": "Sujaan.gurjar@4mationpartners.com",
+      "thread_id": "1a25f25faaec736e",
+      "message_id": "1a25f25faaec736e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T14:20:54.710952"
+    },
+    {
+      "urn": "urn:li:activity:7536680947929485314",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536680947929485314",
+      "email": "shravani.v@martinettechnologies.com",
+      "thread_id": "1a25f260d55493e5",
+      "message_id": "1a25f260d55493e5",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T14:20:59.235442"
+    },
+    {
+      "urn": "urn:li:activity:7536680799836864512",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536680799836864512",
+      "email": "sathvika.y@martinettechnologies.com",
+      "thread_id": "1a25f261fbfc0560",
+      "message_id": "1a25f261fbfc0560",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T14:21:03.841938"
+    },
+    {
+      "urn": "urn:li:activity:7536679925802672129",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536679925802672129",
+      "email": "sanjana.a@martinettechnologies.com",
+      "thread_id": "1a25f26333afc8c2",
+      "message_id": "1a25f26333afc8c2",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T14:21:08.991559"
+    },
+    {
+      "urn": "urn:li:activity:7536674318316113920",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536674318316113920",
+      "email": "chaithanya.j@eslabs.net",
+      "thread_id": "1a25f26469884a92",
+      "message_id": "1a25f26469884a92",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T14:21:13.732989"
+    },
+    {
+      "urn": "urn:li:activity:7536671094569689088",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536671094569689088",
+      "email": "sharanya@uhvsoftwaresolutions.com",
+      "thread_id": "1a25f264ff1dc3dd",
+      "message_id": "1a25f264ff1dc3dd",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-10T14:21:16.013298"
     }
   ]
 }
