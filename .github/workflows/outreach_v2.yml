@@ -1,9 +1,10 @@
 name: Outreach v2
 
+# Schedule disabled: runs are started manually from the laptop (LinkedIn account safety on GitHub IPs).
 on:
-  schedule:
-    # 10:00, 12:00, 14:00, 16:00, 18:00 IST  (= 04:30 ... 12:30 UTC). GitHub may start runs a few minutes late.
-    - cron: "30 4,6,8,10,12 * * *"
+  # schedule:
+  #   # 10:00, 12:00, 14:00, 16:00, 18:00 IST  (= 04:30 ... 12:30 UTC)
+  #   - cron: "30 4,6,8,10,12 * * *"
   workflow_dispatch:
     inputs:
       mode:
