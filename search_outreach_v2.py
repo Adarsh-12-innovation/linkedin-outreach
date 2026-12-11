@@ -618,8 +618,7 @@ def call_gemini(prompt: str, model: str | None = None) -> str:
             try:
                 resp = requests.post(
                     url,
-                    headers={"Content-Type": "application/json"},
-                    params={"key": current_key},
+                    headers={"Content-Type": "application/json", "x-goog-api-key": current_key},
                     json={
                         "contents": [{"parts": [{"text": prompt}]}],
                         "generationConfig": {
@@ -1368,7 +1367,7 @@ def auto_send(leads: list[dict], history: dict, dry_run: bool = False, now=None,
     else:
         log.info("No new activity to summarize. Skipping notification email.")
     save()
-    log.info(f"\n  Summary: {len(sent_all)} sent, {len(queued)} queued, {len(followed_up)} follow-ups, "
+    log.info(f"\n  Summary: {len(sent_all)} {'would send (dry run)' if dry_run else 'sent'}, {len(queued)} queued, {len(followed_up)} follow-ups, "
              f"{len(autoreplies)} auto-reply records.")
     return {"actions": ads, "sent": sent_all, "queued": queued, "followed_up": followed_up,
             "autoreplies": autoreplies}
@@ -1726,7 +1725,7 @@ def main():
     print(f"  Stage II pass:  {len(relevant)}")
     print(f"  With contact:   {len(extracted)}")
     print(f"  Plan:           {dict(counts)}")
-    print(f"  Sent:           {len(outcome['sent'])}  Queued: {len(outcome['queued'])}")
+    print(f"  {'Would send:' if args.dry_run else 'Sent:      '}     {len(outcome['sent'])}  Queued: {len(outcome['queued'])}")
     print(f"{'='*70}\n")
 
 
