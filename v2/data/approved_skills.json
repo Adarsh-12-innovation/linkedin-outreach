@@ -4,7 +4,8 @@
     "phrase": null,
     "project": null,
     "on_resume": [
-      "Adarsh Bansal_CV_2026_CTM_QT.pdf"
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf",
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
     ]
   },
   "Kubernetes": {
@@ -21,7 +22,8 @@
     "phrase": null,
     "project": null,
     "on_resume": [
-      "Adarsh Bansal_CV_2026_CTM_AWB.pdf"
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf",
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
     ]
   },
   "Java": {
@@ -410,6 +412,174 @@
     "project": null,
     "on_resume": [
       "Adarsh_Bansal_CV_2026_CTM_VOIP.pdf"
+    ]
+  },
+  "Amazon Connect": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Amazon Lex": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Bedrock Agents": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Bedrock Knowledge Bases": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Bedrock Guardrails": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "API Gateway": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Step Functions": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "EventBridge": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "AWS SAM": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "AWS CDK": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "CloudWatch": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Express.js": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "LangChain.js": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Jest": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Contact Center AI": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Intent Recognition": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Conversation Design": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Supervised Fine-Tuning": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Few-Shot Prompting": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Node.js": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+    ]
+  },
+  "Serverless": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
     ]
   }
 }
