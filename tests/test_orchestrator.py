@@ -488,3 +488,11 @@ def test_successful_call_clears_transient_exhaustion(monkeypatch):
     monkeypatch.setattr(requests, "post", lambda *a, **k: _Ok())
     assert so.call_gemini("classify", notify=False) == "[1]"
     assert so._GEMINI_STATE["exhausted"] is False
+
+
+def test_gmail_never_opens_browser_on_github_actions(monkeypatch, tmp_path):
+    monkeypatch.setenv("GITHUB_ACTIONS", "true")
+    monkeypatch.delenv("GMAIL_TOKEN_JSON", raising=False)
+    monkeypatch.setitem(so.CONFIG, "GMAIL_TOKEN_FILE", str(tmp_path / "token.json"))
+    monkeypatch.setitem(so.CONFIG, "GMAIL_CREDENTIALS_FILE", str(tmp_path / "credentials.json"))
+    assert so.get_gmail_service(interactive=True) is None

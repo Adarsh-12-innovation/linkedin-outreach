@@ -1,6 +1,13 @@
--r requirements.txt
-pypdf
-python-docx
-dnspython
+# Minimal dependencies for search_outreach_v2.py (used by the GitHub Actions workflow)
+requests>=2.31.0
+python-dotenv
+google-api-python-client>=2.100.0
+google-auth-oauthlib>=1.1.0
+google-auth-httplib2>=0.2.0
+phonenumbers
+python-docx>=1.1
+pypdf>=4.0
+dnspython>=2.6
+curl_cffi
 ddgs
 pytest

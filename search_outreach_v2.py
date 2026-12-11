@@ -940,6 +940,8 @@ def get_gmail_service(interactive: bool = True, persist: bool = True):
     from google.auth.transport.requests import Request
     from googleapiclient.discovery import build
 
+    if os.getenv("GITHUB_ACTIONS"):
+        interactive = False  # no browser on a CI runner: never block on an OAuth login
     creds = None
     scopes = CONFIG["GMAIL_SCOPES"]
     token_path = Path(CONFIG["GMAIL_TOKEN_FILE"])
