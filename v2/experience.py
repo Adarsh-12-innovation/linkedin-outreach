@@ -39,6 +39,11 @@ def fmt_total(months: int) -> str:
     return out + (" " + _plural(m, "month", "months") if m else "")
 
 
+def fmt_resume(months: int) -> str:
+    """Resume summary figure: whole years with a '+' (user preference), e.g. '7+ years'."""
+    return f"{months // 12}+ years"
+
+
 def fmt_total_short(months: int) -> str:
     y, m = divmod(months, 12)
     out = f"{y} yrs"
@@ -79,7 +84,7 @@ def refresh_docx(path: Path, today: date, settings=SETTINGS) -> bool:
     paras = d.paragraphs
     changed = False
 
-    figure = fmt_total(total_months(today, settings.exp_anchor, settings.exp_anchor_months))
+    figure = fmt_resume(total_months(today, settings.exp_anchor, settings.exp_anchor_months))
     for i, p in enumerate(paras):
         if p.text.strip() == "Professional Summary" and i + 1 < len(paras):
             summ = paras[i + 1]

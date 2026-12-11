@@ -57,13 +57,12 @@ def test_refresh_real_copy(tmp_path):
     shutil.copy(REAL, f)
     assert refresh_docx(f, date(2027, 1, 5)) is True
     s, dt = _texts(f)
-    assert "with 7 years 1 month of experience" in s
-    assert "7+ years" not in s
+    assert "with 7+ years of experience" in s
     assert dt == f"Oct 2025 {DASH} Present (1 yr 3 mos)"
     assert refresh_docx(f, date(2027, 1, 5)) is False
     assert refresh_docx(f, date(2027, 2, 5)) is True
     s, dt = _texts(f)
-    assert "with 7 years 2 months of experience" in s
+    assert "with 7+ years of experience" in s
     assert dt == f"Oct 2025 {DASH} Present (1 yr 4 mos)"
     assert dt.count("(") == 1
 
@@ -74,7 +73,7 @@ def test_tailor_after_refresh(tmp_path):
     refresh_docx(f, date(2027, 1, 5))
     out = create_variant(f, [], "Data Engineer", {}, tmp_path / "out", approved={})
     s, _ = _texts(out)
-    assert s.startswith("Data Engineer with 7 years 1 month of experience")
+    assert s.startswith("Data Engineer with 7+ years of experience")
 
 
 def _synthetic(tmp_path, summary, date_line):
@@ -93,7 +92,7 @@ def test_summary_replacement_anchored_to_with_clause(tmp_path):
                    f"Oct 2025 {DASH} Present")
     refresh_docx(f, date(2027, 1, 5))
     s, _ = _texts(f)
-    assert s == "Led a team for 3 years at Acme. Engineer with 7 years 1 month of experience."
+    assert s == "Led a team for 3 years at Acme. Engineer with 7+ years of experience."
 
 
 def test_summary_without_with_clause_untouched(tmp_path):
@@ -118,3 +117,8 @@ def test_non_tenure_parenthetical_kept(tmp_path):
     refresh_docx(f, date(2027, 2, 5))
     _, dt = _texts(f)
     assert dt == f"Oct 2025 {DASH} Present (Remote) (1 yr 4 mos)"
+
+
+def test_fmt_resume_keeps_plus():
+    from v2.experience import fmt_resume
+    assert fmt_resume(84) == "7+ years" and fmt_resume(95) == "7+ years" and fmt_resume(96) == "8+ years"
