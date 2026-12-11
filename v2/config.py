@@ -56,7 +56,7 @@ class Settings:
     latest_resume: str = field(default_factory=lambda: _s("LATEST_RESUME", "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"))
     resume_url_prefix: str = field(default_factory=lambda: _s("RESUME_URL_PREFIX", "https://github.com/Adarsh-12-innovation/linkedin-outreach/raw/main/"))
     generated_dir: str = field(default_factory=lambda: _s("GENERATED_DIR", "resumes/generated"))
-    bulk_model: str = field(default_factory=lambda: _s("BULK_MODEL", "gemini-2.5-flash-lite"))
+    bulk_model: str = field(default_factory=lambda: _s("BULK_MODEL", "gemini-3.5-flash-lite"))
     facts: dict = field(default_factory=_facts)
     exp_anchor: str = field(default_factory=lambda: _s("EXP_ANCHOR", "2026-12"))
     exp_anchor_months: int = field(default_factory=lambda: _i("EXP_ANCHOR_MONTHS", 84))
