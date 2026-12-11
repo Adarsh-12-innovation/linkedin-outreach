@@ -2288,7 +2288,12 @@
     "urn:li:activity:7536751516133588992",
     "urn:li:activity:7536742512313556992",
     "urn:li:activity:7533811093094240258",
-    "urn:li:activity:7536806066760638464"
+    "urn:li:activity:7536806066760638464",
+    "urn:li:activity:7537032098814169088",
+    "urn:li:activity:7537024018630094848",
+    "urn:li:activity:7537022318544424960",
+    "urn:li:activity:7537022521020428288",
+    "urn:li:activity:7536998941566029824"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3521,7 +3526,8 @@
     "careers@civicdatalab.in",
     "rsharma1@forcecraver.com",
     "priyamunde004@gmail.com",
-    "kanishka@gloriousstaffinggroup.com"
+    "kanishka@gloriousstaffinggroup.com",
+    "Hr@techhqglobal.com, globaltalent@techhqglobal.com"
   ],
   "contacted_details": [
     {
@@ -27774,6 +27780,56 @@
       "message_id": "1a2619c796b05d54",
       "followed_up": false,
       "timestamp": "2026-12-10T20:19:34.630809"
+    },
+    {
+      "urn": "urn:li:activity:7537032098814169088",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537032098814169088",
+      "email": "cloudcareersaiand@gmail.com",
+      "thread_id": "1a263b37fc90f891",
+      "message_id": "1a263b37fc90f891",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T11:33:58.124570"
+    },
+    {
+      "urn": "urn:li:activity:7537024018630094848",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537024018630094848",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a263b3885a283e2",
+      "message_id": "1a263b3885a283e2",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T11:34:00.404768"
+    },
+    {
+      "urn": "urn:li:activity:7537022318544424960",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537022318544424960",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a263b39dd8fd8f6",
+      "message_id": "1a263b39dd8fd8f6",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T11:34:05.491185"
+    },
+    {
+      "urn": "urn:li:activity:7537022521020428288",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537022521020428288",
+      "email": "rishitha.b@martinettechnologies.com",
+      "thread_id": "1a263b3b09401ea0",
+      "message_id": "1a263b3b09401ea0",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T11:34:10.633628"
+    },
+    {
+      "urn": "urn:li:activity:7536998941566029824",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536998941566029824",
+      "email": "Hr@techhqglobal.com, globaltalent@techhqglobal.com",
+      "thread_id": "1a263b3b876f90b8",
+      "message_id": "1a263b3b876f90b8",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T11:34:12.879636"
     }
   ]
 }

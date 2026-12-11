@@ -1,0 +1,6 @@
+-r requirements.txt
+pypdf
+python-docx
+dnspython
+ddgs
+pytest

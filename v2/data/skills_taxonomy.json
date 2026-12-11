@@ -1,0 +1,3049 @@
+{
+ "LLM": {
+  "aliases": [
+   "large language model",
+   "large language models",
+   "llm",
+   "llm applications",
+   "llms"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": "Large Language Model"
+ },
+ "Generative AI": {
+  "aliases": [
+   "gen ai",
+   "genai",
+   "generative ai"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Agentic AI": {
+  "aliases": [
+   "agentic ai",
+   "agentic systems",
+   "agentic workflows",
+   "ai agent",
+   "ai agents"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "RAG": {
+  "aliases": [
+   "rag",
+   "rag pipelines",
+   "retrieval augmented generation",
+   "retrieval-augmented generation"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": "Retrieval-Augmented Generation"
+ },
+ "Prompt Engineering": {
+  "aliases": [
+   "prompt design",
+   "prompt engineering"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Tool Calling": {
+  "aliases": [
+   "function calling",
+   "function-calling",
+   "tool calling"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Structured Outputs": {
+  "aliases": [
+   "structured output",
+   "structured outputs"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Multi-Agent Systems": {
+  "aliases": [
+   "multi agent",
+   "multi-agent",
+   "multi-agent orchestration",
+   "multi-agent systems",
+   "multiagent"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Model Context Protocol": {
+  "aliases": [
+   "mcp",
+   "model context protocol"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": "MCP"
+ },
+ "A2A": {
+  "aliases": [
+   "a2a",
+   "agent to agent",
+   "agent-to-agent",
+   "agent2agent"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": "Agent-to-Agent protocol"
+ },
+ "Human-in-the-Loop": {
+  "aliases": [
+   "hitl",
+   "human in the loop",
+   "human-in-the-loop"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "LoRA": {
+  "aliases": [
+   "lora",
+   "peft",
+   "qlora"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": "Low-Rank Adaptation"
+ },
+ "Fine-Tuning": {
+  "aliases": [
+   "fine tuning",
+   "fine-tuning",
+   "finetuning",
+   "llm fine-tuning"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "RLHF": {
+  "aliases": [
+   "rlhf"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": "Reinforcement Learning from Human Feedback"
+ },
+ "LiteLLM": {
+  "aliases": [
+   "litellm"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Pydantic": {
+  "aliases": [
+   "pydantic"
+  ],
+  "category": "backend",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Guardrails": {
+  "aliases": [
+   "guardrails",
+   "guardrails ai",
+   "llm guardrails",
+   "nemo guardrails"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "OpenAI": {
+  "aliases": [
+   "chatgpt",
+   "gpt-4",
+   "gpt-4o",
+   "gpt-5",
+   "openai",
+   "openai api"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Anthropic Claude": {
+  "aliases": [
+   "anthropic",
+   "anthropic claude",
+   "claude api"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Claude": {
+  "aliases": [
+   "claude"
+  ],
+  "category": "aidev",
+  "docx_label": "AI-Assisted Development",
+  "full_form": null
+ },
+ "Claude Code": {
+  "aliases": [
+   "claude code"
+  ],
+  "category": "aidev",
+  "docx_label": "AI-Assisted Development",
+  "full_form": null
+ },
+ "Cursor": {
+  "aliases": [
+   "cursor ai",
+   "cursor ide"
+  ],
+  "category": "aidev",
+  "docx_label": "AI-Assisted Development",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Cursor"
+  ]
+ },
+ "GitHub Copilot": {
+  "aliases": [
+   "github copilot"
+  ],
+  "category": "aidev",
+  "docx_label": "AI-Assisted Development",
+  "full_form": null
+ },
+ "Windsurf": {
+  "aliases": [
+   "windsurf"
+  ],
+  "category": "aidev",
+  "docx_label": "AI-Assisted Development",
+  "full_form": null
+ },
+ "Gemini": {
+  "aliases": [
+   "gemini",
+   "google gemini"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Llama": {
+  "aliases": [
+   "llama",
+   "llama 2",
+   "llama 3",
+   "llama3"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Mistral": {
+  "aliases": [
+   "mistral"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "NVIDIA Nemotron": {
+  "aliases": [
+   "nemotron",
+   "nvidia nemotron"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Ollama": {
+  "aliases": [
+   "ollama"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "vLLM": {
+  "aliases": [
+   "vllm"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Open-Source LLMs": {
+  "aliases": [
+   "open source llms",
+   "open-source llms",
+   "open-weight",
+   "open-weight models"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "LangChain": {
+  "aliases": [
+   "langchain"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "LangGraph": {
+  "aliases": [
+   "langgraph"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "CrewAI": {
+  "aliases": [
+   "crew ai",
+   "crewai"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "AutoGen": {
+  "aliases": [
+   "ag2",
+   "autogen"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Semantic Kernel": {
+  "aliases": [
+   "semantic kernel"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "LlamaIndex": {
+  "aliases": [
+   "llama index",
+   "llama-index",
+   "llamaindex"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Haystack": {
+  "aliases": [
+   "deepset",
+   "haystack ai",
+   "haystack pipelines"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Haystack"
+  ]
+ },
+ "DSPy": {
+  "aliases": [
+   "dspy"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Pydantic AI": {
+  "aliases": [
+   "pydantic ai",
+   "pydantic-ai",
+   "pydanticai"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "OpenAI Agents SDK": {
+  "aliases": [
+   "agents sdk",
+   "openai agents sdk"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Azure AI Foundry": {
+  "aliases": [
+   "ai foundry",
+   "azure ai foundry",
+   "azure ai studio"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Copilot Studio": {
+  "aliases": [
+   "copilot studio",
+   "microsoft copilot studio"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": "Microsoft Copilot Studio"
+ },
+ "M365 Copilot": {
+  "aliases": [
+   "m365 copilot",
+   "microsoft 365 copilot",
+   "microsoft copilot"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": "Microsoft 365 Copilot"
+ },
+ "Vertex AI": {
+  "aliases": [
+   "google vertex ai",
+   "vertex ai"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "SageMaker": {
+  "aliases": [
+   "amazon sagemaker",
+   "aws sagemaker",
+   "sagemaker"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": "AWS SageMaker"
+ },
+ "Bedrock": {
+  "aliases": [
+   "amazon bedrock",
+   "aws bedrock",
+   "bedrock"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": "AWS Bedrock"
+ },
+ "Hugging Face": {
+  "aliases": [
+   "hf transformers",
+   "hugging face",
+   "hugging-face",
+   "huggingface",
+   "transformers library"
+  ],
+  "category": "ml",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Streamlit": {
+  "aliases": [
+   "streamlit"
+  ],
+  "category": "frontend",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Gradio": {
+  "aliases": [
+   "gradio"
+  ],
+  "category": "frontend",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Chainlit": {
+  "aliases": [
+   "chainlit"
+  ],
+  "category": "frontend",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Flowise": {
+  "aliases": [
+   "flowise"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "n8n": {
+  "aliases": [
+   "n8n"
+  ],
+  "category": "automation",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Dify": {
+  "aliases": [
+   "dify"
+  ],
+  "category": "agents",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Embeddings": {
+  "aliases": [
+   "embedding models",
+   "embeddings",
+   "sentence transformers",
+   "sentence-transformers",
+   "text embeddings"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Chunking": {
+  "aliases": [
+   "chunking",
+   "document chunking"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Hybrid Search": {
+  "aliases": [
+   "hybrid retrieval",
+   "hybrid search"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Reranking": {
+  "aliases": [
+   "cross-encoder",
+   "re-ranking",
+   "reranker",
+   "rerankers",
+   "reranking"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Vector Databases": {
+  "aliases": [
+   "vector database",
+   "vector databases",
+   "vector db",
+   "vector dbs",
+   "vector search",
+   "vector store",
+   "vector stores"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Semantic Search": {
+  "aliases": [
+   "semantic search",
+   "similarity search"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Information Retrieval": {
+  "aliases": [
+   "information retrieval"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Knowledge Graphs": {
+  "aliases": [
+   "graph rag",
+   "graphrag",
+   "knowledge graph",
+   "knowledge graphs"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Neo4j": {
+  "aliases": [
+   "neo4j"
+  ],
+  "category": "db",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Azure AI Search": {
+  "aliases": [
+   "azure ai search",
+   "azure cognitive search"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Databricks Vector Search": {
+  "aliases": [
+   "databricks vector search"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "FAISS": {
+  "aliases": [
+   "faiss"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Pinecone": {
+  "aliases": [
+   "pinecone"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Weaviate": {
+  "aliases": [
+   "weaviate"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Qdrant": {
+  "aliases": [
+   "qdrant"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Milvus": {
+  "aliases": [
+   "milvus"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Chroma": {
+  "aliases": [
+   "chroma db",
+   "chroma vector",
+   "chromadb"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Chroma"
+  ]
+ },
+ "pgvector": {
+  "aliases": [
+   "pgvector"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Elasticsearch": {
+  "aliases": [
+   "elastic search",
+   "elasticsearch",
+   "opensearch"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Redis": {
+  "aliases": [
+   "redis"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Databricks": {
+  "aliases": [
+   "databricks"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Delta Lake": {
+  "aliases": [
+   "delta lake"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Unity Catalog": {
+  "aliases": [
+   "unity catalog"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Lakehouse": {
+  "aliases": [
+   "lakehouse",
+   "medallion",
+   "medallion architecture"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "PySpark": {
+  "aliases": [
+   "pyspark"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Spark": {
+  "aliases": [
+   "apache spark",
+   "spark sql",
+   "spark streaming",
+   "spark structured streaming"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Apache Spark",
+  "case_sensitive_aliases": [
+   "Spark"
+  ]
+ },
+ "Snowflake": {
+  "aliases": [
+   "snowflake"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "BigQuery": {
+  "aliases": [
+   "big query",
+   "bigquery"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Redshift": {
+  "aliases": [
+   "redshift"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Synapse": {
+  "aliases": [
+   "azure synapse",
+   "synapse",
+   "synapse analytics"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Azure Synapse"
+ },
+ "Microsoft Fabric": {
+  "aliases": [
+   "microsoft fabric",
+   "ms fabric"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Data Lake": {
+  "aliases": [
+   "data lake",
+   "data lakes"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Data Warehouse": {
+  "aliases": [
+   "data warehouse",
+   "data warehouses",
+   "data warehousing"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "ETL": {
+  "aliases": [
+   "data pipeline",
+   "data pipelines",
+   "elt",
+   "etl",
+   "etl pipelines"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Extract, Transform, Load"
+ },
+ "Data Engineering": {
+  "aliases": [
+   "data engineering"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Data Modeling": {
+  "aliases": [
+   "data modeling",
+   "data modelling",
+   "schema design"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Airflow": {
+  "aliases": [
+   "airflow",
+   "apache airflow"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Apache Airflow"
+ },
+ "dbt": {
+  "aliases": [
+   "data build tool",
+   "dbt"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "data build tool"
+ },
+ "Kafka": {
+  "aliases": [
+   "apache kafka",
+   "kafka"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Apache Kafka"
+ },
+ "Flink": {
+  "aliases": [
+   "apache flink",
+   "flink"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Apache Flink"
+ },
+ "Kinesis": {
+  "aliases": [
+   "kinesis"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Hadoop": {
+  "aliases": [
+   "apache hive",
+   "hadoop",
+   "hdfs"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Hive"
+  ]
+ },
+ "Beam": {
+  "aliases": [
+   "apache beam"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Apache Beam",
+  "case_sensitive_aliases": [
+   "Beam"
+  ]
+ },
+ "Dagster": {
+  "aliases": [
+   "dagster"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Prefect": {
+  "aliases": [
+   "prefect"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Fivetran": {
+  "aliases": [
+   "fivetran"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Azure Data Factory": {
+  "aliases": [
+   "azure data factory"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "AWS Glue": {
+  "aliases": [
+   "aws glue"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Great Expectations": {
+  "aliases": [
+   "great expectations"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Data Quality": {
+  "aliases": [
+   "data quality",
+   "data validation"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "SQL": {
+  "aliases": [
+   "advanced sql",
+   "sql",
+   "t-sql",
+   "tsql"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "PostgreSQL": {
+  "aliases": [
+   "postgres",
+   "postgresql"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "MySQL": {
+  "aliases": [
+   "mysql"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "MongoDB": {
+  "aliases": [
+   "mongo db",
+   "mongodb"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "DynamoDB": {
+  "aliases": [
+   "dynamodb"
+  ],
+  "category": "db",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Cassandra": {
+  "aliases": [
+   "cassandra"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Oracle": {
+  "aliases": [
+   "oracle database",
+   "oracle db",
+   "pl/sql"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Oracle"
+  ]
+ },
+ "SQL Server": {
+  "aliases": [
+   "mssql",
+   "sql server"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Cosmos DB": {
+  "aliases": [
+   "cosmos db",
+   "cosmosdb"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "SQLAlchemy": {
+  "aliases": [
+   "sqlalchemy"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Python": {
+  "aliases": [
+   "python",
+   "python3"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Java": {
+  "aliases": [
+   "java"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "JavaScript": {
+  "aliases": [
+   "ecmascript",
+   "javascript",
+   "js"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "TypeScript": {
+  "aliases": [
+   "typescript"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Golang": {
+  "aliases": [
+   "golang"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Rust": {
+  "aliases": [
+   "rust"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "C++": {
+  "aliases": [
+   "c++",
+   "cpp"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "C#": {
+  "aliases": [
+   "c#",
+   "csharp"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ ".NET": {
+  "aliases": [
+   ".net",
+   "asp.net",
+   "dotnet"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Scala": {
+  "aliases": [
+   "scala"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Kotlin": {
+  "aliases": [
+   "kotlin"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Ruby": {
+  "aliases": [
+   "rails",
+   "ruby",
+   "ruby on rails"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "PHP": {
+  "aliases": [
+   "laravel",
+   "php"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "R": {
+  "aliases": [
+   "r language",
+   "r programming",
+   "r studio",
+   "rstudio"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Bash": {
+  "aliases": [
+   "bash",
+   "shell scripting"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Swift": {
+  "aliases": [
+   "ios swift",
+   "swift programming",
+   "swiftui"
+  ],
+  "category": "lang",
+  "docx_label": "Programming & Backend",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Swift"
+  ]
+ },
+ "Pandas": {
+  "aliases": [
+   "pandas"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "NumPy": {
+  "aliases": [
+   "numpy"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "SciPy": {
+  "aliases": [
+   "scipy"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Polars": {
+  "aliases": [
+   "polars"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "FastAPI": {
+  "aliases": [
+   "fast api",
+   "fastapi"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Flask": {
+  "aliases": [
+   "flask"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Django": {
+  "aliases": [
+   "django",
+   "django rest framework",
+   "drf"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Node.js": {
+  "aliases": [
+   "express.js",
+   "expressjs",
+   "node js",
+   "node.js",
+   "nodejs"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Spring Boot": {
+  "aliases": [
+   "spring boot",
+   "spring framework",
+   "springboot"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "REST APIs": {
+  "aliases": [
+   "rest api",
+   "rest api design",
+   "rest apis",
+   "restful",
+   "restful api",
+   "restful apis"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "GraphQL": {
+  "aliases": [
+   "graphql"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "gRPC": {
+  "aliases": [
+   "grpc"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Microservices": {
+  "aliases": [
+   "microservice",
+   "microservices"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "WebSockets": {
+  "aliases": [
+   "websocket",
+   "websockets"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Celery": {
+  "aliases": [
+   "celery"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Authentication": {
+  "aliases": [
+   "authentication",
+   "authorization",
+   "oauth",
+   "oauth2",
+   "rbac",
+   "role-based access control"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "pytest": {
+  "aliases": [
+   "pytest"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Git": {
+  "aliases": [
+   "bitbucket",
+   "git",
+   "github",
+   "gitlab"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "React": {
+  "aliases": [
+   "react js",
+   "react native",
+   "react.js",
+   "reactjs"
+  ],
+  "category": "frontend",
+  "docx_label": "Programming & Backend",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "React"
+  ]
+ },
+ "Next.js": {
+  "aliases": [
+   "next js",
+   "next.js",
+   "nextjs"
+  ],
+  "category": "frontend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Vue": {
+  "aliases": [
+   "vue",
+   "vue.js",
+   "vuejs"
+  ],
+  "category": "frontend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Angular": {
+  "aliases": [
+   "angular",
+   "angularjs"
+  ],
+  "category": "frontend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Svelte": {
+  "aliases": [
+   "svelte",
+   "sveltekit"
+  ],
+  "category": "frontend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Tailwind CSS": {
+  "aliases": [
+   "tailwind",
+   "tailwind css",
+   "tailwindcss"
+  ],
+  "category": "frontend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "HTML/CSS": {
+  "aliases": [
+   "css",
+   "css3",
+   "html",
+   "html/css",
+   "html5"
+  ],
+  "category": "frontend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Machine Learning": {
+  "aliases": [
+   "machine learning",
+   "ml models"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Deep Learning": {
+  "aliases": [
+   "deep learning"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Neural Networks": {
+  "aliases": [
+   "cnn",
+   "lstm",
+   "neural network",
+   "neural networks",
+   "rnn"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "TensorFlow": {
+  "aliases": [
+   "keras",
+   "tensorflow"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "PyTorch": {
+  "aliases": [
+   "pytorch"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "JAX": {
+  "aliases": [
+   "jax"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "scikit-learn": {
+  "aliases": [
+   "scikit learn",
+   "scikit-learn",
+   "sklearn"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "XGBoost": {
+  "aliases": [
+   "catboost",
+   "gbm",
+   "gradient boosting",
+   "lightgbm",
+   "xgboost"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Random Forest": {
+  "aliases": [
+   "random forest",
+   "random forests"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Statistics": {
+  "aliases": [
+   "bayesian",
+   "hypothesis testing",
+   "statistical modeling",
+   "statistical modelling",
+   "statistics"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Time Series": {
+  "aliases": [
+   "arima",
+   "demand forecasting",
+   "time series",
+   "time series forecasting",
+   "time-series"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Reinforcement Learning": {
+  "aliases": [
+   "deep reinforcement learning",
+   "drl",
+   "reinforcement learning"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "NLP": {
+  "aliases": [
+   "named entity recognition",
+   "natural language processing",
+   "nlp",
+   "nltk",
+   "spacy",
+   "text mining"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": "Natural Language Processing"
+ },
+ "Computer Vision": {
+  "aliases": [
+   "computer vision",
+   "image classification",
+   "image recognition",
+   "object detection",
+   "opencv",
+   "yolo"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "OCR": {
+  "aliases": [
+   "azure document intelligence",
+   "ocr",
+   "optical character recognition",
+   "tesseract"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": "Optical Character Recognition"
+ },
+ "Speech Recognition": {
+  "aliases": [
+   "asr",
+   "speech recognition",
+   "speech to text",
+   "speech-to-text",
+   "whisper"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Voice AI": {
+  "aliases": [
+   "text-to-speech",
+   "tts",
+   "voice agent",
+   "voice agents",
+   "voice ai",
+   "voice bots",
+   "voicebot"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Chatbots": {
+  "aliases": [
+   "chatbot",
+   "chatbots",
+   "conversational agents",
+   "conversational ai",
+   "virtual assistant"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Recommender Systems": {
+  "aliases": [
+   "recommendation engine",
+   "recommendation engines",
+   "recommendation system",
+   "recommendation systems",
+   "recommender system",
+   "recommender systems",
+   "recommenders"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "LightFM": {
+  "aliases": [
+   "lightfm"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Collaborative Filtering": {
+  "aliases": [
+   "collaborative filtering",
+   "matrix factorization"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Anomaly Detection": {
+  "aliases": [
+   "anomaly detection",
+   "fraud detection",
+   "outlier detection"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Classification": {
+  "aliases": [
+   "classification models"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Clustering": {
+  "aliases": [
+   "clustering",
+   "k-means",
+   "kmeans"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Feature Engineering": {
+  "aliases": [
+   "feature engineering",
+   "feature store"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Diffusion Models": {
+  "aliases": [
+   "diffusion models",
+   "stable diffusion"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Multimodal": {
+  "aliases": [
+   "multi-modal",
+   "multimodal",
+   "vision-language",
+   "vlm"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Transformers": {
+  "aliases": [
+   "attention mechanism",
+   "bert",
+   "transformer models",
+   "transformers"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "ONNX": {
+  "aliases": [
+   "onnx"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "CUDA": {
+  "aliases": [
+   "cuda"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "MLOps": {
+  "aliases": [
+   "llmops",
+   "machine learning operations",
+   "ml ops",
+   "mlops",
+   "model deployment",
+   "model monitoring",
+   "model serving"
+  ],
+  "category": "mlops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "MLflow": {
+  "aliases": [
+   "experiment tracking",
+   "mlflow",
+   "model registry"
+  ],
+  "category": "mlops",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Kubeflow": {
+  "aliases": [
+   "kubeflow"
+  ],
+  "category": "mlops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Weights & Biases": {
+  "aliases": [
+   "wandb",
+   "weights & biases",
+   "weights and biases"
+  ],
+  "category": "mlops",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "DVC": {
+  "aliases": [
+   "dvc"
+  ],
+  "category": "mlops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "BentoML": {
+  "aliases": [
+   "bentoml"
+  ],
+  "category": "mlops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Ray": {
+  "aliases": [
+   "anyscale",
+   "ray cluster",
+   "ray serve",
+   "ray train"
+  ],
+  "category": "mlops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Ray"
+  ]
+ },
+ "Triton": {
+  "aliases": [
+   "triton inference server"
+  ],
+  "category": "mlops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Triton"
+  ]
+ },
+ "Langfuse": {
+  "aliases": [
+   "langfuse"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "LangSmith": {
+  "aliases": [
+   "langsmith"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Arize": {
+  "aliases": [
+   "arize"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Ragas": {
+  "aliases": [
+   "ragas"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "TruLens": {
+  "aliases": [
+   "trulens"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "DeepEval": {
+  "aliases": [
+   "deepeval"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "LLM Evaluation": {
+  "aliases": [
+   "azure ai evaluation",
+   "evals",
+   "llm evals",
+   "llm evaluation",
+   "model evaluation"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Observability": {
+  "aliases": [
+   "distributed tracing",
+   "observability",
+   "opentelemetry",
+   "otel"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Prometheus": {
+  "aliases": [
+   "prometheus"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Grafana": {
+  "aliases": [
+   "grafana"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Datadog": {
+  "aliases": [
+   "datadog"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Splunk": {
+  "aliases": [
+   "splunk"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "Azure Monitor": {
+  "aliases": [
+   "application insights",
+   "azure monitor"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "PII Validation": {
+  "aliases": [
+   "data privacy",
+   "pii detection",
+   "pii redaction",
+   "pii validation"
+  ],
+  "category": "eval",
+  "docx_label": "Evaluation & Observability",
+  "full_form": null
+ },
+ "AWS": {
+  "aliases": [
+   "amazon web services",
+   "aws"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": "Amazon Web Services"
+ },
+ "S3": {
+  "aliases": [
+   "s3"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "EC2": {
+  "aliases": [
+   "ec2"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Lambda": {
+  "aliases": [
+   "aws lambda",
+   "lambda functions"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Lambda"
+  ]
+ },
+ "ECS": {
+  "aliases": [
+   "ecs",
+   "eks",
+   "fargate"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Azure": {
+  "aliases": [
+   "azure",
+   "microsoft azure"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Azure Functions": {
+  "aliases": [
+   "azure functions"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Entra ID": {
+  "aliases": [
+   "azure active directory",
+   "azure ad",
+   "entra id"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Azure ML": {
+  "aliases": [
+   "azure machine learning",
+   "azure ml",
+   "ml studio"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "GCP": {
+  "aliases": [
+   "gcp",
+   "google cloud",
+   "google cloud platform"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": "Google Cloud Platform"
+ },
+ "Cloud Run": {
+  "aliases": [
+   "cloud run"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Docker": {
+  "aliases": [
+   "docker",
+   "docker compose",
+   "dockerfile"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Kubernetes": {
+  "aliases": [
+   "helm charts",
+   "k8s",
+   "kubernetes"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null,
+  "case_sensitive_aliases": [
+   "Helm"
+  ]
+ },
+ "Terraform": {
+  "aliases": [
+   "iac",
+   "infrastructure as code",
+   "terraform"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Ansible": {
+  "aliases": [
+   "ansible"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "CloudFormation": {
+  "aliases": [
+   "cloudformation"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "CI/CD": {
+  "aliases": [
+   "ci cd",
+   "ci/cd",
+   "cicd",
+   "continuous deployment",
+   "continuous integration"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "GitHub Actions": {
+  "aliases": [
+   "github actions"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Jenkins": {
+  "aliases": [
+   "jenkins"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Azure DevOps": {
+  "aliases": [
+   "ado pipelines",
+   "azure devops"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Linux": {
+  "aliases": [
+   "linux",
+   "unix"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Serverless": {
+  "aliases": [
+   "serverless"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Power BI": {
+  "aliases": [
+   "dax",
+   "power bi",
+   "power-bi",
+   "powerbi"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Tableau": {
+  "aliases": [
+   "tableau"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Looker": {
+  "aliases": [
+   "looker",
+   "looker studio",
+   "lookml"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Qlik": {
+  "aliases": [
+   "qlik",
+   "qlik sense",
+   "qlikview"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Alteryx": {
+  "aliases": [
+   "alteryx"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Power Automate": {
+  "aliases": [
+   "microsoft flow",
+   "power automate"
+  ],
+  "category": "automation",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Power Apps": {
+  "aliases": [
+   "power apps",
+   "power platform",
+   "powerapps"
+  ],
+  "category": "automation",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Zapier": {
+  "aliases": [
+   "zapier"
+  ],
+  "category": "automation",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "UiPath": {
+  "aliases": [
+   "robotic process automation",
+   "rpa",
+   "uipath"
+  ],
+  "category": "automation",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Excel": {
+  "aliases": [
+   "advanced excel",
+   "excel vba",
+   "microsoft excel",
+   "vba"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Google Sheets": {
+  "aliases": [
+   "google sheets",
+   "google sheets api"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Dashboards": {
+  "aliases": [
+   "dashboarding",
+   "dashboards",
+   "kpi dashboards"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Data Analysis": {
+  "aliases": [
+   "data analysis",
+   "data analytics",
+   "exploratory data analysis"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Data Visualization": {
+  "aliases": [
+   "data visualisation",
+   "data visualization",
+   "matplotlib",
+   "plotly",
+   "seaborn"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "A/B Testing": {
+  "aliases": [
+   "a/b testing",
+   "a/b tests",
+   "ab testing",
+   "experimentation"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Metabase": {
+  "aliases": [
+   "metabase"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Superset": {
+  "aliases": [
+   "apache superset",
+   "superset"
+  ],
+  "category": "bi",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "SAP": {
+  "aliases": [
+   "sap",
+   "sap abap",
+   "sap hana"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Salesforce": {
+  "aliases": [
+   "salesforce",
+   "sfdc"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "ServiceNow": {
+  "aliases": [
+   "servicenow"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Jira": {
+  "aliases": [
+   "jira",
+   "zephyr",
+   "zephyr scale"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Microsoft Teams": {
+  "aliases": [
+   "microsoft teams",
+   "ms teams"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "SharePoint": {
+  "aliases": [
+   "sharepoint"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Dynamics 365": {
+  "aliases": [
+   "d365",
+   "dynamics 365"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Adaptive Cards": {
+  "aliases": [
+   "adaptive card",
+   "adaptive cards"
+  ],
+  "category": "enterprise",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Selenium": {
+  "aliases": [
+   "cypress",
+   "playwright",
+   "selenium"
+  ],
+  "category": "testing",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Scrapy": {
+  "aliases": [
+   "beautifulsoup",
+   "scrapy",
+   "web scraping"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Jupyter": {
+  "aliases": [
+   "jupyter",
+   "jupyter notebooks"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Agile": {
+  "aliases": [
+   "agile",
+   "scrum"
+  ],
+  "category": "process",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Six Sigma": {
+  "aliases": [
+   "lean six sigma",
+   "six sigma"
+  ],
+  "category": "process",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Quantitative Finance": {
+  "aliases": [
+   "algo trading",
+   "algorithmic trading",
+   "quant",
+   "quantitative finance"
+  ],
+  "category": "domain",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Healthcare AI": {
+  "aliases": [
+   "clinical nlp",
+   "fhir",
+   "healthcare ai",
+   "hl7"
+  ],
+  "category": "domain",
+  "docx_label": "Analytics & Automation",
+  "full_form": null
+ },
+ "Document Processing": {
+  "aliases": [
+   "document extraction",
+   "document parsing",
+   "document processing",
+   "pdf parsing",
+   "unstructured.io"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "Semantic Layer": {
+  "aliases": [
+   "semantic layer"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Data Governance": {
+  "aliases": [
+   "data catalog",
+   "data governance",
+   "data lineage"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Data Mesh": {
+  "aliases": [
+   "data mesh"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Iceberg": {
+  "aliases": [
+   "apache iceberg",
+   "iceberg"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Apache Iceberg"
+ },
+ "Hudi": {
+  "aliases": [
+   "apache hudi",
+   "hudi"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": "Apache Hudi"
+ },
+ "Presto": {
+  "aliases": [
+   "athena",
+   "presto",
+   "trino"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "ClickHouse": {
+  "aliases": [
+   "clickhouse"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "DuckDB": {
+  "aliases": [
+   "duckdb"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "RabbitMQ": {
+  "aliases": [
+   "event-driven",
+   "pub/sub",
+   "pubsub",
+   "rabbitmq",
+   "sqs"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Supabase": {
+  "aliases": [
+   "supabase"
+  ],
+  "category": "db",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Firebase": {
+  "aliases": [
+   "firebase"
+  ],
+  "category": "db",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Vercel": {
+  "aliases": [
+   "vercel"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Heroku": {
+  "aliases": [
+   "heroku"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Cloudflare": {
+  "aliases": [
+   "cloudflare"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Mixtral": {
+  "aliases": [
+   "mixtral"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "DeepSeek": {
+  "aliases": [
+   "deepseek"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Cohere": {
+  "aliases": [
+   "cohere api",
+   "cohere command"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Perplexity": {
+  "aliases": [
+   "perplexity ai",
+   "perplexity api"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Grok": {
+  "aliases": [
+   "xai grok"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "LlamaParse": {
+  "aliases": [
+   "llamaparse"
+  ],
+  "category": "rag",
+  "docx_label": "RAG & Vector Search",
+  "full_form": null
+ },
+ "AI Safety": {
+  "aliases": [
+   "ai safety",
+   "hallucination detection",
+   "red teaming",
+   "red-teaming",
+   "responsible ai"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Prompt Caching": {
+  "aliases": [
+   "prompt caching",
+   "semantic caching"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Quantization": {
+  "aliases": [
+   "bitsandbytes",
+   "gguf",
+   "quantisation",
+   "quantization"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Distillation": {
+  "aliases": [
+   "distillation",
+   "knowledge distillation",
+   "model distillation"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Model Compression": {
+  "aliases": [
+   "model compression",
+   "model pruning"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Edge AI": {
+  "aliases": [
+   "edge ai",
+   "tflite",
+   "tinyml"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Robotics": {
+  "aliases": [
+   "robotics"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Graph Neural Networks": {
+  "aliases": [
+   "gnn",
+   "gnns",
+   "graph neural networks"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Causal Inference": {
+  "aliases": [
+   "causal inference",
+   "uplift modeling",
+   "uplift modelling"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Optimization": {
+  "aliases": [
+   "linear programming",
+   "mathematical optimization",
+   "operations research"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "AutoML": {
+  "aliases": [
+   "automl",
+   "h2o"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Marketing Mix Modeling": {
+  "aliases": [
+   "marketing mix",
+   "marketing mix modeling",
+   "marketing mix modelling"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Churn Prediction": {
+  "aliases": [
+   "churn modeling",
+   "churn prediction"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Sentiment Analysis": {
+  "aliases": [
+   "sentiment analysis"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Text Classification": {
+  "aliases": [
+   "text classification",
+   "topic modeling",
+   "topic modelling"
+  ],
+  "category": "ml",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Summarization": {
+  "aliases": [
+   "summarisation",
+   "summarization",
+   "text summarization"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Question Answering": {
+  "aliases": [
+   "question answering"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Code Generation": {
+  "aliases": [
+   "code generation",
+   "text to sql",
+   "text-to-sql"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Agent Memory": {
+  "aliases": [
+   "agent memory",
+   "long-term memory",
+   "mem0"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Workflow Orchestration": {
+  "aliases": [
+   "task delegation",
+   "workflow orchestration"
+  ],
+  "category": "genai",
+  "docx_label": "GenAI & Agentic AI",
+  "full_form": null
+ },
+ "Postman": {
+  "aliases": [
+   "openapi",
+   "postman",
+   "swagger"
+  ],
+  "category": "backend",
+  "docx_label": "Programming & Backend",
+  "full_form": null
+ },
+ "Nginx": {
+  "aliases": [
+   "nginx"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Pulumi": {
+  "aliases": [
+   "pulumi"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "ArgoCD": {
+  "aliases": [
+   "argo cd",
+   "argocd",
+   "gitops"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "OpenShift": {
+  "aliases": [
+   "openshift"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Istio": {
+  "aliases": [
+   "istio"
+  ],
+  "category": "devops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "IBM watsonx": {
+  "aliases": [
+   "ibm watson",
+   "ibm watsonx",
+   "watsonx"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Oracle Cloud": {
+  "aliases": [
+   "oci",
+   "oracle cloud"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Alibaba Cloud": {
+  "aliases": [
+   "alibaba cloud",
+   "aliyun"
+  ],
+  "category": "cloud",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Azure OpenAI": {
+  "aliases": [
+   "azure openai",
+   "azure openai service"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Amazon Q": {
+  "aliases": [
+   "amazon q"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Amazon Textract": {
+  "aliases": [
+   "amazon textract",
+   "aws textract",
+   "textract"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Amazon Comprehend": {
+  "aliases": [
+   "amazon comprehend",
+   "comprehend"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Amazon Rekognition": {
+  "aliases": [
+   "amazon rekognition",
+   "rekognition"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Azure Cognitive Services": {
+  "aliases": [
+   "azure ai language",
+   "azure ai services",
+   "azure cognitive services"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Google Document AI": {
+  "aliases": [
+   "google document ai"
+  ],
+  "category": "cloud",
+  "docx_label": "Agent Frameworks & Platforms",
+  "full_form": null
+ },
+ "Dataiku": {
+  "aliases": [
+   "dataiku"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "DataRobot": {
+  "aliases": [
+   "datarobot"
+  ],
+  "category": "mlops",
+  "docx_label": "Cloud & DevOps",
+  "full_form": null
+ },
+ "Palantir": {
+  "aliases": [
+   "palantir"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Informatica": {
+  "aliases": [
+   "informatica"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Talend": {
+  "aliases": [
+   "talend"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ },
+ "Matillion": {
+  "aliases": [
+   "matillion"
+  ],
+  "category": "data",
+  "docx_label": "Data Platforms & Architecture",
+  "full_form": null
+ }
+}

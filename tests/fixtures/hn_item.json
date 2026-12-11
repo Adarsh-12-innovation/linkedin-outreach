@@ -1,0 +1,7 @@
+{"id": 1002, "title": "Ask HN: Freelancer? Seeking freelancer? (December 2026)", "children": [
+ {"id": 2001, "parent_id": 1002, "created_at_i": 1796200000, "text": "SEEKING FREELANCER | Remote<p>Need an ML engineer for a 3 month project &amp; RAG pipeline.<p>Email: jobs@example.com", "children": [{"id": 2900, "text": "SEEKING FREELANCER reply nested"}]},
+ {"id": 2002, "parent_id": 1002, "created_at_i": 1796200100, "text": "SEEKING WORK | Remote<p>Me: dev. Email: dev@example.com"},
+ {"id": 2003, "parent_id": 1002, "created_at_i": 1796200200, "text": "SEEKING FREELANCER | Seen one<p>mail seen@example.com"},
+ {"id": 2004, "parent_id": 1002, "created_at_i": 1796200300, "text": null},
+ {"id": 2005, "parent_id": 1002, "created_at_i": 1796200400, "text": "seeking freelancer - lowercase<p>x@example.com"}
+]}

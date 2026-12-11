@@ -1,0 +1,415 @@
+{
+  "TypeScript": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf"
+    ]
+  },
+  "Kubernetes": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_VOIP.pdf"
+    ]
+  },
+  "Bedrock": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf"
+    ]
+  },
+  "Java": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Terraform": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Computer Vision": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Pinecone": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Airflow": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf"
+    ]
+  },
+  "dbt": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Semantic Kernel": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "AutoGen": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "OCR": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Voice AI": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_VOIP.pdf"
+    ]
+  },
+  "Django": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Gemini": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Langfuse": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "BigQuery": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "LangSmith": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "A2A": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Kafka": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf"
+    ]
+  },
+  "Power Apps": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": []
+  },
+  "Ollama": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026.pdf",
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf",
+      "Adarsh Bansal_CV_2026_CTM_FT.pdf",
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_AZDE.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_AZSF.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_VOIP.pdf"
+    ]
+  },
+  "Data Engineering": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026.pdf",
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf",
+      "Adarsh Bansal_CV_2026_CTM_FT.pdf",
+      "Adarsh Bansal_CV_2026_CTM_MSCP.pdf",
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_AZSF.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf"
+    ]
+  },
+  "Clustering": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026.pdf",
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf",
+      "Adarsh Bansal_CV_2026_CTM_FT.pdf",
+      "Adarsh Bansal_CV_2026_CTM_MSCP.pdf",
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_AZDE.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_VOIP.pdf"
+    ]
+  },
+  "n8n": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026.pdf",
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf",
+      "Adarsh Bansal_CV_2026_CTM_FT.pdf",
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_AZDE.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_AZSF.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf"
+    ]
+  },
+  "Anomaly Detection": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_AZSF.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "Multimodal": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf"
+    ]
+  },
+  "Recommender Systems": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "Presto": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf"
+    ]
+  },
+  "AWS Glue": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_AWB.pdf"
+    ]
+  },
+  "GraphQL": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf"
+    ]
+  },
+  "GitHub Copilot": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf"
+    ]
+  },
+  "Agile": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf"
+    ]
+  },
+  "Selenium": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf"
+    ]
+  },
+  "Postman": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh Bansal_CV_2026_CTM_QT.pdf"
+    ]
+  },
+  "Azure Data Factory": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_AZDE.pdf"
+    ]
+  },
+  "Azure DevOps": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_AZDE.pdf"
+    ]
+  },
+  "Feature Engineering": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_AZSF.pdf",
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "AutoML": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_AZSF.pdf"
+    ]
+  },
+  "A/B Testing": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "LightFM": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "Collaborative Filtering": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "Statistics": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "Data Analysis": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_REC.pdf"
+    ]
+  },
+  "SAP": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf"
+    ]
+  },
+  "Dynamics 365": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf"
+    ]
+  },
+  "Oracle": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf"
+    ]
+  },
+  "RabbitMQ": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf"
+    ]
+  },
+  "Salesforce": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf"
+    ]
+  },
+  "Speech Recognition": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_VOIP.pdf"
+    ]
+  },
+  "Agent Memory": {
+    "approved": true,
+    "phrase": null,
+    "project": null,
+    "on_resume": [
+      "Adarsh_Bansal_CV_2026_CTM_VOIP.pdf"
+    ]
+  }
+}

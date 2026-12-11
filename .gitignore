@@ -17,3 +17,11 @@ venv/
 Thumbs.db
 
 .env
+*.session
+whatsapp_queue.html
+send_queue.json
+v2/.cache/
+results/backtest_routing.csv
+
+# Personal knowledge base (never commit)
+v2/private/

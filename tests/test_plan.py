@@ -1,0 +1,197 @@
+import dataclasses
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+import pytest
+
+from v2.config import SETTINGS
+from v2.plan import Action, plan_actions, created_today_count, is_duplicate
+from v2.publish import resume_url
+
+ROOT = Path(__file__).resolve().parent.parent
+LATEST = "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
+S = dataclasses.replace(SETTINGS, latest_resume=LATEST, fit_threshold=60)
+NOW = datetime(2026, 12, 11, 6, 0, tzinfo=timezone.utc)
+IDX = {LATEST: {"Python", "RAG"}, "spec.pdf": {"Python"}}
+APPROVED = {"Kafka": {"approved": True, "phrase": None, "project": None}}
+EVID = {"RAG": "Built hybrid RAG", "Python": "Python everywhere"}
+URL_LATEST = resume_url(LATEST, S.resume_url_prefix)
+
+
+def lead(**kw):
+    base = {"post_urn": "urn:li:activity:7100000000001",
+            "post_url": "https://www.linkedin.com/feed/update/urn:li:activity:7100000000001",
+            "full_content": "Contract remote GenAI engineer.\nMust have: Python, RAG\nMail jane@acme.com",
+            "poster_name": "Jane Doe", "poster_email": "jane@acme.com", "poster_phone": None,
+            "role_title": "GenAI Engineer", "contract_type": "Contract", "location": "Remote",
+            "fit_score": 80, "core_skills": ["Python", "RAG"], "source": "linkedin"}
+    base.update(kw)
+    return base
+
+
+def empty_history():
+    return {"contacted_urns": [], "contacted_emails": [], "contacted_details": []}
+
+
+def run(leads, tmp_path, history=None, publish=lambda p: False, excluded=(), variants=None):
+    return plan_actions(leads, history or empty_history(), IDX, APPROVED, EVID, variants or {}, 0,
+                        NOW, S, publish=publish, excluded_domains=list(excluded),
+                        generated_dir=tmp_path / "dry")
+
+
+def test_happy_path_send(tmp_path):
+    [a] = run([lead()], tmp_path)
+    assert isinstance(a, Action)
+    assert a.kind == "send" and a.to == "jane@acme.com"
+    assert a.attach == LATEST and a.resume_url == URL_LATEST
+    assert URL_LATEST in a.body and a.subject.startswith("GenAI Engineer")
+    assert a.route_reason and a.tailor.action == "use"
+
+
+def test_low_fit_skipped(tmp_path):
+    [a] = run([lead(fit_score=55)], tmp_path)
+    assert a.kind == "skip" and a.skip_reason == "low_fit"
+
+
+def test_recent_recipient_reengages_in_thread(tmp_path):
+    h = empty_history()
+    h["contacted_details"].append({"email": "Jane@acme.com", "thread_id": "t1", "message_id": "m1",
+                                   "timestamp": (NOW - timedelta(days=2)).isoformat()})
+    [a] = run([lead()], tmp_path, history=h)
+    assert a.kind == "reengage" and a.thread_id == "t1"
+    assert URL_LATEST in a.body
+
+
+def test_phone_only_lead(tmp_path):
+    [a] = run([lead(poster_email=None, poster_phone="+919876543210")], tmp_path)
+    assert a.kind == "phone_only" and a.to is None
+    assert URL_LATEST in a.whatsapp
+
+
+def test_no_contact_skipped(tmp_path):
+    [a] = run([lead(poster_email=None, poster_phone=None)], tmp_path)
+    assert a.kind == "skip" and a.skip_reason == "no_contact"
+
+
+def test_create_with_failed_publish_falls_back_to_latest(tmp_path):
+    content = "Contract remote GenAI engineer.\nMust have: Python, RAG, Kafka\nMail jane@acme.com"
+    gen = ROOT / "resumes" / "generated"
+    before = set(gen.glob("*")) if gen.exists() else set()
+    [a] = run([lead(full_content=content, core_skills=["Python", "RAG", "Kafka"])], tmp_path)
+    assert a.tailor.action == "create"
+    assert a.attach == LATEST and a.resume_url == URL_LATEST
+    assert list((tmp_path / "dry").glob("*.docx"))  # variant built in the dry-run dir only
+    after = set(gen.glob("*")) if gen.exists() else set()
+    assert after == before
+
+
+def test_create_with_successful_publish_links_variant(tmp_path):
+    content = "Contract remote GenAI engineer.\nMust have: Python, RAG, Kafka\nMail jane@acme.com"
+    pushed = []
+    [a] = run([lead(full_content=content)], tmp_path, publish=lambda p: pushed.append(p) or True)
+    assert a.tailor.action == "create" and pushed
+    assert a.attach.endswith(".docx") and a.attach != LATEST
+    assert Path(a.attach).name in a.resume_url
+    assert a.attach_name == "Adarsh_Bansal_GenAIEngineer_Resume.docx"
+
+
+def test_hn_duplicate_exact_string(tmp_path):
+    h = empty_history()
+    h["contacted_urns"].append("hn:123")
+    [a] = run([lead(post_urn="hn:123", source="hn")], tmp_path, history=h)
+    assert a.kind == "skip" and a.skip_reason == "duplicate"
+
+
+def test_hn_id_not_matched_by_numeric_regex():
+    h = {"contacted_urns": ["urn:li:activity:7000000000001"]}
+    assert not is_duplicate({"post_urn": "hn:7000000000001", "source": "hn"}, h)
+
+
+def test_linkedin_duplicate_across_urn_formats(tmp_path):
+    h = empty_history()
+    h["contacted_urns"].append("urn:li:ugcPost:7100000000001")
+    [a] = run([lead()], tmp_path, history=h)
+    assert a.kind == "skip" and a.skip_reason == "duplicate"
+
+
+def test_same_post_twice_in_one_run(tmp_path):
+    a, b = run([lead(), lead()], tmp_path)
+    assert a.kind == "send" and b.kind == "skip" and b.skip_reason == "duplicate"
+
+
+def test_same_recipient_twice_in_one_run(tmp_path):
+    a, b = run([lead(), lead(post_urn="urn:li:activity:7100000000002")], tmp_path)
+    assert a.kind == "send" and b.kind == "skip" and b.skip_reason == "recipient_in_run"
+
+
+def test_excluded_domain(tmp_path):
+    [a] = run([lead()], tmp_path, excluded=["acme.com"])
+    assert a.kind == "skip" and a.skip_reason == "excluded_domain"
+
+
+@pytest.mark.parametrize("kw", [
+    {"poster_email": "jane@talent.mercor.com",
+     "full_content": "Contract remote GenAI engineer. Mail jane@talent.mercor.com"},
+    {"full_content": "Contract remote GenAI engineer via Turing. Mail jane@acme.com"},
+    {"full_content": "micro1 is hiring a contract GenAI engineer. jane@acme.com"},
+])
+def test_marketplace_skipped(tmp_path, kw):
+    [a] = run([lead(**kw)], tmp_path)
+    assert a.kind == "skip" and a.skip_reason == "marketplace"
+
+
+def test_outlier_detection_is_not_marketplace(tmp_path):
+    [a] = run([lead(full_content="Contract remote ML engineer for outlier detection. jane@acme.com")],
+              tmp_path)
+    assert a.kind == "send"
+
+
+def test_created_today_count(tmp_path):
+    today = datetime.now().astimezone()
+    old = (today - timedelta(days=3)).isoformat()
+    (tmp_path / "index.json").write_text(
+        '{"a": {"file": "x", "created": "%s"}, "b": {"file": "y", "created": "%s"}}'
+        % (today.isoformat(), old), encoding="utf-8")
+    assert created_today_count(tmp_path, today.date()) == 1
+
+
+def test_reengage_skipped_when_contacted_within_an_hour(tmp_path):
+    h = empty_history()
+    h["contacted_details"].append({"email": "jane@acme.com", "thread_id": "t1", "message_id": "m1",
+                                   "timestamp": (NOW - timedelta(minutes=20)).isoformat()})
+    [a] = run([lead()], tmp_path, history=h)
+    assert a.kind == "skip" and a.skip_reason == "recent_contact"
+
+
+@pytest.mark.parametrize("text", ["passes the Turing test", "Turing Award winner", "Turing complete DSL",
+                                  "like a Turing machine", "inspired by Alan Turing"])
+def test_turing_phrases_are_not_marketplace(tmp_path, text):
+    [a] = run([lead(full_content=f"Contract remote GenAI engineer, {text}. jane@acme.com")], tmp_path)
+    assert a.kind == "send"
+
+
+def test_generated_variant_of_other_role_family_not_routed(tmp_path):
+    ds = "resumes/generated/Adarsh_Bansal_DataScientist_abc123.docx"
+    idx = {LATEST: {"Python"}, ds: {"Python", "Kafka"}}
+    variants = {"Kafka#Data Scientist": {"file": ds}}
+    content = "Contract remote role.\nMust have: Python, Kafka\nMail jane@acme.com"
+    [a] = plan_actions([lead(full_content=content, role_title="Senior GenAI Engineer",
+                             core_skills=["Python", "Kafka"])],
+                       empty_history(), idx, APPROVED, EVID, variants, 0, NOW, S,
+                       publish=lambda p: False, generated_dir=tmp_path / "dry",
+                       create=lambda *a, **k: tmp_path / "dry" / "x.docx")
+    assert a.kind == "send"
+    assert a.attach != ds and ds not in a.route_reason
+    assert a.attach == LATEST
+
+
+def test_generated_variant_of_same_role_family_still_routed(tmp_path):
+    gv = "resumes/generated/Adarsh_Bansal_GenAIEngineer_abc123.docx"
+    idx = {LATEST: {"Python"}, gv: {"Python", "Kafka"}}
+    variants = {"Kafka#GenAI Engineer": {"file": gv}}
+    content = "Contract remote role.\nMust have: Python, Kafka\nMail jane@acme.com"
+    [a] = plan_actions([lead(full_content=content, role_title="Senior GenAI Engineer",
+                             core_skills=["Python", "Kafka"])],
+                       empty_history(), idx, APPROVED, EVID, variants, 0, NOW, S,
+                       publish=lambda p: False, generated_dir=tmp_path / "dry")
+    assert a.attach == gv
