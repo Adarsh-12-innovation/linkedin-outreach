@@ -96,6 +96,15 @@ Edits (python-docx, formatting preserved by appending to existing runs):
 
 **Bounded variants** — variant key = sorted tuple of added skills (+ summary title). Saved as `resumes/generated/Adarsh_Bansal_<TitleShort>_<hash6>.docx` with an index `resumes/generated/index.json` (key → file, created, uses). Before creating, reuse any existing variant whose added-skill set is a superset of what's needed and adds ≤ 2 unneeded skills. Cap: `MAX_NEW_VARIANTS_PER_DAY` (default 5); over cap → send best existing file. Attachment filename for recruiters stays clean: `Adarsh_Bansal_<RoleFamily>_Resume.docx`.
 
+### 4.3a LLM project-bullet rewrite + multi-docx bases (user decision, added 2026-12-11)
+
+- **Resume pool:** every root-level `.docx` resume (Latest, `Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx`, future ones; excluding `~$` temp files) joins the routing pool and the monthly experience refresh, alongside PDFs and generated variants.
+- **Tailoring base:** when the routed resume is a root-level `.docx`, tailoring builds the variant from that file; when it is a PDF, the base is Latest. Variant key includes the base file so variants from different bases never mix.
+- **LLM rewrite (only when a new variant is created, ≤5/day):** after the keyword insertion (§4.3), one Gemini call (bulk model) rewrites at most 2 existing project bullets so the added approved skills appear as genuine project work, phrased impactfully. Constraints given to the model and enforced by validation: only skills from the added (approved) list; keep the project/company context and every existing number/metric verbatim; introduce no new numbers, companies, clients or projects; similar length (0.8–1.4× original, ≤ 320 chars); single sentence-style bullet, past tense. A rewrite is applied only if it passes validation; otherwise that bullet stays as is.
+- **Formatting:** paragraph style, bullet/numbering and indentation are untouched; the new text goes into the bullet's first run (keeping its formatting) and the remaining runs are emptied.
+- **Fallback:** if the LLM call fails (rate limit / keys exhausted / bad JSON) the variant keeps the keyword-only tailoring (current behaviour).
+- **Visibility:** the summary email lists each rewritten bullet (before → after) per lead. Dry runs also perform the rewrite (variants stay in the dry-run cache) so previews show it.
+
 ### 4.3b Live experience figures (user decision, added 2026-12-10)
 
 - Total experience counts up monthly from an anchor of 7 years 0 months at Dec 2026, shown as years + months ("7 years 1 month"); used in the resume summary, the email subject ("7 yrs 1 mo") and the quick-facts block.
