@@ -15,7 +15,8 @@ import logging
 import re
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
-from email.mime.text import MIMEText
+from email.mime.text import MIMEText  # noqa: F401
+from v2.htmlmail import body_part
 from email.utils import parseaddr
 from pathlib import Path
 from typing import Callable, Literal
@@ -589,7 +590,7 @@ def _reply_subject(subject: str) -> str:
 
 def send_in_thread(gmail, thread: dict, message: dict, body: str, as_draft: bool) -> str:
     hs = _headers(message)
-    mime = MIMEText(body, "plain", "utf-8")
+    mime = body_part(body)
     mime["To"] = hs.get("reply-to") or hs.get("from", "")
     mime["From"] = f"{SELF_NAME} <{SELF_EMAIL}>"
     mime["Subject"] = _reply_subject(hs.get("subject", ""))

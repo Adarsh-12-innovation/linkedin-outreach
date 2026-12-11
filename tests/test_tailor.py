@@ -1,3 +1,4 @@
+import re
 import shutil
 from pathlib import Path
 
@@ -93,7 +94,7 @@ def test_summary_title_swap(base, tmp_path):
     out = create_variant(base, ["Kafka"], "GenAI Engineer", {}, tmp_path / "gen")
     d = docx.Document(str(out))
     i = next(i for i, p in enumerate(d.paragraphs) if p.text == "Professional Summary")
-    assert d.paragraphs[i + 1].text.startswith("GenAI Engineer with 7+ years")
+    assert re.match(r"GenAI Engineer with \d+\+? years", d.paragraphs[i + 1].text)  # live experience refresh
 
 
 def test_alias_not_duplicated(base, tmp_path):

@@ -66,9 +66,9 @@ def test_openers():
 def test_whatsapp():
     t = compose.whatsapp_text(LEAD, ["RAG"], URL, EV)
     lines = [l for l in t.split("\n") if l.strip()]
-    assert len(lines) <= 5 and URL in t
+    assert len(lines) <= 7 and URL in t and "\n\n" in t
     t2 = compose.whatsapp_text(dict(LEAD, poster_name=None), [], URL, {})
-    assert len([l for l in t2.split("\n") if l.strip()]) <= 5 and URL in t2
+    assert len([l for l in t2.split("\n") if l.strip()]) <= 7 and URL in t2
 
 
 def test_followup_and_reengage():

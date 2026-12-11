@@ -112,7 +112,7 @@ def test_publish_push_fail_after_commit_undoes_commit():
     cmds = [c[0] for c in log]
     assert ["git", "reset", "--soft", "HEAD~1"] in cmds
     unstage = [c for c in cmds if c[1:3] == ["reset", "-q"]]
-    assert unstage and unstage[0][-1] == "resumes/generated/a.docx"
+    assert unstage and "resumes/generated/a.docx" in unstage[0]  # index.json may be unstaged too
     assert cmds.index(["git", "reset", "--soft", "HEAD~1"]) < cmds.index(unstage[0])
 
 

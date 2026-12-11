@@ -64,6 +64,7 @@ from v2.contacts import validate_lead  # noqa: E402
 from v2.experience import refresh_docx  # noqa: E402
 from v2.plan import (RECENT_CONTACT, action_dict, created_today_count, is_duplicate,  # noqa: E402
                      lead_id, manual_ids, plan_actions)
+from v2.htmlmail import body_part  # noqa: E402
 from v2.publish import publish_variant, resume_url  # noqa: E402
 from v2.replies import classify_thread, metrics, metrics_text  # noqa: E402
 from v2.resume_index import ROOT as RESUME_ROOT, relative_index, root_docx_paths  # noqa: E402
@@ -847,7 +848,7 @@ def _notify_self(subject: str, body: str):
         msg["From"] = f"{CONFIG['SENDER_NAME']} <{CONFIG['SENDER_EMAIL']}>"
         msg["To"] = CONFIG["SENDER_EMAIL"]
         msg["Subject"] = subject
-        msg.attach(MIMEText(body, "plain", "utf-8"))
+        msg.attach(body_part(body))
         raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
         gmail.users().messages().send(userId="me", body={"raw": raw}).execute()
         log.info(f"Notification sent: {subject}")
@@ -1017,7 +1018,7 @@ def send_one_email(service, to_email, subject, body, attach=None, attach_name=No
     msg["From"] = f"{CONFIG['SENDER_NAME']} <{CONFIG['SENDER_EMAIL']}>"
     msg["To"] = to_email
     msg["Subject"] = subject
-    msg.attach(MIMEText(body, "plain", "utf-8"))
+    msg.attach(body_part(body))
     _attach_file(msg, attach, attach_name)
     raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
     return service.users().messages().send(userId="me", body={"raw": raw}).execute()
@@ -1044,7 +1045,7 @@ def reply_in_thread(service, thread: dict, to_email, body, attach=None, attach_n
     if mid:
         msg["In-Reply-To"] = mid
         msg["References"] = f"{last.get('references', '')} {mid}".strip()
-    msg.attach(MIMEText(body, "plain", "utf-8"))
+    msg.attach(body_part(body))
     _attach_file(msg, attach, attach_name)
     raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
     resp = service.users().messages().send(
@@ -1247,14 +1248,17 @@ def update_reply_classes(service, history: dict, now) -> int:
 def _lead_lines(ad: dict) -> list[str]:
     lead = ad.get("lead") or {}
     t = ad.get("tailor") or {}
+    added, missing = t.get("added") or [], t.get("not_added") or []
+    how = f"tailored, added {', '.join(added)}" if added else "as is"
     lines = [f"   Role:     {lead.get('role_title')}  (fit {lead.get('fit_score')})",
              f"   Post:     {lead.get('post_url')}",
-             f"   Resume:   {Path(ad.get('attach') or '').name} — {ad.get('route_reason')}",
-             f"   Tailor:   {t.get('action')} added={t.get('added', [])} not_added={t.get('not_added', [])}"]
+             f"   Resume:   {Path(ad.get('attach') or '').name} ({how})"]
+    if missing:
+        lines.append(f"   Not on resume: {', '.join(missing)}")
     for r in ad.get("rewrites") or []:
         lines += [f"   Rewrote bullet ({r.get('project')}):",
-                  f"      before: {r.get('before')}",
-                  f"      after:  {r.get('after')}"]
+                  f"      Before: {r.get('before')}",
+                  f"      After:  {r.get('after')}"]
     if ad.get("subject"):
         lines.append(f"   Subject:  {ad['subject']}")
     return lines
@@ -1327,7 +1331,7 @@ def send_run_summary_email(service, body: str):
     msg["From"] = f"{CONFIG['SENDER_NAME']} <{CONFIG['SENDER_EMAIL']}>"
     msg["To"] = CONFIG["SENDER_EMAIL"]
     msg["Subject"] = f"LinkedIn Outreach v2 Summary - {datetime.now().strftime('%Y-%m-%d %H:%M')}"
-    msg.attach(MIMEText(body, "plain", "utf-8"))
+    msg.attach(body_part(body))
     raw = base64.urlsafe_b64encode(msg.as_bytes()).decode()
     service.users().messages().send(userId="me", body={"raw": raw}).execute()
 

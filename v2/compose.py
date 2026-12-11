@@ -135,9 +135,11 @@ def whatsapp_text(lead: dict, core, resume_url: str, evidence: dict) -> str:
     first = extract_first_name(lead.get("poster_name"))
     role = (lead.get("role_title") or "").strip() or "AI/ML"
     post = f" ({lead['post_url']})" if lead.get("post_url") else ""
-    lines = [f"Hello {first or 'Team'},", f"Regarding your {role} requirement{post}."]
+    blocks = [f"Hello {first or 'Team'},",
+              f"I came across your {role} requirement{post} and I'm interested. "
+              "I'm available immediately for contract work."]
     matches = match_lines(core, evidence, limit=1)
     if matches:
-        lines.append(matches[0])
-    lines += [f"Resume: {resume_url}", "Adarsh Bansal, +91-8077593119"]
-    return "\n".join(lines)
+        blocks.append(matches[0])
+    blocks += [f"Resume: {resume_url}", "Thanks,\nAdarsh Bansal\n+91-8077593119"]
+    return "\n\n".join(blocks)

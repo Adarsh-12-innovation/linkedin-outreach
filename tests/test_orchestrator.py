@@ -117,7 +117,7 @@ def test_followup_sent_in_thread_after_24h(env):
     m = _raw(g.sent[0])
     assert g.sent[0]["threadId"] == "t1"
     assert m["Subject"] == "Re: GenAI Engineer (Contract, Remote)" and m["In-Reply-To"] == "<a@x>"
-    assert so.resume_url(LATEST, so.SETTINGS.resume_url_prefix) in m.get_payload()[0].get_payload(decode=True).decode()
+    assert so.resume_url(LATEST, so.SETTINGS.resume_url_prefix) in next(x for x in m.walk() if x.get_content_type() == "text/plain").get_payload(decode=True).decode()
 
 
 def test_followup_skipped_when_recruiter_replied_or_not_v2(env):

@@ -382,7 +382,7 @@ def test_send_in_thread_send_path():
     assert "<abc@x.com>" in m["References"]
     assert m["Subject"] == "Re: Contract role"
     assert "priya@x.com" in m["To"]
-    assert "Body text" in m.get_payload(decode=True).decode()
+    assert "Body text" in next(x for x in m.walk() if x.get_content_type() == "text/plain").get_payload(decode=True).decode()
     assert g.draft_bodies == []
 
 
@@ -458,7 +458,7 @@ def test_run_autoreplies_sends_and_records(monkeypatch):
     ok = [e for e in hist["contacted_details"] if e.get("thread_id") == "t_ok"][0]
     assert ok["autoreplied_ids"] == ["r1"]
     m = _decode_raw(g.sent[0]["raw"])
-    assert "Hello Priya," in m.get_payload(decode=True).decode()
+    assert "Hello Priya," in next(x for x in m.walk() if x.get_content_type() == "text/plain").get_payload(decode=True).decode()
     # second run does not double-answer
     assert run_autoreplies(hist, g, NOW, lambda e: URL, dry_run=False, kb=FAKE_KB) == []
     assert len(g.sent) == 1
@@ -627,7 +627,7 @@ def test_run_autoreplies_draft_on_proposed_rate():
                                                  "We can offer 1.2 LPM.\nNotice period:", ts=2))})
     recs = run_autoreplies(_history(_entry("t1")), g, NOW, lambda e: URL, dry_run=False, kb=FAKE_KB)
     assert recs[0]["action"] == "draft"
-    body = _decode_raw(g.draft_bodies[0]["message"]["raw"]).get_payload(decode=True).decode()
+    body = next(x for x in _decode_raw(g.draft_bodies[0]["message"]["raw"]).walk() if x.get_content_type() == "text/plain").get_payload(decode=True).decode()
     assert "Proposed rate (1.2 LPM)" in body
 
 
