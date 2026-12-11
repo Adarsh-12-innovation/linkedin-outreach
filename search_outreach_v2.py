@@ -696,7 +696,9 @@ def call_gemini(prompt: str, model: str | None = None, notify: bool = True, retr
 
                 resp.raise_for_status()
                 data = resp.json()
-                return data["candidates"][0]["content"]["parts"][0]["text"]
+                text = data["candidates"][0]["content"]["parts"][0]["text"]
+                _GEMINI_STATE["exhausted"] = False  # a transient all-keys outage must not disable later calls
+                return text
 
             except Exception as e:
                 log.error(f"  {k_info['name']} error: {e}")

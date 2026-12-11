@@ -472,3 +472,19 @@ def test_auto_send_uses_rewrite_llm(env, monkeypatch):
     monkeypatch.setattr(so, "call_gemini", lambda *a, **k: pytest.fail("must short-circuit"))
     so.auto_send([], so.load_history(), dry_run=True, now=IN_WINDOW)
     assert seen["call_llm"]("p") == ""
+
+
+def test_successful_call_clears_transient_exhaustion(monkeypatch):
+    import requests
+
+    class _Ok:
+        status_code = 200
+        def raise_for_status(self): pass
+        def json(self): return {"candidates": [{"content": {"parts": [{"text": "[1]"}]}}]}
+
+    for i in range(1, 8):
+        monkeypatch.setitem(so.CONFIG, f"GEMINI_API_KEY_{i}", f"fake-{i}")
+    monkeypatch.setitem(so._GEMINI_STATE, "exhausted", True)  # an earlier batch hit an all-keys outage
+    monkeypatch.setattr(requests, "post", lambda *a, **k: _Ok())
+    assert so.call_gemini("classify", notify=False) == "[1]"
+    assert so._GEMINI_STATE["exhausted"] is False
