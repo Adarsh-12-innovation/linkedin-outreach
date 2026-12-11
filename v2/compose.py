@@ -37,9 +37,30 @@ def _months(today: date) -> int:
     return total_months(today, SETTINGS.exp_anchor, SETTINGS.exp_anchor_months)
 
 
+def _short_ctype(contract_type) -> str:
+    """Map a post's free-text engagement type to a short subject label."""
+    t = (contract_type or "").lower()
+    if "c2h" in t or "contract to hire" in t or "contract-to-hire" in t:
+        return "C2H"
+    if "freelanc" in t:
+        return "Freelance" if "contract" not in t or "freelance contract" in t else "Contract"
+    return "Contract"
+
+
+def _cut_role(role: str, room: int) -> str:
+    """Shorten role to fit `room` chars, cutting at a word boundary and adding '…'."""
+    if len(role) <= room:
+        return role
+    head = role[:max(room - 1, 1)]
+    if " " in head.strip():
+        head = head[:head.rstrip().rfind(" ")]
+    head = head.rstrip(" ([{,-–—&/:;|")
+    return (head or role[:max(room - 1, 1)]) + "…"
+
+
 def subject(role_title, contract_type, location, today: date) -> str:
     role = (role_title or "").strip() or "AI/ML Engineer"
-    ctype = (contract_type or "").strip() or "Contract"
+    ctype = _short_ctype(contract_type)
     loc = (location or "").strip()
     remote = "Remote" if not loc or "remote" in loc.lower() else loc
     suffix = f" — {fmt_total_short(_months(today))} | Immediate joiner"
@@ -48,8 +69,7 @@ def subject(role_title, contract_type, location, today: date) -> str:
         if MAX_SUBJECT - len(tail) >= MIN_ROLE or len(role) <= MAX_SUBJECT - len(tail):
             break
     room = MAX_SUBJECT - len(tail)
-    if len(role) > room:
-        role = role[:max(room, 1)].rstrip()
+    role = _cut_role(role, room)
     return (role + tail)[:MAX_SUBJECT].rstrip()
 
 

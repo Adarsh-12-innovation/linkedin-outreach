@@ -88,6 +88,28 @@ def test_subject_long_location_and_ctype():
     assert s.startswith("Senior GenAI Engineer (")
 
 
+def test_subject_contract_type_normalized():
+    assert compose.subject("AI & Full Stack Engineer", "Freelancing / Contract", "Remote", TODAY).startswith(
+        "AI & Full Stack Engineer (Contract, Remote)")
+    assert " (C2H, Remote)" in compose.subject("ML Engineer", "contract/C2H", None, TODAY)
+    assert " (C2H, Remote)" in compose.subject("ML Engineer", "Contract-to-Hire (6 months)", None, TODAY)
+    assert " (Freelance, Remote)" in compose.subject("Python Dev", "freelance contracts", None, TODAY)
+    assert " (Contract, Remote)" in compose.subject("ML Engineer", "Long Term Contract", None, TODAY)
+    assert " (Contract, Remote)" in compose.subject("Dev", "Full-time (Contractor)", None, TODAY)
+
+
+def test_subject_role_cut_at_word_boundary():
+    s = compose.subject("Senior AI Engineer (AI Pipelines, Agents and Evaluation Platforms)",
+                        "Contract", "Remote", TODAY)
+    assert len(s) <= 78 and s.endswith("Immediate joiner")
+    role = s.split(" (Contract")[0]
+    assert role.endswith("…")
+    assert "Senior AI Engineer (AI Pipelines, Agents and Evaluation Platforms)".startswith(role[:-1].rstrip())
+    assert not role[:-1].endswith(("(", ",", "-", "–", "&"))
+    s2 = compose.subject("Principal Data Architect – GCP | Vertex AI | BigQuery", "C2H", None, TODAY)
+    assert "|…" not in s2 and len(s2) <= 78
+
+
 def test_subject_never_exceeds_with_huge_inputs():
     s = compose.subject("X" * 200, "C" * 100, "L" * 100, TODAY)
     assert len(s) <= 78
