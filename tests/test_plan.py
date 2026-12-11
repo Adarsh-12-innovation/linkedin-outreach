@@ -255,3 +255,18 @@ def test_plan_without_llm_keeps_keyword_only(tmp_path):
                        publish=lambda p: False, generated_dir=tmp_path / "dry",
                        call_llm=lambda p: "")
     assert a.tailor.action == "create" and a.rewrites == []
+
+
+def test_same_phone_twice_in_run_queued_once(tmp_path):
+    a, b = run([lead(post_urn="urn:li:activity:7100000000001", poster_email=None, poster_phone="+91 91135 73214"),
+                lead(post_urn="urn:li:activity:7100000000002", poster_email=None, poster_phone="9113573214")],
+               tmp_path)
+    assert a.kind == "phone_only"
+    assert b.kind == "skip" and b.skip_reason == "phone_in_run"
+
+
+def test_fit_just_below_threshold_skipped(tmp_path):  # S uses fit_threshold=60
+    [a] = run([lead(fit_score=59)], tmp_path)
+    assert a.kind == "skip" and a.skip_reason == "low_fit"
+    [b] = run([lead(fit_score=60)], tmp_path)
+    assert b.kind == "send"

@@ -62,9 +62,9 @@ def test_search_phrases_added():
 
 
 # ------------------------------------------------------------------ classifier
-def test_fit_threshold_default_50(monkeypatch):
+def test_fit_threshold_default_75(monkeypatch):
     monkeypatch.delenv("V2_FIT_THRESHOLD", raising=False)
-    assert Settings().fit_threshold == 50
+    assert Settings().fit_threshold == 75
 
 
 def test_prompt_location_rules_and_kept_rejections():
@@ -248,7 +248,7 @@ def _summary_text(body):
     return part.get_content()
 
 
-MANUAL = dict(poster_email=None, poster_phone=None, company="Acme", role_title="ML Engineer", fit_score=72,
+MANUAL = dict(poster_email=None, poster_phone=None, company="Acme", role_title="ML Engineer", fit_score=82,
               full_content="Contract ML engineer, remote. Apply on our site.")
 
 
@@ -259,7 +259,7 @@ def test_auto_send_lists_manual_once_and_records_history(env):
     assert [a["kind"] for a in out["actions"]] == ["manual"]
     [summary] = g.sent
     text = _summary_text(summary)
-    assert "Apply or DM manually" in text and "ML Engineer" in text and "Acme" in text and "72" in text
+    assert "Apply or DM manually" in text and "ML Engineer" in text and "Acme" in text and "82" in text
     assert lead()["post_url"] in text
     saved = json.loads((tmp / "history.json").read_text(encoding="utf-8"))
     assert [m["id"] for m in saved["manual_listed"]] == [lead()["post_urn"]]

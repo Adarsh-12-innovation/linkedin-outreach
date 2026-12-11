@@ -93,7 +93,7 @@ def test_manual_list_capped_to_top_20_by_fit(env):
     tmp, g = env
     h = so.load_history()
     leads = [lead(post_urn=f"urn:li:activity:73000000000{i:02d}", post_url=f"https://x/{i}",
-                  poster_email=None, poster_phone=None, fit_score=50 + i,
+                  poster_email=None, poster_phone=None, fit_score=75 + i,
                   full_content="Contract ML engineer, remote.") for i in range(25)]
     so.auto_send(leads, h, dry_run=False, now=IN_WINDOW)
     saved = json.loads((tmp / "history.json").read_text(encoding="utf-8"))
@@ -217,6 +217,6 @@ def test_r2_stats_count_only_shown_manual(tmp_path, monkeypatch):
 def test_r2_auto_send_returns_shown_manual(env):
     tmp, g = env
     leads = [lead(post_urn=f"urn:li:activity:74000000000{i:02d}", poster_email=None, poster_phone=None,
-                  fit_score=60 + i, full_content="Contract ML engineer, remote.") for i in range(22)]
+                  fit_score=75 + i, full_content="Contract ML engineer, remote.") for i in range(22)]
     out = so.auto_send(leads, so.load_history(), dry_run=True, now=IN_WINDOW)
     assert len(out["manual"]) == 20

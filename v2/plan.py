@@ -224,6 +224,7 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
     log = recipient_log(history)
     seen_ids: set = set()
     seen_emails: set = set()
+    seen_phones: set = set()
     out: list[Action] = []
     families = _variant_families(variants)
     listed = manual_ids(history)
@@ -267,6 +268,12 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
         matched = next((s for s in core if evidence.get(s)), core[0] if core else None)
 
         kind, prev = "phone_only", None
+        if not email:
+            pkey = re.sub(r"\D", "", str(phone))[-10:]
+            if pkey in seen_phones:
+                out.append(_skip(lead, "phone_in_run", route_reason=r.reason))
+                continue
+            seen_phones.add(pkey)
         if email:
             key = email.lower()
             if key in seen_emails:

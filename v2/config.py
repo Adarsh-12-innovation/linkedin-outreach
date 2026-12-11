@@ -51,7 +51,7 @@ def _facts():
 class Settings:
     cooldown_days: int = field(default_factory=lambda: _i("COOLDOWN_DAYS", 7))
     max_new_variants_per_day: int = field(default_factory=lambda: _i("MAX_NEW_VARIANTS_PER_DAY", 5))
-    fit_threshold: int = field(default_factory=lambda: _i("FIT_THRESHOLD", 50))
+    fit_threshold: int = field(default_factory=lambda: _i("FIT_THRESHOLD", 75))
     send_window_ist: tuple = field(default_factory=lambda: _window((9, 20)))
     resume_dir: str = field(default_factory=lambda: _s("RESUME_DIR", "resumes"))
     latest_resume: str = field(default_factory=lambda: _s(
