@@ -270,3 +270,18 @@ def test_fit_just_below_threshold_skipped(tmp_path):  # S uses fit_threshold=60
     assert a.kind == "skip" and a.skip_reason == "low_fit"
     [b] = run([lead(fit_score=60)], tmp_path)
     assert b.kind == "send"
+
+
+def test_tailor_blocked_for_non_ai_titles():
+    from v2.plan import tailor_allowed
+    assert not tailor_allowed("Principal Data Architect – GCP | Agentic AI")
+    assert not tailor_allowed("Salesforce Solution Architect / Consultant")
+    assert not tailor_allowed("Java Full Stack Developer (AI-powered platform)")
+    assert tailor_allowed("AI & Full Stack Engineer") and tailor_allowed("Senior GenAI Engineer")
+    assert tailor_allowed("Data Scientist (Demand Forecasting)")
+
+
+def test_bench_only_post_skipped(tmp_path):
+    [a] = run([lead(full_content="Contract ML engineer, remote. Candidates must be currently on the bench.")],
+              tmp_path)
+    assert a.kind == "skip" and a.skip_reason == "bench_only"

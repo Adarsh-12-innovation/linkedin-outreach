@@ -138,3 +138,23 @@ def test_fact_total_exp_env_override(monkeypatch):
     assert "Total experience: 9 years" in compose.email_body(LEAD, [], URL, EV, facts, TODAY)
     monkeypatch.delenv("V2_FACT_TOTAL_EXP")
     assert config._facts()["total_exp"] == "auto"
+
+
+def test_job_id_and_subject_prefix():
+    assert compose.job_id("Please mention **Job ID:** 11/16 – Senior ML") == "11/16"
+    assert compose.job_id("Job Code: JD-2041.") == "JD-2041"
+    assert compose.job_id("benchmark jobs") is None
+    s = compose.subject("Senior / Staff Machine Learning Engineer – Recommendation Systems", "Contract",
+                        "Remote", TODAY, "11/16")
+    assert s.startswith("Job ID 11/16 | ") and len(s) <= 78
+
+
+def test_fit_lines_put_generic_skills_last():
+    ev = {"AWS": "aws proof", "Python": "py proof", "LangGraph": "lg proof", "RAG": "rag proof"}
+    lines = compose.match_lines(["AWS", "Python", "LangGraph", "RAG"], ev)
+    assert [l.split(" — ")[0] for l in lines] == ["• LangGraph", "• RAG", "• AWS"]
+
+
+def test_prior_contact_line():
+    b = compose.email_body(LEAD, [], URL, EV, FACTS, TODAY, prior=True)
+    assert "We've been in touch before" in b and URL in b and "Quick facts:" in b

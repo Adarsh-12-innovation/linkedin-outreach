@@ -10,7 +10,8 @@ from pathlib import Path
 from typing import Callable, Literal
 
 from v2.classify import country_restriction
-from v2.compose import email_body, reengage_body, subject, whatsapp_text
+from v2.classify import bench_only, local_language
+from v2.compose import email_body, job_id, subject, whatsapp_text
 from v2.publish import link_for, publish_variant, resume_url
 from v2.rewrite import rewrite_variant
 from v2.router import route
@@ -107,6 +108,15 @@ def is_marketplace(lead: dict) -> bool:
     if any(dom == d or dom.endswith("." + d) for d in MARKETPLACE_DOMAINS):
         return True
     return bool(MARKETPLACE_NAME_RE.search(lead.get("full_content") or ""))
+
+
+# Titles whose main profession is not AI/ML engineering: never add skills to the resume for them.
+_NO_TAILOR = re.compile(r"(?i)data\s+architect|data\s+model|database|salesforce|\bsap\b|servicenow|\bjava\b"
+                        r"|\.net\b|\bbi\b|analyst|tester|\bqa\b|devops|\bsre\b")
+
+
+def tailor_allowed(title: str | None) -> bool:
+    return not _NO_TAILOR.search(title or "")
 
 
 def _excluded(email: str | None, excluded_domains) -> bool:
@@ -247,6 +257,12 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
         if country_restriction(lead.get("full_content") or ""):
             out.append(_skip(lead, "country_restricted"))
             continue
+        if bench_only(lead.get("full_content") or ""):
+            out.append(_skip(lead, "bench_only"))
+            continue
+        if local_language(lead.get("full_content") or ""):
+            out.append(_skip(lead, "local_language"))
+            continue
         fit = lead.get("fit_score")
         if not isinstance(fit, (int, float)) or isinstance(fit, bool) or fit < settings.fit_threshold:
             out.append(_skip(lead, "low_fit"))
@@ -289,7 +305,8 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
             kind = "send" if kind == "new" else "reengage"
             seen_emails.add(key)
 
-        d = decide(r, jd, fam_index, approved, variants, created_today, latest, rf)
+        d = decide(r, jd, fam_index, approved, variants, created_today, latest, rf,
+                   allow_tailor=tailor_allowed(title))
         published = False
         rewrites: list = []
         if d.action == "create":
@@ -321,14 +338,12 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
 
         if kind == "phone_only":
             out.append(Action("phone_only", lead, whatsapp=wa, **common))
-        elif kind == "reengage":
-            out.append(Action("reengage", lead, to=email, thread_id=prev.get("thread_id"),
-                              reply_message_id=prev.get("message_id"), whatsapp=wa,
-                              body=reengage_body(title, lead.get("post_url") or "", url), **common))
-        else:
-            out.append(Action("send", lead, to=email, whatsapp=wa,
-                              subject=subject(title, lead.get("contract_type"), lead.get("location"), today),
-                              body=email_body(lead, core, url, evidence, settings.facts, today), **common))
+        else:  # new recipient, or a known one with a new post: always a fresh, full email
+            subj = subject(title, lead.get("contract_type"), lead.get("location"), today, job_id(content))
+            body = email_body(lead, core, url, evidence, settings.facts, today, prior=kind == "reengage")
+            out.append(Action(kind, lead, to=email, whatsapp=wa, subject=subj, body=body,
+                              thread_id=(prev or {}).get("thread_id") if kind == "reengage" else None,
+                              **common))
     return out
 
 

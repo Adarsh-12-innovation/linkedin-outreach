@@ -58,8 +58,19 @@ def _cut_role(role: str, room: int) -> str:
     return (head or role[:max(room - 1, 1)]) + "…"
 
 
-def subject(role_title, contract_type, location, today: date) -> str:
+_JOB_ID = re.compile(r"(?i)\bjob\s*(?:id|code|ref(?:erence)?)\b\s*[:#\-]?\s*\**\s*([A-Z0-9][A-Z0-9/_.\-]{0,20}[A-Z0-9])")
+
+
+def job_id(text: str | None) -> str | None:
+    """A job reference the post asks applicants to quote (e.g. 'Job ID: 11/16')."""
+    m = _JOB_ID.search(text or "")
+    return m.group(1) if m else None
+
+
+def subject(role_title, contract_type, location, today: date, job_ref: str | None = None) -> str:
     role = (role_title or "").strip() or "AI/ML Engineer"
+    if job_ref:
+        role = f"Job ID {job_ref} | {role}"
     ctype = _short_ctype(contract_type)
     loc = (location or "").strip()
     remote = "Remote" if not loc or "remote" in loc.lower() else loc
@@ -73,9 +84,15 @@ def subject(role_title, contract_type, location, today: date) -> str:
     return (role + tail)[:MAX_SUBJECT].rstrip()
 
 
+# Ubiquitous skills: still shown, but only after the post's more distinctive skills.
+GENERIC_SKILLS = {"Python", "AWS", "Azure", "GCP", "Docker", "SQL", "Git", "Linux", "FastAPI", "Flask",
+                  "REST APIs", "Machine Learning", "Pandas", "NumPy", "Kubernetes", "CI/CD", "JavaScript"}
+
+
 def match_lines(core, evidence: dict, limit=3) -> list:
     out = []
-    for skill in core or []:
+    ordered = sorted(core or [], key=lambda s: s in GENERIC_SKILLS)  # stable: keeps JD weight order
+    for skill in ordered:
         proof = evidence.get(skill)
         if proof:
             out.append(f"• {skill} — {proof}")
@@ -92,9 +109,13 @@ def _opener(lead: dict) -> str:
     return f"I came across your recent LinkedIn post about the {role} role."
 
 
-def email_body(lead: dict, core, resume_url: str, evidence: dict, facts: dict, today: date) -> str:
+def email_body(lead: dict, core, resume_url: str, evidence: dict, facts: dict, today: date,
+               prior: bool = False) -> str:
     first = extract_first_name(lead.get("poster_name"))
     lines = [f"Hello {first or 'Team'},", "", _opener(lead)]
+    if prior:
+        lines.append("We've been in touch before about another role. I'm still available, "
+                     "and this one fits my background closely.")
     if lead.get("post_url"):
         lines.append(f"Post link: {lead['post_url']}")
     matches = match_lines(core, evidence)

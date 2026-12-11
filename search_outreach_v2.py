@@ -1088,13 +1088,13 @@ def execute_action(service, ad: dict, history: dict, save) -> dict:
                               ad.get("attach_name"))
         thread_id, subj = resp.get("threadId"), ad["subject"]
     elif ad["kind"] == "reengage":
-        thread = _get_thread(service, ad["thread_id"])
-        resp, subj = reply_in_thread(service, thread, ad["to"], ad["body"], ad.get("attach"),
-                                     ad.get("attach_name"))
-        thread_id = resp.get("threadId") or ad["thread_id"]
+        # known recruiter, new post: a fresh full email (own subject, Job ID if any), not an old-thread reply
+        resp = send_one_email(service, ad["to"], ad["subject"], ad["body"], ad.get("attach"),
+                              ad.get("attach_name"))
+        thread_id, subj = resp.get("threadId"), ad["subject"]
         for e in history.get("contacted_details", []):
-            if e.get("thread_id") == ad["thread_id"]:
-                e["followed_up"] = True  # the re-engagement reply replaces the 24 h chaser
+            if ad.get("thread_id") and e.get("thread_id") == ad["thread_id"]:
+                e["followed_up"] = True  # the new email replaces the old thread's 24 h chaser
     else:
         raise ValueError(f"not a sendable action: {ad['kind']}")
     entry = record_contact(

@@ -49,6 +49,29 @@ def _clause(text: str, m) -> str:
     return text[start:nxt.start() if nxt else len(text)]
 
 
+_BENCH = re.compile(r"(?i)\b(?:must|currently|only)\b[^.\n]{0,25}?\bon\s+(?:the\s+)?\**\s*bench\b"
+                    r"|\bbench\s+(?:candidates?|profiles?|resources?|consultants?)\b")
+
+
+_FOREIGN = re.compile(r"(?i)(?<![\w'])(?:le|la|les|des|une|vous|nous|pour|avec|dans|sur|est|du|et|der|die|das|und"
+                      r"|mit|für|wir|sie|ist|een|het|wij|voor|los|las|para|con|una|estamos|buscamos)(?![\w'])")
+_ENGLISH = re.compile(r"(?i)(?<![\w'])(?:the|and|for|with|you|we|are|is|of|to|in|our|your|will|this|have)(?![\w'])")
+_OPEN_WORLD = re.compile(r"(?i)remote\s*[-–(:]?\s*(?:worldwide|global|anywhere)|open\s+to\s+(?:india|all\s+countries)"
+                         r"|\bindia\b")
+
+
+def local_language(text: str) -> bool:
+    """Post written mainly in French/German/Dutch/Spanish for a local market (not open worldwide/India)."""
+    t = text or ""
+    foreign, english = len(_FOREIGN.findall(t)), len(_ENGLISH.findall(t))
+    return foreign >= 8 and foreign > 1.5 * english and not _OPEN_WORLD.search(t)
+
+
+def bench_only(text: str) -> bool:
+    """Vendor-only posts that want consultants 'on the bench' of another company, not freelancers."""
+    return bool(_BENCH.search(text or ""))
+
+
 def country_restriction(text: str) -> str | None:
     """Name of the first unambiguous country/work-status restriction in the post, else None."""
     t = text or ""
@@ -74,7 +97,11 @@ Analyze the following job description to determine if it is a GENUINE and RELEVA
 ### **2. STRICT REJECTION CRITERIA (Reject if ANY of these apply):**
 * **Generic Software Engineering:** Reject pure Java, .NET, C#, or C++ developer roles even if they mention "AI-enabled" or "using AI tools." If the primary task is building standard web apps, APIs, or enterprise systems in Java/JS WITHOUT developing/fine-tuning ML models, REJECT.
 * **Design/UX:** Reject AI Product Designers, UX Designers, UI Architects, or any design-first roles. We are looking for CODING and IMPLEMENTATION engineers only.
-* **AI Is Not The Core Work:** Reject roles whose main job is not building AI/ML/data-science systems, even if AI is mentioned: CRM developers (Salesforce, Dynamics, HubSpot), SAP / ABAP / ERP consultants, Data Analyst or BI/reporting roles (dashboards, Excel, Power BI, Tableau, SQL reporting) with no ML model work, Java / full-stack / web developers, and AI security, AI governance, compliance or audit roles. Data Scientist and ML/LLM/GenAI engineering roles are NOT in this group. ACCEPT roles that build AI INTO such systems — e.g. LLM agents or copilots for Salesforce/Dynamics, GenAI or ML integration with SAP/ERP, RAG or chatbots over CRM data, Agentforce or Einstein AI implementation, AI-driven analytics with ML models. Reject only when the main work is traditional CRM/SAP/BI/web development with AI as a side mention.
+* **AI Is Not The Core Work:** Reject roles whose main job is not building AI/ML/data-science systems, even if AI is mentioned: CRM developers (Salesforce, Dynamics, HubSpot), SAP / ABAP / ERP consultants, Data Analyst or BI/reporting roles (dashboards, Excel, Power BI, Tableau, SQL reporting) with no ML model work, Java / full-stack / web developers, and AI security, AI governance, compliance or audit roles. Data Scientist and ML/LLM/GenAI engineering roles are NOT in this group. ACCEPT roles that build AI INTO such systems — e.g. LLM agents or copilots for Salesforce/Dynamics, GenAI or ML integration with SAP/ERP, RAG or chatbots over CRM data, Agentforce or Einstein AI implementation, AI-driven analytics with ML models — but ONLY when the role is mainly AI/ML engineering. REJECT when the role requires years of platform-specific expertise as a must-have (e.g. "5+ years Salesforce", Apex/LWC, Sales/Service Cloud, SAP ABAP/FICO, ServiceNow admin) or is a platform Solution Architect/Consultant role, even if it mentions Agentforce or AI. Reject when the main work is traditional CRM/SAP/BI/web development with AI as a side mention.
+* **Data Architecture Roles:** Reject Data Architect, Data Modeler, Database Architect and semantic-layer / data-warehouse design roles (data modeling, BigQuery/Snowflake warehouse design, dbt, Looker/LookML, data governance) even if they mention GenAI or agents as a nice-to-have.
+* **Vendor Bench Only:** Reject posts that only accept consultants "on the bench" of a vendor company ("candidates must be currently on the bench", "bench profiles only") — individual freelancers cannot apply.
+* **Local-Language Posts:** Reject posts written mainly in a language other than English (French, German, Dutch, Spanish, ...) for a local market, unless they explicitly say fully remote worldwide or open to India.
+* **Experience:** NEVER reject or lower fit_score because the post asks for more years of experience than the candidate has (e.g. 10+ or 12+ years) — the candidate applies anyway.
 * **Non-Technical:** Reject Marketing, Sales, or pure Recruitment roles.
 * **Nature of Work:** Training, teaching, academic internships, or "shadowing" roles. This includes freelance trainers, "formateurs", instructors, course/bootcamp teachers and tutors, even when the subject is AI.
 * **AI Trainer / Data Annotation:** Reject AI trainer, data annotation, data labeling, RLHF rater, and tutoring roles.

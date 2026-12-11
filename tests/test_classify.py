@@ -63,3 +63,34 @@ def test_guard_ir35_and_city_rule():
     assert country_restriction("FIR350 sensor data project") is None
     p = build_prompt(["x"])
     assert "PAN India" in p and "treat it as onsite" in p
+
+
+def test_prompt_review_fixes():
+    p = build_prompt(["x"])
+    assert "years of platform-specific expertise" in p and "Apex/LWC" in p
+    assert "Data Architect" in p and "dbt" in p and "on the bench" in p
+    assert "language other than English" in p
+    assert "NEVER reject or lower fit_score because the post asks for more years" in p
+
+
+def test_bench_only():
+    from v2.classify import bench_only
+    assert bench_only("**Mandatory Requirement:** Candidates must currently be **on the bench**.")
+    assert bench_only("Candidates must be currently on the bench.")
+    assert bench_only("Bench profiles only, C2C")
+    assert bench_only("share bench resources")
+    assert not bench_only("Remote GenAI contract. Strong bench strength in RAG.")
+    assert not bench_only("Benchmark and evaluate LLMs")
+
+
+def test_local_language():
+    from v2.classify import local_language
+    fr = ("Pour un éditeur de logiciels de cybersécurité, je recherche un AI Engineer pour renforcer son équipe. "
+          "Vous allez fine-tuner des modèles sur des données cyber et les intégrer dans des chaînes RAG avec "
+          "une évaluation. Le poste est en freelance, la mission est longue et nous sommes dans une forte croissance.")
+    assert local_language(fr)
+    assert not local_language(fr + " Remote worldwide.")
+    en = ("We are hiring a GenAI engineer for a remote contract. You will build RAG and agents with LangGraph; "
+          "the role is open to India. Le Mans office not required.")
+    assert not local_language(en)
+    assert not local_language("")

@@ -55,9 +55,11 @@ def tailor_base(routed_file: str, latest: str, resume_dir: str | None = None) ->
 
 def decide(route: RouteResult, jd: JDSkills, index: dict, approved: dict, variants: dict,
            created_today: int, latest: str, role_family: str | None = None,
-           base: str | None = None) -> TailorDecision:
+           base: str | None = None, allow_tailor: bool = True) -> TailorDecision:
     base = base or tailor_base(route.file, latest)
     missing = list(route.missing_core)
+    if not allow_tailor:  # role outside AI/ML engineering: never add skills to the resume
+        return TailorDecision("use", route.file, [], missing, base)
     to_add = [s for s in missing if (approved.get(s) or {}).get("approved")]
     not_added = [s for s in missing if s not in to_add]
     if not to_add:
