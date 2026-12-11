@@ -2315,7 +2315,11 @@
     "urn:li:activity:7537005575558279168",
     "hn:50737649",
     "hn:50838670",
-    "urn:li:activity:7537009631207010304"
+    "urn:li:activity:7537009631207010304",
+    "urn:li:activity:7537126682386862080",
+    "urn:li:activity:7537111521345171456",
+    "urn:li:activity:7537038542531764224",
+    "urn:li:activity:7536853783318986752"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3561,7 +3565,9 @@
     "rajan.p@e-solutionsinc.com",
     "anirban.chakraborty@manaliconsulting.sg",
     "jobs@springshare.com",
-    "roman@altfunding.com"
+    "roman@altfunding.com",
+    "ruchi.patel@vrindaglobal.com",
+    "yuvraj.singh@zenithinfotek.com"
   ],
   "contacted_details": [
     {
@@ -27997,7 +28003,8 @@
       "tailor_action": "use",
       "subject": "AI / ML Engineer (C2H, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "reply_class": "positive"
     },
     {
       "urn": "urn:li:activity:7537034824218435584",
@@ -28189,6 +28196,82 @@
       "subject": "Applied AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
       "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7537126682386862080",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537126682386862080",
+      "email": "vaibhav.pathak@genisysapp.com",
+      "thread_id": "1a26513552c4c77a",
+      "message_id": "1a26513552c4c77a",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-11T17:58:16+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Oracle Fusion HCM REST API Consultant (with MCP Integration)",
+      "matched_skill": "Model Context Protocol",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AI_ML_805b81.docx",
+      "tailor_action": "create",
+      "subject": "Oracle Fusion HCM REST API\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7537111521345171456",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537111521345171456",
+      "email": "rikhitapadmaa@gmail.com",
+      "thread_id": "1a265135fc51b60a",
+      "message_id": "1a265135fc51b60a",
+      "followed_up": true,
+      "source": "linkedin",
+      "timestamp": "2026-12-11T17:58:18+05:30",
+      "v2": true,
+      "kind": "reengage",
+      "role_title": "AI Solution Architect \u2013 Data & AI Governance",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIArchitect_e1242f.docx",
+      "tailor_action": "create",
+      "subject": "AI Solution Architect \u2013 Data\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIArchitect_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7537038542531764224",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537038542531764224",
+      "email": "ruchi.patel@vrindaglobal.com",
+      "thread_id": "1a2651367c09fc57",
+      "message_id": "1a2651367c09fc57",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-11T17:58:20+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Lead Data Scientist \u2013 Optimization",
+      "matched_skill": "Machine Learning",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Job ID DTTDGL01-22-1 | Lead Data\u2026 (C2H, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7536853783318986752",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7536853783318986752",
+      "email": "yuvraj.singh@zenithinfotek.com",
+      "thread_id": "1a26513717ce1b0d",
+      "message_id": "1a26513717ce1b0d",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-11T17:58:22+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Sr. AI Engineer",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Sr. AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 90
     }
   ],
   "manual_listed": [
@@ -28247,6 +28330,10 @@
     {
       "id": "hn:50716636",
       "ts": "2026-12-11T10:57:35.492573+00:00"
+    },
+    {
+      "id": "urn:li:activity:7537125817303277568",
+      "ts": "2026-12-11T12:27:53.421443+00:00"
     }
   ]
 }
