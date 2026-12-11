@@ -8,7 +8,7 @@ from v2.experience import (EXP_PATTERN, fmt_total, fmt_total_short, refresh_docx
                            tenure, total_months)
 from v2.tailor import create_variant
 
-REAL = Path(__file__).resolve().parent.parent / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
+REAL = Path(__file__).resolve().parent.parent / "resumes" / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
 DASH = "\u2013"
 
 

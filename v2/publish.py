@@ -66,8 +66,10 @@ def link_for(decision: TailorDecision, latest: str, prefix: str, published: bool
     """Return (url, attach_path).
 
     "reuse" variants were pushed when first created, so they are always treated
-    as published; `published` only gates "create". "use" returns its file as-is.
+    as published; `published` only gates "create" (unpublished -> its base docx, else Latest).
+    "use" returns its file as-is.
     """
     if decision.action == "create" and not published:
-        return resume_url(latest, prefix), latest
+        base = decision.base or latest
+        return resume_url(base, prefix), base
     return resume_url(decision.file, prefix), decision.file

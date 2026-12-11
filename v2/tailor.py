@@ -1,4 +1,4 @@
-"""ATS keyword tailoring of the Latest .docx with bounded variants (no LLM)."""
+"""ATS keyword tailoring of a base .docx in resumes/ (routed docx, else Latest) with bounded variants (no LLM)."""
 from __future__ import annotations
 
 import hashlib
@@ -28,45 +28,62 @@ class TailorDecision:
     file: str
     added: list = field(default_factory=list)
     not_added: list = field(default_factory=list)
+    base: str = ""
 
 
-def make_key(added, role_family) -> str:
-    return "|".join(sorted(added)) + "#" + (role_family or "")
+def make_key(added, role_family, base) -> str:
+    """Variant key "<base stem>|<sorted skills>#<role family>": variants of different bases never mix."""
+    return f"{Path(base).stem}|" + "|".join(sorted(added)) + "#" + (role_family or "")
 
 
 def _split_key(key: str):
-    skills, _, rf = key.partition("#")
-    return {s for s in skills.split("|") if s}, rf
+    head, _, rf = key.partition("#")
+    stem, _, skills = head.partition("|")
+    return stem, {s for s in skills.split("|") if s}, rf
+
+
+def tailor_base(routed_file: str, latest: str, resume_dir: str | None = None) -> str:
+    """The routed file when it is a .docx resume directly in the resume folder (SETTINGS.resume_dir),
+    else Latest (PDFs and generated variants are never bases)."""
+    folder = (SETTINGS.resume_dir if resume_dir is None else resume_dir).replace("\\", "/").strip("/")
+    f = str(routed_file or "").replace("\\", "/")
+    parent, _, name = f.rpartition("/")
+    if name.lower().endswith(".docx") and not name.startswith("~$") and parent == folder:
+        return f
+    return latest
 
 
 def decide(route: RouteResult, jd: JDSkills, index: dict, approved: dict, variants: dict,
-           created_today: int, latest: str, role_family: str | None = None) -> TailorDecision:
+           created_today: int, latest: str, role_family: str | None = None,
+           base: str | None = None) -> TailorDecision:
+    base = base or tailor_base(route.file, latest)
     missing = list(route.missing_core)
     to_add = [s for s in missing if (approved.get(s) or {}).get("approved")]
     not_added = [s for s in missing if s not in to_add]
     if not to_add:
-        return TailorDecision("use", route.file, [], not_added)
+        return TailorDecision("use", route.file, [], not_added, base)
 
-    # variants are built from Latest: add what Latest lacks, not what the routed file lacks
-    base = set(index.get(latest, set()))
-    latest_missing = sorted(jd.core - base)
-    to_add = [s for s in latest_missing if (approved.get(s) or {}).get("approved")]
-    not_added = [s for s in latest_missing if s not in to_add]
-    projected = len(jd.core & (base | set(to_add))) / len(jd.core) if jd.core else 1.0
-    if not projected > route.core_cov + 1e-9:
-        return TailorDecision("use", route.file, [], missing)
+    # the variant is built from `base`: add what the base lacks, not what the routed file lacks
+    have_base = set(index.get(base, set()))
+    base_missing = sorted(jd.core - have_base)
+    to_add = [s for s in base_missing if (approved.get(s) or {}).get("approved")]
+    not_added = [s for s in base_missing if s not in to_add]
+    projected = len(jd.core & (have_base | set(to_add))) / len(jd.core) if jd.core else 1.0
+    if not to_add or not projected > route.core_cov + 1e-9:
+        return TailorDecision("use", route.file, [], missing, base)
 
     need = set(to_add)
+    stem = Path(base).stem
     for key, v in variants.items():
-        have, rf = _split_key(key)
-        if rf != (role_family or ""):  # R8
+        vstem, have, rf = _split_key(key)
+        if vstem != stem or rf != (role_family or ""):  # same base + same role family (R8)
             continue
         if have >= need and len(have - need) <= MAX_EXTRA:
-            return TailorDecision("reuse", v["file"], sorted(have), not_added)
+            return TailorDecision("reuse", v["file"], sorted(have), not_added, base)
 
     if created_today >= SETTINGS.max_new_variants_per_day:
-        return TailorDecision("use", route.file, [], missing)
-    return TailorDecision("create", latest, sorted(to_add), not_added)
+        return TailorDecision("use", route.file, [], missing, base)
+    return TailorDecision("create", base, sorted(to_add), not_added, base)
 
 
 # ---------------------------------------------------------------- role family
@@ -240,7 +257,7 @@ def create_variant(base_docx: Path, added: list, role_family: str | None, jd_spe
                 _append(summ, f" Also hands-on with {_join(inserted[:MAX_SUMMARY_SKILLS])}.")
             break
 
-    h = hashlib.sha1(make_key(added, role_family).encode("utf-8")).hexdigest()[:6]
+    h = hashlib.sha1(make_key(added, role_family, base_docx).encode("utf-8")).hexdigest()[:6]
     rf = (role_family or "AI_ML").replace(" ", "")
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)

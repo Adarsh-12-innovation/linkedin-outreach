@@ -51,10 +51,13 @@ def _facts():
 class Settings:
     cooldown_days: int = field(default_factory=lambda: _i("COOLDOWN_DAYS", 7))
     max_new_variants_per_day: int = field(default_factory=lambda: _i("MAX_NEW_VARIANTS_PER_DAY", 5))
-    fit_threshold: int = field(default_factory=lambda: _i("FIT_THRESHOLD", 60))
+    fit_threshold: int = field(default_factory=lambda: _i("FIT_THRESHOLD", 50))
     send_window_ist: tuple = field(default_factory=lambda: _window((9, 20)))
-    latest_resume: str = field(default_factory=lambda: _s("LATEST_RESUME", "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"))
+    resume_dir: str = field(default_factory=lambda: _s("RESUME_DIR", "resumes"))
+    latest_resume: str = field(default_factory=lambda: _s(
+        "LATEST_RESUME", _s("RESUME_DIR", "resumes").rstrip("/") + "/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"))
     resume_url_prefix: str = field(default_factory=lambda: _s("RESUME_URL_PREFIX", "https://github.com/Adarsh-12-innovation/linkedin-outreach/raw/main/"))
+    resume_docx_glob: str = field(default_factory=lambda: _s("RESUME_DOCX_GLOB", "Adarsh_Bansal_*.docx"))
     generated_dir: str = field(default_factory=lambda: _s("GENERATED_DIR", "resumes/generated"))
     bulk_model: str = field(default_factory=lambda: _s("BULK_MODEL", "gemini-3.5-flash-lite"))
     facts: dict = field(default_factory=_facts)

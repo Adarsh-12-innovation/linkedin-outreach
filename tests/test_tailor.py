@@ -10,7 +10,7 @@ from v2.skills import JDSkills
 from v2.tailor import decide, create_variant, load_variants, save_variant, role_family, attachment_name, make_key
 
 ROOT = Path(__file__).resolve().parent.parent
-LATEST = ROOT / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
+LATEST = ROOT / "resumes" / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
 APPROVED = {"Kafka": {"approved": True, "phrase": None, "project": None},
             "Airflow": {"approved": True, "phrase": None, "project": None}}
 LAT = "latest.docx"
@@ -38,19 +38,19 @@ def test_create_when_core_missing_and_approved():
 
 
 def test_reuse_superset_variant():
-    v = {make_key(["Kafka", "Airflow"], None): {"file": "g/x.docx"}}
+    v = {make_key(["Kafka", "Airflow"], None, LAT): {"file": "g/x.docx"}}
     d = decide(mk(["Kafka"]), jd({"Python", "Kafka"}), IDX, APPROVED, v, 0, LAT, None)
     assert d.action == "reuse" and d.file == "g/x.docx"
 
 
 def test_reuse_requires_same_role_family():
-    v = {make_key(["Kafka"], "AI Engineer"): {"file": "g/x.docx"}}
+    v = {make_key(["Kafka"], "AI Engineer", LAT): {"file": "g/x.docx"}}
     d = decide(mk(["Kafka"]), jd({"Python", "Kafka"}), IDX, APPROVED, v, 0, LAT, "GenAI Engineer")
     assert d.action == "create"
 
 
 def test_reuse_rejects_too_many_extras():
-    v = {make_key(["Kafka", "A", "B", "C"], None): {"file": "g/x.docx"}}
+    v = {make_key(["Kafka", "A", "B", "C"], None, LAT): {"file": "g/x.docx"}}
     d = decide(mk(["Kafka"]), jd({"Python", "Kafka"}), IDX, APPROVED, v, 0, LAT, None)
     assert d.action == "create"
 
@@ -200,3 +200,70 @@ def test_create_from_latest_skips_unapproved_latest_gaps():
     d = decide(mk(["Kafka"], file="REC.pdf", cov=2 / 3), jd(core), idx, APPROVED, {}, 0, LAT, None)
     # Latest + Kafka = 2/3, not better than REC.pdf -> keep the routed file
     assert d.action == "use" and d.file == "REC.pdf"
+
+
+# ------------------------------------------------------------ multi-docx bases (Task 18)
+CONV = "conv.docx"
+
+
+def test_base_routed_root_docx_is_the_base():
+    idx = {LAT: {"Python"}, CONV: {"Python", "Lex"}}
+    d = decide(mk(["Kafka"], file=CONV, cov=0.5), jd({"Python", "Kafka"}), idx, APPROVED, {}, 0, LAT, None,
+               base=CONV)
+    assert d.action == "create" and d.file == CONV and d.base == CONV and d.added == ["Kafka"]
+
+
+def test_base_defaults_from_routed_file():
+    from v2.tailor import tailor_base
+    assert tailor_base(CONV, LAT, resume_dir="") == CONV
+    assert tailor_base("resumes/" + CONV, LAT) == "resumes/" + CONV
+    assert tailor_base("REC.pdf", LAT) == LAT
+    assert tailor_base("resumes/generated/Adarsh_Bansal_X_abcdef.docx", LAT) == LAT
+    d = decide(mk(["Kafka"], file="REC.pdf", cov=0.5), jd({"Python", "Kafka"}),
+               {LAT: {"Python"}, "REC.pdf": {"Python"}}, APPROVED, {}, 0, LAT, None)
+    assert d.base == LAT and d.file == LAT
+
+
+def test_projected_coverage_uses_base_index():
+    # Conversational base already has Kafka; only Airflow needs adding
+    idx = {LAT: {"Python"}, CONV: {"Python", "Kafka"}}
+    core = {"Python", "Kafka", "Airflow"}
+    d = decide(mk(["Airflow"], file=CONV, cov=2 / 3), jd(core), idx, APPROVED, {}, 0, LAT, None, base=CONV)
+    assert d.action == "create" and d.added == ["Airflow"]
+
+
+def test_variant_key_includes_base_and_reuse_requires_same_base():
+    k = make_key(["Kafka"], "GenAI Engineer", LAT)
+    assert k == "latest|Kafka#GenAI Engineer"
+    v = {make_key(["Kafka"], None, CONV): {"file": "g/conv_kafka.docx"}}
+    d = decide(mk(["Kafka"]), jd({"Python", "Kafka"}), IDX, APPROVED, v, 0, LAT, None, base=LAT)
+    assert d.action == "create"
+    d2 = decide(mk(["Kafka"], file=CONV), jd({"Python", "Kafka"}), {**IDX, CONV: {"Python"}}, APPROVED, v, 0,
+                LAT, None, base=CONV)
+    assert d2.action == "reuse" and d2.file == "g/conv_kafka.docx"
+
+
+def test_variant_filename_differs_per_base(tmp_path):
+    a, b = tmp_path / "a.docx", tmp_path / "b.docx"
+    shutil.copy(LATEST, a)
+    shutil.copy(LATEST, b)
+    out_a = create_variant(a, ["Kafka"], None, {}, tmp_path / "gen")
+    out_b = create_variant(b, ["Kafka"], None, {}, tmp_path / "gen")
+    assert out_a != out_b
+
+
+# ------------------------------------------------------------- Task 20: resumes/ folder
+def test_tailor_base_files_directly_in_resume_dir():
+    from v2.tailor import tailor_base
+    lat = "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
+    assert tailor_base("resumes/Conv.docx", lat) == "resumes/Conv.docx"
+    assert tailor_base(r"resumes\Conv.docx", lat) == "resumes/Conv.docx"
+    assert tailor_base("resumes/generated/Adarsh_Bansal_X_abcdef.docx", lat) == lat
+    assert tailor_base("resumes/A.pdf", lat) == lat
+    assert tailor_base("resumes/~$Conv.docx", lat) == lat
+    assert tailor_base("Conv.docx", lat) == lat  # root files are no longer bases
+
+
+def test_variant_key_uses_base_stem_from_resumes_dir():
+    k = make_key(["Kafka"], "GenAI Engineer", "resumes/Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx")
+    assert k.startswith("Adarsh_Bansal_GenAI_Conversational_AI_Engineer|Kafka")

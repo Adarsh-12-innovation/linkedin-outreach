@@ -63,10 +63,10 @@ from v2.config import SETTINGS  # noqa: E402
 from v2.contacts import validate_lead  # noqa: E402
 from v2.experience import refresh_docx  # noqa: E402
 from v2.plan import (RECENT_CONTACT, action_dict, created_today_count, is_duplicate,  # noqa: E402
-                     lead_id, plan_actions)
+                     lead_id, manual_ids, plan_actions)
 from v2.publish import publish_variant, resume_url  # noqa: E402
 from v2.replies import classify_thread, metrics, metrics_text  # noqa: E402
-from v2.resume_index import relative_index  # noqa: E402
+from v2.resume_index import ROOT as RESUME_ROOT, relative_index, root_docx_paths  # noqa: E402
 from v2.tailor import APPROVED_PATH, attachment_name, load_variants, role_family  # noqa: E402
 from v2.throttle import decide_recipient, in_send_window, queue_load, queue_save, recipient_log  # noqa: E402
 
@@ -119,6 +119,10 @@ CONFIG = {
         "llm freelance",
         "machine learning c2h",
         "agentic ai contract remote",
+        "freelance machine learning",
+        "data scientist contract",
+        "remote contract llm engineer",
+        "ai consultant contract",
     ],
     "SEARCH_QUERYID": "voyagerSearchDashClusters.05111e1b90ee7fea15bebe9f9410ced9",
     "SEARCH_MAX_PAGES_PER_PHRASE": int(os.getenv("SEARCH_MAX_PAGES_PER_PHRASE") or 5),
@@ -128,7 +132,11 @@ CONFIG = {
 
 DRYRUN_DIR = Path("v2/.cache/dryrun_variants")
 DRYRUN_OUT = Path("v2/.cache/dryrun")  # run logs / WhatsApp queue of dry and test runs (gitignored)
-CLASSIFY_BATCH = 5
+CLASSIFY_BATCH = 10
+PENDING_PATH = Path("v2/.cache/pending_classify.json")  # failed classify batches, retried next run
+PENDING_MAX_AGE = timedelta(hours=48)
+PENDING_MAX_RETRY = 50                  # pending posts retried per run (oldest first); the rest stay stored
+MANUAL_MAX = 20                         # manual-list entries shown per summary (top by fit)
 FOLLOWUP_AFTER = timedelta(hours=24)
 FOLLOWUP_MAX_AGE = timedelta(days=7)    # don't chase threads the scheduler missed for a week
 REPLY_SCAN_DAYS = 14
@@ -142,13 +150,12 @@ _NOTIFY = {"enabled": True}
 # KEYWORD FILTERING RULES (Stage I)
 # ─────────────────────────────────────────────
 
-# All checked case-insensitively against post content
+# All checked case-insensitively with word boundaries against post content (spec 4.13: recall-oriented).
 MUST_HAVE_KEYWORDS = {
     "employment_type": [
-        "contract", "freelancer", "freelancing", "contractual", "contractor", "c2c", "c2h"
-    ],
-    "location_type": [
-        "remote", "anywhere", "pan india", "work from home", "wfh","work-from-fome"
+        "contract", "contractual", "contractor", "c2c", "c2h", "contract-to-hire", "contract to hire",
+        "freelance", "freelancer", "freelancing", "project-based", "project based", "project basis",
+        "temporary",
     ],
     "domain": [
         "ai", "gen ai", "genai", "generative ai", "machine learning", "ml",
@@ -160,10 +167,30 @@ MUST_HAVE_KEYWORDS = {
         ],
 }
 
-MUST_NOT_HAVE_KEYWORDS = [
-    "onsite", "hybrid", "wfo", "work-from-office","work from office","work from offc", "work-from-offc","in-office", "office-based", "intern", "internship", "apprentice", "apprenticeship", "headquarters", "direct hire", "fte",
-    "us citizen", "green card", "gc holder", "citizen only", "authorized to work in the us"
+# Always blocked: citizenship / work-authorisation / clearance requirements, internships.
+HARD_BLOCK_KEYWORDS = [
+    "us citizen", "us citizens", "u.s. citizen", "u.s. citizens", "usc", "citizens only", "citizen only",
+    "citizenship required", "green card", "green card holder", "green card holders", "gc holder", "gc holders",
+    "authorized to work in the us", "authorised to work in the uk", "authorized to work in the united states",
+    "work authorization required", "work authorisation required", "must have work authorization",
+    "must have work authorisation", "valid work permit required", "security clearance", "active clearance",
+    "secret clearance", "ts/sci",
+    "intern", "interns", "internship", "internships", "apprentice", "apprenticeship",
 ]
+
+# Blocked only when the post has no remote cue.
+CONDITIONAL_BLOCK_KEYWORDS = [
+    "onsite", "on-site", "hybrid", "wfo", "work-from-office", "work from office", "work from offc",
+    "work-from-offc", "in-office", "in office", "on site", "office-based", "office based",
+]
+REMOTE_CUES = [
+    "remote", "wfh", "work from home", "work-from-home", "anywhere", "pan india", "pan-india", "global",
+    "distributed", "fully remote", "remote-first", "remote first",
+]
+
+# v1 name, kept for tools that read it
+MUST_NOT_HAVE_KEYWORDS = HARD_BLOCK_KEYWORDS + CONDITIONAL_BLOCK_KEYWORDS
+
 
 # ─────────────────────────────────────────────
 # LOGGING
@@ -525,55 +552,77 @@ def _has_contact_info(content: str) -> bool:
     return False
 
 
+def _kw_re(words) -> re.Pattern:
+    alts = sorted({re.escape(w.lower()) for w in words}, key=len, reverse=True)
+    return re.compile(r"(?<![a-z0-9])(?:" + "|".join(alts) + r")(?![a-z0-9])")
+
+
+_HARD_RE = _kw_re(HARD_BLOCK_KEYWORDS)
+_COND_RE = _kw_re(CONDITIONAL_BLOCK_KEYWORDS)
+_REMOTE_RE = _kw_re(REMOTE_CUES)
+_MUST_RE = {g: _kw_re(kws) for g, kws in MUST_HAVE_KEYWORDS.items()}
+
+
+# negation only when (no|not|non) directly precedes the match (at most 2 words between) or
+# "not required/needed/necessary/mandatory" directly follows; "not required to be a US citizen" too.
+_NEG_BEFORE = re.compile(r"(?:(?<![a-z])(?:no|not|non)[-\s]+(?:[a-z]+\s+){0,2}"
+                         r"|not\s+(?:required|needed|necessary)\s+to\s+be\s+(?:an?\s+)?)$")
+_NEG_AFTER = re.compile(r"^\s*(?:is\s+|are\s+)?not\s+(?:required|needed|necessary|mandatory)(?![a-z])")
+
+
+def _negated(text: str, m) -> bool:
+    """"no green card required", "non-US citizens welcome", "not required to be a US citizen"."""
+    return bool(_NEG_BEFORE.search(text[max(0, m.start() - 40):m.start()])
+                or _NEG_AFTER.search(text[m.end():m.end() + 30]))
+
+
+def block_reason(content: str) -> str | None:
+    """Shared Stage I block logic (all sources): hard block, or onsite/hybrid without any remote cue."""
+    text = (content or "").lower()
+    for m in _HARD_RE.finditer(text):
+        if not _negated(text, m):
+            return f"hard:{m.group(0)}"
+    m = _COND_RE.search(text)
+    if m and not _REMOTE_RE.search(text):
+        return f"no_remote:{m.group(0)}"
+    return None
+
+
+def stage_i_reason(item: dict) -> str | None:
+    """None when the post passes Stage I, else why it was dropped."""
+    content = (item.get("full_content") or "").lower()
+    reason = block_reason(content)
+    if reason:
+        return reason
+    # Non-LinkedIn sources (e.g. HN) rarely use LinkedIn's vocabulary: skip MUST_HAVE;
+    # the merged classify still enforces contract/remote.
+    if item.get("source", "linkedin") != "linkedin":
+        return None
+    for group, rx in _MUST_RE.items():
+        if not rx.search(content):
+            return f"missing:{group}"
+    return None
+
+
 def stage_i_filter(items: list[dict]) -> list[dict]:
     """
-    Stage I (no LLM):
-    1. Precision keyword check with word boundaries (rules unchanged from v1).
-    2. Regex contact presence (_has_contact_info).
+    Stage I (no LLM, spec 4.13): contract + domain words (LinkedIn only), hard blocks, and
+    onsite/hybrid only when there is no remote cue (all sources). Contact is no longer required:
+    relevant posts without one are listed for manual apply/DM.
     """
-    if not items: return []
-    
-    # 1. Precision Keyword Check
-    kw_passed = []
-    for item in items:
-        content = (item.get("full_content") or "").lower()
-        
-        # Must NOT have (using word boundaries \b)
-        blocked = False
-        for kw in MUST_NOT_HAVE_KEYWORDS:
-            if re.search(rf"\b{re.escape(kw.lower())}\b", content):
-                # OVERRIDE: If it's a 'forbidden' word but also has a 'contract' word, allow it
-                # This handles "Full Time Contract" or "Work from Office but Remote allowed"
-                is_contract = any(re.search(rf"\b{re.escape(c.lower())}\b", content) for c in MUST_HAVE_KEYWORDS["employment_type"])
-                if is_contract and kw.lower() in ["permanent", "full-time", "full time"]:
-                    continue # It's a contract role that happens to be full-time
-                
-                blocked = True; break
-        if blocked: continue
-            
-        # Non-LinkedIn sources (e.g. HN) rarely use v1's location vocabulary: skip MUST_HAVE;
-        # the merged classify still enforces contract/remote.
-        if item.get("source", "linkedin") != "linkedin":
-            log.info(f"    - Stage I Pass ({item.get('source')}): {item.get('post_url')}")
-            kw_passed.append(item)
-            continue
-
-        # Must have (all categories, using word boundaries)
-        all_groups = True
-        for group, kws in MUST_HAVE_KEYWORDS.items():
-            if not any(re.search(rf"\b{re.escape(kw.lower())}\b", content) for kw in kws):
-                all_groups = False; break
-        if all_groups:
-            log.info(f"    - Stage I Pass: {item.get('post_url')}")
-            kw_passed.append(item)
-            
-    if not kw_passed:
-        log.info("  Stage I: 0 posts passed keyword check.")
+    if not items:
         return []
-
-    # 2. Regex contact detection
-    passed = [item for item in kw_passed if _has_contact_info(item.get("full_content", ""))]
-    log.info(f"  Stage I Results: {len(kw_passed)} passed keywords, {len(passed)} with contact info.")
+    passed, reasons = [], Counter()
+    for item in items:
+        reason = stage_i_reason(item)
+        if reason:
+            reasons[reason.split(":", 1)[0]] += 1
+            continue
+        log.info(f"    - Stage I Pass ({item.get('source', 'linkedin')}): {item.get('post_url')}")
+        passed.append(item)
+    with_contact = sum(1 for i in passed if _has_contact_info(i.get("full_content", "")))
+    log.info(f"  Stage I Results: {len(passed)}/{len(items)} passed ({with_contact} with contact info); "
+             f"dropped: {dict(reasons)}")
     return passed
 
 
@@ -585,8 +634,13 @@ def stage_i_filter(items: list[dict]) -> list[dict]:
 _EXTRACTION_KEY_INDEX = 0
 
 
-def call_gemini(prompt: str, model: str | None = None) -> str:
-    """Call Gemini with the extraction API keys (same retry/rotation logic as v1)."""
+_GEMINI_STATE = {"exhausted": False}  # run-level: set once every key has failed
+
+
+def call_gemini(prompt: str, model: str | None = None, notify: bool = True, retry: bool = True,
+                temperature: float = 0.1) -> str:
+    """Call Gemini with the extraction API keys (same retry/rotation logic as v1).
+    `retry=False`: one attempt per key. `notify=False`: never send the rate-limit alert."""
     global _EXTRACTION_KEY_INDEX
     import requests
 
@@ -613,7 +667,7 @@ def call_gemini(prompt: str, model: str | None = None) -> str:
             _EXTRACTION_KEY_INDEX = (_EXTRACTION_KEY_INDEX + 1) % num_keys
             continue
 
-        max_attempts = k_info["retries"] + 1
+        max_attempts = k_info["retries"] + 1 if retry else 1
         for attempt in range(1, max_attempts + 1):
             try:
                 resp = requests.post(
@@ -622,7 +676,7 @@ def call_gemini(prompt: str, model: str | None = None) -> str:
                     json={
                         "contents": [{"parts": [{"text": prompt}]}],
                         "generationConfig": {
-                            "temperature": 0.1,
+                            "temperature": temperature,
                             "maxOutputTokens": 64000,
                             "response_mime_type": "application/json"
                         }
@@ -654,11 +708,23 @@ def call_gemini(prompt: str, model: str | None = None) -> str:
         _EXTRACTION_KEY_INDEX = (_EXTRACTION_KEY_INDEX + 1) % num_keys
 
     log.critical("All extraction Gemini keys failed.")
-    try:
-        send_rate_limit_notification()
-    except:
-        pass
+    _GEMINI_STATE["exhausted"] = True
+    if notify:
+        try:
+            send_rate_limit_notification()
+        except:
+            pass
     return ""
+
+
+def rewrite_llm():
+    """Caller for the optional bullet rewrite: bulk model, no retries, never alerts, and returns ""
+    at once after the run has exhausted the keys (the variant then stays keyword-only)."""
+    def call(prompt: str) -> str:
+        if _GEMINI_STATE["exhausted"]:
+            return ""
+        return call_gemini(prompt, model=SETTINGS.bulk_model, notify=False, retry=False)
+    return call
 
 
 _CLASSIFY_FIELDS = ("reason", "fit_score", "poster_name", "poster_email", "poster_phone", "company",
@@ -676,24 +742,31 @@ def _as_int(v):
         return None
 
 
-def classify_leads(items: list[dict]) -> tuple[list[dict], list[dict]]:
-    """Merged Stage II: one Gemini call per batch of 5 → (relevant, with_valid_contact)."""
+def classify_leads(items: list[dict], failed: list | None = None) -> tuple[list[dict], list[dict]]:
+    """Merged Stage II: one Gemini call (temperature 0) per batch of 10 -> (relevant, with_valid_contact).
+    Relevant leads come back contact-validated. Posts of a failed batch (no answer / unparsable /
+    missing verdict) are appended to `failed` for the pending-retry store."""
     relevant, extracted = [], []
     items = [s for s in items if s.get("full_content")]
     total_batches = (len(items) + CLASSIFY_BATCH - 1) // CLASSIFY_BATCH
     for b, start in enumerate(range(0, len(items), CLASSIFY_BATCH), 1):
         batch = items[start:start + CLASSIFY_BATCH]
         log.info(f"  [Classify {b}/{total_batches}] {len(batch)} posts ({SETTINGS.bulk_model})...")
-        raw = call_gemini(build_prompt([it["full_content"] for it in batch]), model=SETTINGS.bulk_model)
+        raw = call_gemini(build_prompt([it["full_content"] for it in batch]), model=SETTINGS.bulk_model,
+                          temperature=0)
         if not raw:
-            log.error("  Classify failed (keys exhausted). Skipping this batch to avoid irrelevant outreach.")
+            log.error("  Classify failed (keys exhausted). Batch kept for retry next run.")
+            if failed is not None:
+                failed.extend(batch)
             continue
         verdicts = parse_response(raw, len(batch))
         if not verdicts:
-            log.warning("  Classify parse error. Skipping batch.")
+            log.warning("  Classify parse error. Batch kept for retry next run.")
         for i, item in enumerate(batch):
             ev = verdicts.get(i)
             if ev is None:
+                if failed is not None:
+                    failed.append(item)
                 continue
             if not ev.get("relevant"):
                 log.info(f"    Post {i + 1}: ❌ {ev.get('reason')}")
@@ -702,8 +775,8 @@ def classify_leads(items: list[dict]) -> tuple[list[dict], list[dict]]:
             lead["source"] = item.get("source") or "linkedin"
             lead["fit_score"] = _as_int(ev.get("fit_score"))
             lead["core_skills"] = [s for s in (ev.get("core_skills") or []) if isinstance(s, str)]
-            relevant.append(lead)
             v = validate_lead(lead)
+            relevant.append(v)
             log.info(f"    Post {i + 1}: ✅ fit={v.get('fit_score')} {v.get('role_title')!r} "
                      f"email={'yes' if v.get('poster_email') else 'no'}"
                      f"{' (dropped: ' + v['email_dropped_reason'] + ')' if v.get('email_dropped_reason') else ''}"
@@ -713,6 +786,49 @@ def classify_leads(items: list[dict]) -> tuple[list[dict], list[dict]]:
         time.sleep(2)
     log.info(f"  Classify results: {len(relevant)} relevant, {len(extracted)} with a usable contact.")
     return relevant, extracted
+
+
+# -- pending-retry store (failed classify batches; spec 4.13) --
+def _read_pending(path) -> list:
+    try:
+        data = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(data, list):
+        return []
+    return [d for d in data if isinstance(d, dict) and isinstance(d.get("item"), dict)]
+
+
+def pending_ts(path) -> dict:
+    """post id -> first-failure timestamp of the stored entries."""
+    return {lead_id(d["item"]): d.get("ts") for d in _read_pending(path) if lead_id(d["item"])}
+
+
+def load_pending(path, now) -> list[dict]:
+    """Stored posts whose first failure is at most PENDING_MAX_AGE old."""
+    out = []
+    for d in _read_pending(path):
+        ts = _parse_ts(d.get("ts"), now)
+        if ts is not None and now - ts <= PENDING_MAX_AGE:
+            out.append((ts, d["item"]))
+    out.sort(key=lambda x: x[0])  # oldest failure first
+    return [it for _, it in out]
+
+
+def save_pending(path, items: list[dict], now, ts_by_id: dict | None = None) -> None:
+    """Replace the store with `items` (an empty list clears it), keeping first-failure timestamps."""
+    ts_by_id = ts_by_id or {}
+    seen, rows = set(), []
+    for it in items:
+        lid = lead_id(it)
+        if lid in seen:
+            continue
+        seen.add(lid)
+        rows.append({"ts": ts_by_id.get(lid) or now.isoformat(),
+                     "item": {k: v for k, v in it.items() if k != "raw_data"}})
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rows, indent=2, default=str), encoding="utf-8")
 
 
 # ═══════════════════════════════════════════════
@@ -775,9 +891,11 @@ def save_history(history: dict):
 
 
 def dedupe_against_history(results: list[dict], history: dict) -> list[dict]:
-    fresh = [r for r in results if not is_duplicate(r, history)]
+    """Drop posts already contacted or already listed for manual apply/DM."""
+    listed = list(manual_ids(history))
+    fresh = [r for r in results if not is_duplicate(r, history, listed)]
     if len(fresh) < len(results):
-        log.info(f"  Dedup: skipped {len(results) - len(fresh)} already-contacted posts")
+        log.info(f"  Dedup: skipped {len(results) - len(fresh)} already-contacted or listed posts")
     return fresh
 
 
@@ -1131,13 +1249,17 @@ def _lead_lines(ad: dict) -> list[str]:
              f"   Post:     {lead.get('post_url')}",
              f"   Resume:   {Path(ad.get('attach') or '').name} — {ad.get('route_reason')}",
              f"   Tailor:   {t.get('action')} added={t.get('added', [])} not_added={t.get('not_added', [])}"]
+    for r in ad.get("rewrites") or []:
+        lines += [f"   Rewrote bullet ({r.get('project')}):",
+                  f"      before: {r.get('before')}",
+                  f"      after:  {r.get('after')}"]
     if ad.get("subject"):
         lines.append(f"   Subject:  {ad['subject']}")
     return lines
 
 
 def build_summary(sent, reengaged, queued, phone, followed_up, autoreplies, skipped, history, now,
-                  dry_run=False) -> str:
+                  dry_run=False, manual=()) -> str:
     verb = "WOULD SEND" if dry_run else "SENT"
     out = [f"Hi {CONFIG['SENDER_NAME']},\n", "Here is the summary from the latest v2 outreach run.\n"]
 
@@ -1172,6 +1294,10 @@ def build_summary(sent, reengaged, queued, phone, followed_up, autoreplies, skip
                           f"   Role:     {e.get('role_title')}",
                           f"   Post:     {e.get('url')}"])
     section("📞 PHONE LEADS (manual WhatsApp)", phone, phone_fmt)
+    section("✋ Apply or DM manually (relevant, no email/phone in the post)", list(manual),
+            lambda i, ad: [f"{i}. {(ad.get('lead') or {}).get('role_title') or '?'} "
+                           f"({(ad.get('lead') or {}).get('company') or '?'})  fit {(ad.get('lead') or {}).get('fit_score')}",
+                           f"   Post:     {(ad.get('lead') or {}).get('post_url')}"])
 
     ar_sent = [r for r in autoreplies if r.get("action") == "send"]
     ar_draft = [r for r in autoreplies if r.get("action") == "draft"]
@@ -1234,10 +1360,16 @@ def _log_action(a):
     if a.kind == "skip":
         log.info(f"  [plan] skip ({a.skip_reason}) {urn}" + (f" | {a.route_reason}" if a.route_reason else ""))
         return
+    if a.kind == "manual":
+        lead = a.lead or {}
+        log.info(f"  [plan] manual {urn} | {lead.get('role_title')!r} ({lead.get('company')}) fit {lead.get('fit_score')}")
+        return
     t = a.tailor
     log.info(f"  [plan] {a.kind} {urn} -> {a.to or a.lead.get('poster_phone')}")
     log.info(f"         route: {a.route_reason}")
     log.info(f"         tailor: {t.action} added={t.added} not_added={t.not_added} attach={a.attach}")
+    for r in a.rewrites:
+        log.info(f"         rewrote ({r['project']}): {r['before']!r} -> {r['after']!r}")
 
 
 def auto_send(leads: list[dict], history: dict, dry_run: bool = False, now=None,
@@ -1278,7 +1410,8 @@ def auto_send(leads: list[dict], history: dict, dry_run: bool = False, now=None,
         leads, plan_history if plan_history is not None else history, relative_index(),
         _load_approved(), load_evidence(), load_variants(real_gen), created_today_count(real_gen, today),
         now, SETTINGS, publish=publish_variant if (allow_publish and not dry_run) else (lambda p: False),
-        excluded_domains=CONFIG["EXCLUDED_DOMAINS"], generated_dir=gen_dir)
+        excluded_domains=CONFIG["EXCLUDED_DOMAINS"], generated_dir=gen_dir,
+        call_llm=rewrite_llm())
     for a in actions:
         _log_action(a)
     ads = [action_dict(a) for a in actions]
@@ -1343,9 +1476,12 @@ def auto_send(leads: list[dict], history: dict, dry_run: bool = False, now=None,
 
     # 4. Summary + WhatsApp queue
     phone = [ad for ad in ads if ad.get("whatsapp")]
+    # top MANUAL_MAX by fit are shown (and recorded); the rest may come back in a later run
+    manual = sorted((ad for ad in ads if ad["kind"] == "manual"),
+                    key=lambda ad: -((ad.get("lead") or {}).get("fit_score") or 0))[:MANUAL_MAX]
     skipped = [ad for ad in ads if ad["kind"] == "skip"]
     body = build_summary(flushed + sent, reengaged, queued, phone, followed_up, autoreplies, skipped,
-                         history, now, dry_run=dry_run)
+                         history, now, dry_run=dry_run, manual=manual)
     if phone:
         if dry_run:
             DRYRUN_OUT.mkdir(parents=True, exist_ok=True)
@@ -1354,7 +1490,7 @@ def auto_send(leads: list[dict], history: dict, dry_run: bool = False, now=None,
             write_whatsapp_queue(phone, CONFIG["WHATSAPP_QUEUE_FILE"])
     if dry_run:
         log.info("  [DRY RUN] Summary email (not sent):\n" + body)
-    elif sent_all or queued or phone or followed_up or autoreplies:
+    elif sent_all or queued or phone or followed_up or autoreplies or manual:
         try:
             send_run_summary_email(gmail, body)
             # phone-only leads were delivered in the summary: don't list them again next run
@@ -1362,15 +1498,23 @@ def auto_send(leads: list[dict], history: dict, dry_run: bool = False, now=None,
                 urn = (ad.get("lead") or {}).get("post_urn")
                 if ad["kind"] == "phone_only" and urn and urn not in history["contacted_urns"]:
                     history["contacted_urns"].append(urn)
+            # manual leads: listed once (not contacted, so not in contacted_urns)
+            listed = history.setdefault("manual_listed", [])
+            have = manual_ids(history)
+            for ad in manual:
+                mid = lead_id(ad.get("lead") or {})
+                if mid and mid not in have:
+                    listed.append({"id": mid, "ts": now.isoformat()})
+                    have.add(mid)
         except Exception as e:
             log.error(f"  Failed summary email: {e}")
     else:
         log.info("No new activity to summarize. Skipping notification email.")
     save()
     log.info(f"\n  Summary: {len(sent_all)} {'would send (dry run)' if dry_run else 'sent'}, {len(queued)} queued, {len(followed_up)} follow-ups, "
-             f"{len(autoreplies)} auto-reply records.")
+             f"{len(autoreplies)} auto-reply records, {len(manual)} listed for manual apply/DM.")
     return {"actions": ads, "sent": sent_all, "queued": queued, "followed_up": followed_up,
-            "autoreplies": autoreplies}
+            "autoreplies": autoreplies, "manual": manual}
 
 
 # ═══════════════════════════════════════════════
@@ -1378,10 +1522,15 @@ def auto_send(leads: list[dict], history: dict, dry_run: bool = False, now=None,
 # ═══════════════════════════════════════════════
 
 def refresh_resumes(dry_run: bool, today, publish: bool = True) -> list[str]:
-    """Refresh experience figures in the Latest docx and generated variants.
-    Dry run refreshes copies under v2/.cache/dryrun_variants/ only. `publish=False`
+    """Refresh experience figures in every root-level docx (Latest, Conversational, ...) and the
+    generated variants. Dry run refreshes copies under v2/.cache/dryrun_variants/ only. `publish=False`
     (--no-git-sync / failed pull) keeps the refresh local and never pushes."""
-    files = [Path(SETTINGS.latest_resume)]
+    files = []
+    for p in root_docx_paths():
+        try:
+            files.append(p.relative_to(RESUME_ROOT))
+        except ValueError:
+            files.append(p)
     gen = Path(SETTINGS.generated_dir)
     if gen.is_dir():
         files += sorted(gen.glob("*.docx"))
@@ -1573,6 +1722,7 @@ def save_run(search_results, stage1_passed, relevant, extracted, outcome=None, s
             "emailed": len(outcome.get("sent") or []),
             "queued": len(outcome.get("queued") or []),
             "followed_up": len(outcome.get("followed_up") or []),
+            "manual_listed": len(outcome.get("manual") or []),  # shown (capped) entries only
         },
         "all_scraped_posts": _post_view(search_results),
         "stage1_passed_posts": _post_view(stage1_passed),
@@ -1686,31 +1836,48 @@ def main():
                 log.error(f"  Source {name} failed: {e}")
         fresh = dedupe_against_history(search_results, history)
     log.info(f"  {len(search_results)} posts fetched, {len(fresh)} new.")
-    if not fresh:
-        log.info("No new posts found.")
-        finish(search_results, outcome=maintenance())
-        return
 
-    # ── 2. Stage I: keyword rules + regex contact presence ──
-    log.info(f"\n[STEP 2] Stage I — keyword + contact filter ({len(fresh)} posts)...")
-    stage1_passed = stage_i_filter(fresh)
-    if not stage1_passed:
-        log.info("No posts passed Stage I filter.")
+    # ── 2. Stage I: keyword rules (contact no longer required) ──
+    stage1_passed = []
+    if fresh:
+        log.info(f"\n[STEP 2] Stage I — keyword filter ({len(fresh)} posts)...")
+        stage1_passed = stage_i_filter(fresh)
+
+    # posts whose classify batch failed in an earlier run (max 48 h) are retried first
+    now_run = datetime.now(timezone.utc)
+    pending = [] if args.replay_results else dedupe_against_history(load_pending(PENDING_PATH, now_run), history)
+    stage1_ids = {lead_id(i) for i in stage1_passed}
+    pending = [i for i in pending if lead_id(i) not in stage1_ids]
+    pending, pending_rest = pending[:PENDING_MAX_RETRY], pending[PENDING_MAX_RETRY:]
+    if pending:
+        log.info(f"  Retrying {len(pending)} posts from failed classify batches.")
+    to_classify = pending + stage1_passed
+    if not to_classify:
+        log.info("No new posts found." if not fresh else "No posts passed Stage I filter.")
         finish(search_results, stage1_passed, outcome=maintenance())
         return
 
     # ── 3. Stage II: merged Gemini classify + contact validation ──
-    log.info(f"\n[STEP 3] Stage II — merged classify ({len(stage1_passed)} posts)...")
-    relevant, extracted = classify_leads(stage1_passed)
-    if not extracted:
-        log.info("No relevant posts with a usable contact.")
+    log.info(f"\n[STEP 3] Stage II — merged classify ({len(to_classify)} posts)...")
+    failed: list = []
+    relevant, extracted = classify_leads(to_classify, failed=failed)
+    if not args.replay_results and not args.dry_run:
+        save_pending(PENDING_PATH, failed + pending_rest, now_run, ts_by_id=pending_ts(PENDING_PATH))
+        if failed:
+            log.warning(f"  {len(failed)} posts kept in {PENDING_PATH} for the next run.")
+    elif failed:
+        log.info(f"  [DRY RUN] {len(failed)} posts would be kept for retry (store not written).")
+    manual = [l for l in relevant if not l.get("poster_email") and not l.get("poster_phone")]
+    if not extracted and not manual:
+        log.info("No relevant posts.")
         finish(search_results, stage1_passed, relevant, outcome=maintenance())
         return
 
     # ── 4. Plan + send / queue, follow-ups, reply classes, auto-replies, summary ──
-    log.info(f"\n[STEP 4] Planning and sending ({len(extracted)} leads)...")
-    plan_history = {**history, "contacted_urns": []} if args.replay_results else None
-    outcome = auto_send(extracted, history, dry_run=args.dry_run, plan_history=plan_history,
+    log.info(f"\n[STEP 4] Planning and sending ({len(extracted)} leads with contact, "
+             f"{len(manual)} for manual apply/DM)...")
+    plan_history = {**history, "contacted_urns": [], "manual_listed": []} if args.replay_results else None
+    outcome = auto_send(extracted + manual, history, dry_run=args.dry_run, plan_history=plan_history,
                         allow_publish=not args.no_git_sync)
 
     # ── 5. Save results + git sync ──
@@ -1724,6 +1891,7 @@ def main():
     print(f"  Stage I pass:   {len(stage1_passed)}")
     print(f"  Stage II pass:  {len(relevant)}")
     print(f"  With contact:   {len(extracted)}")
+    print(f"  Manual list:    {counts.get('manual', 0)}")
     print(f"  Plan:           {dict(counts)}")
     print(f"  {'Would send:' if args.dry_run else 'Sent:      '}     {len(outcome['sent'])}  Queued: {len(outcome['queued'])}")
     print(f"{'='*70}\n")

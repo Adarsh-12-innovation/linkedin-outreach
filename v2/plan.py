@@ -9,8 +9,10 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Callable, Literal
 
+from v2.classify import country_restriction
 from v2.compose import email_body, reengage_body, subject, whatsapp_text
 from v2.publish import link_for, publish_variant, resume_url
+from v2.rewrite import rewrite_variant
 from v2.router import route
 from v2.skills import extract_jd_skills, find_skill_spans
 from v2.tailor import (TailorDecision, attachment_name, create_variant, decide, load_variants,
@@ -23,15 +25,18 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 MARKETPLACE_NAME_RE = re.compile(
     r"(?<![a-z0-9])(?:micro1|mercor|braintrust"
     r"|(?<!alan )turing(?![\s-]+(?:test|award|complete|machine))"
-    r"|outlier(?!\s+(?:detection|analysis|removal|handling|treatment)))(?![a-z0-9])", re.I)
-MARKETPLACE_DOMAINS = ("micro1.ai", "turing.com", "mercor.com", "outlier.ai", "braintrust.dev")
+    r"|outlier(?!\s+(?:detection|analysis|removal|handling|treatment))"
+    r"|alignerr|dataannotation|data\s+annotation\s+tech|superannotate|deccan\s*ai|toloka|mindrift)(?![a-z0-9])", re.I)
+MARKETPLACE_DOMAINS = ("micro1.ai", "turing.com", "mercor.com", "outlier.ai", "braintrust.dev",
+                       "alignerr.com", "dataannotation.tech", "superannotate.com", "deccan.ai", "toloka.ai",
+                       "mindrift.ai")
 _LINKEDIN_ID = re.compile(r"(\d{10,})")
 RECENT_CONTACT = timedelta(hours=1)
 
 
 @dataclass
 class Action:
-    kind: Literal["send", "reengage", "skip", "phone_only"]
+    kind: Literal["send", "reengage", "skip", "phone_only", "manual"]
     lead: dict
     to: str | None = None
     thread_id: str | None = None
@@ -47,6 +52,7 @@ class Action:
     matched_skill: str | None = None
     reply_message_id: str | None = None
     core: list = field(default_factory=list)
+    rewrites: list = field(default_factory=list)
 
 
 # ------------------------------------------------------------------ helpers
@@ -80,6 +86,16 @@ def is_duplicate(lead: dict, history: dict, extra_ids=()) -> bool:
         m = _LINKEDIN_ID.search(lid)
         return bool(m and m.group(1) in _linkedin_ids(urns))
     return False
+
+
+def manual_ids(history: dict) -> set:
+    """Post ids already listed in the "Apply or DM manually" section (history `manual_listed`)."""
+    out = set()
+    for m in (history or {}).get("manual_listed", []) or []:
+        mid = m.get("id") if isinstance(m, dict) else m
+        if isinstance(mid, str) and mid:
+            out.add(mid)
+    return out
 
 
 def _domain(email: str | None) -> str:
@@ -196,8 +212,9 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
                  variants: dict, created_today: int, now: datetime, settings,
                  publish: Callable = publish_variant, excluded_domains: list[str] = (),
                  generated_dir=None, create: Callable = create_variant,
-                 base_dir: Path = REPO_ROOT) -> list[Action]:
-    """One Action per lead. Creates (and publishes) a variant only for leads that will be contacted."""
+                 base_dir: Path = REPO_ROOT, call_llm: Callable[[str], str] | None = None) -> list[Action]:
+    """One Action per lead. Creates (and publishes) a variant only for leads that will be contacted.
+    With `call_llm`, a new variant also gets up to 2 project bullets rewritten (before publishing)."""
     latest = settings.latest_resume
     prefix = settings.resume_url_prefix
     real_gen = (Path(base_dir) / settings.generated_dir).resolve()
@@ -209,6 +226,7 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
     seen_emails: set = set()
     out: list[Action] = []
     families = _variant_families(variants)
+    listed = manual_ids(history)
 
     for lead in leads:
         lid = lead_id(lead)
@@ -225,12 +243,18 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
         if email and _excluded(email, excluded_domains):
             out.append(_skip(lead, "excluded_domain"))
             continue
+        if country_restriction(lead.get("full_content") or ""):
+            out.append(_skip(lead, "country_restricted"))
+            continue
         fit = lead.get("fit_score")
         if not isinstance(fit, (int, float)) or isinstance(fit, bool) or fit < settings.fit_threshold:
             out.append(_skip(lead, "low_fit"))
             continue
         if not email and not phone:
-            out.append(_skip(lead, "no_contact"))
+            if lid and (lid in listed or is_duplicate(lead, {"contacted_urns": list(listed)})):
+                out.append(_skip(lead, "manual_listed"))
+            else:
+                out.append(Action("manual", lead))
             continue
 
         content = lead.get("full_content") or ""
@@ -260,10 +284,13 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
 
         d = decide(r, jd, fam_index, approved, variants, created_today, latest, rf)
         published = False
+        rewrites: list = []
         if d.action == "create":
             created_today += 1
-            vkey = make_key(d.added, rf)
-            path = create(Path(base_dir) / latest, d.added, rf, _jd_spelling(content), gen_dir, approved)
+            vkey = make_key(d.added, rf, d.base)
+            path = create(Path(base_dir) / d.base, d.added, rf, _jd_spelling(content), gen_dir, approved)
+            if call_llm is not None:
+                rewrites = rewrite_variant(path, d.added, core, title or None, call_llm)
             rel = _rel(path)
             save_variant(gen_dir, vkey, Path(rel))
             published = bool(publish(path))
@@ -281,7 +308,8 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
         url, attach = link_for(d, latest, prefix, published)
         attach = attach.replace("\\", "/")
         common = dict(resume_url=url, route_reason=r.reason, tailor=d, attach=attach,
-                      attach_name=_attach_name(attach, rf), matched_skill=matched, core=core)
+                      attach_name=_attach_name(attach, rf), matched_skill=matched, core=core,
+                      rewrites=rewrites)
         wa = whatsapp_text(lead, core, url, evidence) if phone else None
 
         if kind == "phone_only":
@@ -307,7 +335,9 @@ def action_dict(a: Action) -> dict:
         "matched_skill": a.matched_skill, "reply_message_id": a.reply_message_id,
         "tailor": None if a.tailor is None else {"action": a.tailor.action, "file": a.tailor.file,
                                                  "added": list(a.tailor.added),
-                                                 "not_added": list(a.tailor.not_added)},
+                                                 "not_added": list(a.tailor.not_added),
+                                                 "base": a.tailor.base},
+        "rewrites": [dict(r) for r in a.rewrites],
         "lead": {k: lead.get(k) for k in ("post_urn", "post_url", "source", "origin", "poster_name", "poster_email",
                                           "poster_phone", "company", "role_title", "fit_score",
                                           "contract_type", "location")},

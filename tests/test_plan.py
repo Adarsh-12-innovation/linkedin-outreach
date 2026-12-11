@@ -9,7 +9,7 @@ from v2.plan import Action, plan_actions, created_today_count, is_duplicate
 from v2.publish import resume_url
 
 ROOT = Path(__file__).resolve().parent.parent
-LATEST = "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
+LATEST = "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
 S = dataclasses.replace(SETTINGS, latest_resume=LATEST, fit_threshold=60)
 NOW = datetime(2026, 12, 11, 6, 0, tzinfo=timezone.utc)
 IDX = {LATEST: {"Python", "RAG"}, "spec.pdf": {"Python"}}
@@ -68,9 +68,9 @@ def test_phone_only_lead(tmp_path):
     assert URL_LATEST in a.whatsapp
 
 
-def test_no_contact_skipped(tmp_path):
+def test_no_contact_is_listed_for_manual_apply(tmp_path):
     [a] = run([lead(poster_email=None, poster_phone=None)], tmp_path)
-    assert a.kind == "skip" and a.skip_reason == "no_contact"
+    assert a.kind == "manual" and a.to is None
 
 
 def test_create_with_failed_publish_falls_back_to_latest(tmp_path):
@@ -195,3 +195,63 @@ def test_generated_variant_of_same_role_family_still_routed(tmp_path):
                        empty_history(), idx, APPROVED, EVID, variants, 0, NOW, S,
                        publish=lambda p: False, generated_dir=tmp_path / "dry")
     assert a.attach == gv
+
+
+# --------------------------------------------------- multi-docx base + LLM rewrite (Task 18)
+CONV = "resumes/Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx"
+KAFKA_JD = "Contract remote GenAI engineer.\nMust have: Python, RAG, Kafka\nMail jane@acme.com"
+
+
+def _etl_rewrite_response(prompt):
+    import json
+    from v2.rewrite import bullets_by_project
+    b = next(x for x in bullets_by_project(ROOT / LATEST) if x["text"].startswith("Built Spark-based ETL"))
+    assert b["text"] in prompt
+    new = b["text"].replace("Built Spark-based ETL pipelines", "Built Spark and Kafka streaming ETL pipelines", 1)
+    return json.dumps([{"original": b["text"], "rewritten": new, "skills": ["Kafka"]}])
+
+
+def test_routed_root_docx_is_tailoring_base(tmp_path):
+    idx = {LATEST: {"Python"}, CONV: {"Python", "RAG"}}
+    seen = {}
+
+    def fake_create(base, added, rf, spelling, out_dir, approved):
+        seen["base"] = Path(base).name
+        out = Path(out_dir) / "v.docx"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(b"x")
+        return out
+
+    [a] = plan_actions([lead(full_content=KAFKA_JD)], empty_history(), idx, APPROVED, EVID, {}, 0, NOW, S,
+                       publish=lambda p: False, generated_dir=tmp_path / "dry", create=fake_create)
+    assert a.tailor.action == "create" and a.tailor.base == CONV and seen["base"] == Path(CONV).name
+    assert a.attach == CONV  # unpublished variant falls back to the routed base, not Latest
+    from v2.tailor import load_variants
+    assert load_variants(tmp_path / "dry") == {}
+
+
+def test_plan_records_rewrites_and_rewrites_before_publish(tmp_path):
+    import docx
+    published = []
+
+    def publish(p):
+        published.append("\n".join(x.text for x in docx.Document(str(p)).paragraphs))
+        return False  # dry run: nothing pushed
+
+    [a] = plan_actions([lead(full_content=KAFKA_JD)], empty_history(), IDX, APPROVED, EVID, {}, 0, NOW, S,
+                       publish=publish, generated_dir=tmp_path / "dry", call_llm=_etl_rewrite_response)
+    assert a.tailor.action == "create" and len(a.rewrites) == 1
+    after = a.rewrites[0]["after"]
+    assert "Kafka streaming ETL" in after and a.rewrites[0]["project"].startswith("Banking Document Lakehouse")
+    assert after in published[0]
+    [v] = list((tmp_path / "dry").glob("*.docx"))  # dry run still rewrites into the dry-run dir
+    assert after in [p.text for p in docx.Document(str(v)).paragraphs]
+    from v2.plan import action_dict
+    assert action_dict(a)["rewrites"] == a.rewrites
+
+
+def test_plan_without_llm_keeps_keyword_only(tmp_path):
+    [a] = plan_actions([lead(full_content=KAFKA_JD)], empty_history(), IDX, APPROVED, EVID, {}, 0, NOW, S,
+                       publish=lambda p: False, generated_dir=tmp_path / "dry",
+                       call_llm=lambda p: "")
+    assert a.tailor.action == "create" and a.rewrites == []

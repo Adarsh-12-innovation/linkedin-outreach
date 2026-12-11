@@ -76,14 +76,27 @@ def build_index(paths, cache_path: Path = DEFAULT_CACHE) -> dict:
     return result
 
 
-def default_resume_paths() -> list:
-    paths = sorted(ROOT.glob("*.pdf"))
+def resume_dir() -> Path:
+    """Folder holding the base resumes (SETTINGS.resume_dir, env V2_RESUME_DIR), repo-relative."""
+    return ROOT / SETTINGS.resume_dir
+
+
+def root_docx_paths() -> list:
+    """.docx resumes directly in the resume folder matching SETTINGS.resume_docx_glob (env
+    V2_RESUME_DOCX_GLOB), plus Latest; Word `~$` lock files are skipped. Non-recursive, so
+    resumes/generated/ variants are not double-counted."""
+    paths = [p for p in sorted(resume_dir().glob(SETTINGS.resume_docx_glob)) if not p.name.startswith("~$")]
     latest = ROOT / SETTINGS.latest_resume
-    if latest.exists():
+    if latest.exists() and latest not in paths:
         paths.append(latest)
+    return paths
+
+
+def default_resume_paths() -> list:
+    paths = sorted(resume_dir().glob("*.pdf")) + root_docx_paths()
     gen = ROOT / SETTINGS.generated_dir
     if gen.is_dir():
-        paths.extend(sorted(gen.glob("*.docx")))
+        paths.extend(p for p in sorted(gen.glob("*.docx")) if p not in paths)
     return paths
 
 

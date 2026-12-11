@@ -121,3 +121,15 @@ def test_publish_push_fail_with_nothing_to_commit_does_not_reset():
     assert publish_variant(Path("resumes/generated/a.docx"),
                            run=_fake(push_rc=1, commit_rc=1, commit_out="nothing to commit", log=log)) is False
     assert not any(c[0][1] == "reset" for c in log)
+
+
+def test_link_for_unpublished_create_falls_back_to_base():
+    from v2.tailor import TailorDecision
+    P = "https://x/raw/main/"
+    d = TailorDecision("create", "Conv.docx", ["Kafka"], [], "Conv.docx")
+    assert link_for(d, "Latest.docx", P, False) == (P + "Conv.docx", "Conv.docx")
+
+
+def test_resume_url_resumes_dir_quotes_spaces():
+    assert resume_url("resumes/X Y.pdf", P) == P + "resumes/X%20Y.pdf"
+    assert resume_url(REPO_ROOT / "resumes" / "X Y.pdf", P) == P + "resumes/X%20Y.pdf"

@@ -153,6 +153,9 @@ def metrics(history: dict, now: datetime, days: int = 7) -> dict:
          "by_tailored": {"tailored": {"sent": 0, "positive": 0},
                          "untailored": {"sent": 0, "positive": 0}}}
     cutoff = now - timedelta(days=days)
+    m["manual_listed"] = sum(
+        1 for x in (history or {}).get("manual_listed", []) or []
+        if isinstance(x, dict) and (lambda t: t is not None and cutoff <= t <= now)(_parse_ts(x.get("ts"), now)))
     for e in (history or {}).get("contacted_details", []) or []:
         if not e.get("v2"):
             continue
@@ -177,7 +180,8 @@ def metrics(history: dict, now: datetime, days: int = 7) -> dict:
 def metrics_text(m: dict) -> str:
     lines = [f"Outreach metrics (last {m.get('days', 7)} days)",
              f"Sent: {m['sent']}  Replied: {m['replied']}  Positive: {m['positive']}  "
-             f"Bounced: {m['bounced']}  Auto-replies: {m['auto']}"]
+             f"Bounced: {m['bounced']}  Auto-replies: {m['auto']}",
+             f"Listed for manual apply/DM: {m.get('manual_listed', 0)}"]
 
     def block(title, d):
         lines.append(f"{title}:")

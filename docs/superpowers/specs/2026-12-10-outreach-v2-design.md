@@ -206,3 +206,15 @@ Resume hosting
 
 ## Appendix: gap analysis seed
 In-demand skills missing from Latest docx in last 938 Stage-II posts (approx counts): MLOps 136, TypeScript 107, Kubernetes 87, Bedrock 87, Java 79, Terraform 49, Copilot Studio* 36, Computer Vision 35, Pinecone 35, Airflow 34, dbt 34, Semantic Kernel 32, AutoGen 32, OCR 31, Voice 31, Django 29, Gemini 25, Langfuse 21, BigQuery 20, LangSmith 18, A2A 18, Kafka 17, Power Apps 17. (*present in resume under a different spelling — aliasing needed.)
+
+## 4.12 Resume folder (user decision, added 2026-12-11)
+All resumes (PDFs and `Adarsh_Bansal_*.docx`) live in `resumes/` (tailored variants stay in `resumes/generated/`). Raw links become `…/raw/main/resumes/<file>`. v1 scripts keep working via `.env` (`RESUME_PATH`, `RESUME_MAPPING` values prefixed with `resumes/`); v1 code is not changed. Links previously sent to the old root paths stop working (accepted).
+
+## 4.13 Recall-oriented post filtering (user decision, added 2026-12-11)
+Measured on 43,971 saved posts: of ~14.6k plausibly relevant (AI/ML/DS + contract wording + hiring), v1 Stage I passed 19%; 3,950 were dropped only for lacking a remote word, 4,570 for "onsite"/"hybrid" (1,279 of which also offered remote), 2,642 for no contact.
+- **Stage I (LinkedIn)** keeps the contract requirement (employment-type words, broadened with "contract-to-hire", "contract to hire", "freelance"/"freelancer"/"freelancing", "project-based", "project basis", "temporary") and the domain requirement. The location group is no longer required.
+- **Hard blocks** only for: citizenship/green-card/work-authorisation/security-clearance requirements; internship/apprenticeship. **Conditional block**: onsite/hybrid/WFO/in-office/office-based only when the post has no remote cue (remote, WFH, work from home, anywhere, pan india, global, distributed, fully remote, remote-first). "FTE"/"direct hire" no longer block.
+- **Contact** is no longer required at Stage I. Posts without email/phone that the classifier marks relevant are listed in a new summary-email section "Apply or DM manually" (role, company, post link, fit), each listed once (tracked in history `manual_listed`).
+- **Classifier**: batches of 10; temperature 0; `fit_threshold` default 50. Prompt: accept remote/global/APAC/India-based/unspecified-location roles; reject roles restricted to a country/region that excludes India, requiring a specific work permit/citizenship, or onsite outside India. Contract/freelance only (unchanged); micro1/Turing/Mercor/Outlier/Braintrust rejected (unchanged).
+- **No loss on LLM failure**: posts in a failed classify batch are saved to `v2/.cache/pending_classify.json` and retried first next run (max age 48 h).
+- **Search phrases** add: "freelance machine learning", "data scientist contract", "remote contract llm engineer", "ai consultant contract" (same total budget).

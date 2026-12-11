@@ -24,6 +24,7 @@ from v2.config import SETTINGS
 from v2.experience import fmt_total, total_months
 from v2.replies import (_find_plain, _headers, _parse_ts, _strip_quoted, classify_message,
                         classify_thread, message_text)
+from v2.resume_sections import job_sections
 from v2.skills import canonicalize, find_skill_spans, find_skills
 
 log = logging.getLogger(__name__)
@@ -411,9 +412,6 @@ def rate_proposed(text: str) -> str | None:
 
 # ---------------------------------------------------------------- skill years
 
-_DATE_RX = re.compile(r"^([A-Z][a-z]{2}) (\d{4})\s*[–-]\s*(?:[A-Z][a-z]{2} \d{4}|Present)")
-_MONTHS = {m: i for i, m in enumerate(
-    ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
 _jobs_cache: dict = {}
 
 
@@ -426,18 +424,8 @@ def _jobs(docx_path: Path) -> list[tuple[str, int, str]]:
     if key in _jobs_cache:
         return _jobs_cache[key]
     paras = [x.text.strip() for x in docx.Document(str(p)).paragraphs]
-    jobs = []
-    if "Work Experience" in paras:
-        start = paras.index("Work Experience") + 1
-        end = next((i for i in range(start, len(paras)) if paras[i] == "Education"), len(paras))
-        sec = paras[start:end]
-        heads = [i for i in range(len(sec) - 1)
-                 if sec[i] and _DATE_RX.match(sec[i + 1]) and sec[i + 1][:3] in _MONTHS]
-        for n, i in enumerate(heads):
-            stop = heads[n + 1] if n + 1 < len(heads) else len(sec)
-            m = _DATE_RX.match(sec[i + 1])
-            month0 = int(m.group(2)) * 12 + _MONTHS[m.group(1)]
-            jobs.append((sec[i], month0, "\n".join(sec[i + 2:stop])))
+    jobs = [(j["company"], j["start_month"], "\n".join(paras[j["body"]:j["end"]]))
+            for j in job_sections(paras)]
     _jobs_cache[key] = jobs
     return jobs
 

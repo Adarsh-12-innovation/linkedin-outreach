@@ -3,7 +3,7 @@ def test_settings_defaults(monkeypatch):
     import importlib, v2.config as c
     importlib.reload(c)
     assert c.SETTINGS.cooldown_days == 7
-    assert c.SETTINGS.fit_threshold == 60
+    assert c.SETTINGS.fit_threshold == 50
     assert c.SETTINGS.enable_xray is False
     assert not hasattr(c.SETTINGS, "enable_reddit") and not hasattr(c.SETTINGS, "enable_telegram")
 

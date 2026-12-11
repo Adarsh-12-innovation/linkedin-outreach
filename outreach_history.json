@@ -2293,7 +2293,16 @@
     "urn:li:activity:7537024018630094848",
     "urn:li:activity:7537022318544424960",
     "urn:li:activity:7537022521020428288",
-    "urn:li:activity:7536998941566029824"
+    "urn:li:activity:7536998941566029824",
+    "urn:li:activity:7537055163056824320",
+    "urn:li:activity:7537052682650419201",
+    "urn:li:activity:7537040563666071552",
+    "urn:li:activity:7537040582645342209",
+    "urn:li:activity:7537039840366706689",
+    "urn:li:activity:7537034152332763137",
+    "urn:li:activity:7537030058562093056",
+    "urn:li:activity:7537092022571200512",
+    "urn:li:activity:7537065288043888640"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3527,7 +3536,12 @@
     "rsharma1@forcecraver.com",
     "priyamunde004@gmail.com",
     "kanishka@gloriousstaffinggroup.com",
-    "Hr@techhqglobal.com, globaltalent@techhqglobal.com"
+    "Hr@techhqglobal.com, globaltalent@techhqglobal.com",
+    "Jashu.sinha@rozgarinfo.com",
+    "roshini@6sos.com",
+    "info@tspaus.com",
+    "connect@clevergentech.com",
+    "nandini.p@E-solutionsinc.com"
   ],
   "contacted_details": [
     {
@@ -27830,6 +27844,96 @@
       "followed_up": false,
       "source": "search",
       "timestamp": "2026-12-11T11:34:12.879636"
+    },
+    {
+      "urn": "urn:li:activity:7537055163056824320",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537055163056824320",
+      "email": "Jashu.sinha@rozgarinfo.com",
+      "thread_id": "1a26412a423a6eac",
+      "message_id": "1a26412a423a6eac",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T13:17:53.676787"
+    },
+    {
+      "urn": "urn:li:activity:7537052682650419201",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537052682650419201",
+      "email": "roshini@6sos.com",
+      "thread_id": "1a26412aa0e058b7",
+      "message_id": "1a26412aa0e058b7",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T13:17:55.214515"
+    },
+    {
+      "urn": "urn:li:activity:7537040563666071552",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537040563666071552",
+      "email": "Khalil@weradioactive.com",
+      "thread_id": "1a26412b1d6777ac",
+      "message_id": "1a26412b1d6777ac",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T13:17:56.783306"
+    },
+    {
+      "urn": "urn:li:activity:7537040582645342209",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537040582645342209",
+      "email": "Khalil@weradioactive.com",
+      "thread_id": "1a26412b719d73ef",
+      "message_id": "1a26412b719d73ef",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T13:17:58.341176"
+    },
+    {
+      "urn": "urn:li:activity:7537039840366706689",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537039840366706689",
+      "email": "Khalil@weradioactive.com",
+      "thread_id": "1a26412bc20ec2bc",
+      "message_id": "1a26412bc20ec2bc",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T13:17:59.891866"
+    },
+    {
+      "urn": "urn:li:activity:7537034152332763137",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537034152332763137",
+      "email": "info@tspaus.com",
+      "thread_id": "1a26412c2c01cc46",
+      "message_id": "1a26412c2c01cc46",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T13:18:01.420280"
+    },
+    {
+      "urn": "urn:li:activity:7537030058562093056",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537030058562093056",
+      "email": "connect@clevergentech.com",
+      "thread_id": "1a26412c8c3a983e",
+      "message_id": "1a26412c8c3a983e",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T13:18:02.927197"
+    },
+    {
+      "urn": "urn:li:activity:7537092022571200512",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537092022571200512",
+      "email": "info@tspaus.com",
+      "thread_id": "1a2648be0e1ecb8f",
+      "message_id": "1a2648be0e1ecb8f",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T15:30:18.786344"
+    },
+    {
+      "urn": "urn:li:activity:7537065288043888640",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7537065288043888640",
+      "email": "nandini.p@E-solutionsinc.com",
+      "thread_id": "1a2648be9f5178c8",
+      "message_id": "1a2648be9f5178c8",
+      "followed_up": false,
+      "source": "search",
+      "timestamp": "2026-12-11T15:30:21.083738"
     }
   ]
 }

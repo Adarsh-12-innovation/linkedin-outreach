@@ -31,6 +31,6 @@ def test_evidence_bank():
 def test_no_approved_skill_already_in_latest_docx():
     from v2.resume_index import extract_text
     from v2.skills import find_skills
-    text = extract_text(Path(__file__).parent.parent / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx")
+    text = extract_text(Path(__file__).parent.parent / "resumes" / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx")
     present = find_skills(text)
     assert not [k for k in _load("approved_skills.json") if k in present]

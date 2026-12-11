@@ -41,6 +41,7 @@ def env(tmp_path, monkeypatch):
     monkeypatch.setattr(so, "relative_index", lambda: {LATEST: {"Python", "RAG"}})
     monkeypatch.setattr(so, "publish_variant", lambda p: pytest.fail("must not publish in tests"))
     monkeypatch.setattr(so.time, "sleep", lambda s: None)
+    monkeypatch.setattr(so, "call_gemini", lambda *a, **k: "")  # never a real LLM call in tests
     g = FakeGmail()
     monkeypatch.setattr(so, "get_gmail_service", lambda interactive=True, persist=True: g)
     return tmp_path, g
@@ -273,7 +274,7 @@ def test_dry_run_gmail_does_not_write_token(tmp_path, monkeypatch):
 
 # ---------------- final review ----------------
 
-def _main_env(monkeypatch, tmp_path, argv, pull_ok=True, fresh=(), stage1=(), extracted=()):
+def _main_env(monkeypatch, tmp_path, argv, pull_ok=True, fresh=(), stage1=(), extracted=(), classify=None):
     """Run main() with every side effect faked; returns the recorded calls."""
     rec = {"auto_send": [], "refresh": [], "push": 0, "save_run": []}
     monkeypatch.chdir(ROOT)
@@ -284,7 +285,10 @@ def _main_env(monkeypatch, tmp_path, argv, pull_ok=True, fresh=(), stage1=(), ex
     monkeypatch.setattr(so, "refresh_resumes", lambda dry, today, publish=True: rec["refresh"].append(publish) or [])
     monkeypatch.setattr(so, "SOURCES", {"hn": lambda ctx: list(fresh)})
     monkeypatch.setattr(so, "stage_i_filter", lambda items: list(stage1))
-    monkeypatch.setattr(so, "classify_leads", lambda items: (list(extracted), list(extracted)))
+    monkeypatch.setattr(so, "classify_leads",
+                        classify or (lambda items, failed=None: (list(extracted), list(extracted))))
+    if so.PENDING_PATH.resolve().is_relative_to(ROOT.resolve()):
+        monkeypatch.setattr(so, "PENDING_PATH", tmp_path / "pending_classify.json")
     monkeypatch.setattr(so, "save_run", lambda *a, **k: rec["save_run"].append((a, k)))
 
     def fake_auto_send(leads, history, dry_run=False, now=None, plan_history=None, allow_publish=None):
@@ -388,3 +392,83 @@ def test_xray_origin_recorded_on_history_entry(env):
                        full_content="Contract remote GenAI engineer.\nMust have: Python, RAG\nMail bob@beta.com")],
                  h, dry_run=False, now=IN_WINDOW)
     assert "origin" not in h["contacted_details"][-1]
+
+
+# ------------------------------------------------------------- Task 18: pool + rewrite wiring
+def test_refresh_resumes_covers_every_root_docx(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    seen = []
+    monkeypatch.setattr(so, "refresh_docx", lambda path, today: seen.append(Path(path).name) or False)
+    so.refresh_resumes(False, datetime(2026, 12, 11).date(), publish=False)
+    assert "Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx" in seen
+    assert seen.count("Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx") == 1
+
+
+def test_auto_send_passes_gemini_bulk_caller(env, monkeypatch):
+    seen, calls = {}, []
+
+    def fake_plan(*a, **k):
+        seen["call_llm"] = k["call_llm"]
+        return []
+
+    monkeypatch.setattr(so, "plan_actions", fake_plan)
+    monkeypatch.setitem(so._GEMINI_STATE, "exhausted", False)
+    monkeypatch.setattr(so, "call_gemini", lambda prompt, model=None, **k: calls.append((prompt, model, k)) or "[]")
+    so.auto_send([], so.load_history(), dry_run=True, now=IN_WINDOW)
+    assert seen["call_llm"]("p") == "[]"
+    assert calls == [("p", so.SETTINGS.bulk_model, {"notify": False, "retry": False})]
+
+
+def test_summary_lists_rewritten_bullets():
+    ad = {"kind": "send", "to": "a@b.com", "lead": {"poster_name": "A", "company": "B"},
+          "tailor": {"action": "create", "added": ["Kafka"], "not_added": []},
+          "rewrites": [{"project": "Lakehouse", "before": "Built ETL.", "after": "Built Kafka ETL."}]}
+    body = so.build_summary([ad], [], [], [], [], [], [], {"contacted_details": []},
+                            datetime(2026, 12, 11, tzinfo=timezone.utc))
+    assert "Lakehouse" in body and "Built ETL." in body and "Built Kafka ETL." in body
+
+
+# ------------------------------------------------- Task 18 r1: rewrite caller never cascades
+class _Resp:
+    status_code = 429
+
+    def raise_for_status(self):
+        raise RuntimeError("429")
+
+
+@pytest.fixture
+def gemini_429(monkeypatch):
+    import requests
+    posts, alerts = [], []
+    for i in range(1, 8):
+        monkeypatch.setitem(so.CONFIG, f"GEMINI_API_KEY_{i}", f"fake-{i}")
+    monkeypatch.setattr(requests, "post", lambda *a, **k: posts.append(1) or _Resp())
+    monkeypatch.setattr(so.time, "sleep", lambda s: None)
+    monkeypatch.setattr(so, "send_rate_limit_notification", lambda: alerts.append(1))
+    monkeypatch.setitem(so._GEMINI_STATE, "exhausted", False)
+    return posts, alerts
+
+
+def test_rewrite_llm_exhaustion_no_alert_no_retry_cascade(gemini_429):
+    posts, alerts = gemini_429
+    call = so.rewrite_llm()
+    assert call("prompt") == ""
+    assert len(posts) == 7  # one attempt per key, no per-key retries
+    assert alerts == [] and so._GEMINI_STATE["exhausted"] is True
+    assert call("again") == "" and len(posts) == 7  # short-circuits once exhausted
+
+
+def test_rewrite_llm_short_circuits_after_run_level_exhaustion(gemini_429):
+    posts, alerts = gemini_429
+    assert so.call_gemini("classify") == ""  # classify path: retries + alert as before
+    assert len(posts) == 14 and alerts == [1] and so._GEMINI_STATE["exhausted"] is True
+    assert so.rewrite_llm()("rewrite") == "" and len(posts) == 14 and alerts == [1]
+
+
+def test_auto_send_uses_rewrite_llm(env, monkeypatch):
+    seen = {}
+    monkeypatch.setattr(so, "plan_actions", lambda *a, **k: seen.update(k) or [])
+    monkeypatch.setitem(so._GEMINI_STATE, "exhausted", True)
+    monkeypatch.setattr(so, "call_gemini", lambda *a, **k: pytest.fail("must short-circuit"))
+    so.auto_send([], so.load_history(), dry_run=True, now=IN_WINDOW)
+    assert seen["call_llm"]("p") == ""

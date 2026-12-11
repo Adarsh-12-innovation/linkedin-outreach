@@ -110,13 +110,13 @@ def test_dry_run_does_not_write_gate(tmp_path):
     assert not gate.exists()
 
 
-def test_stage_i_skips_must_have_for_hn_but_keeps_contact_and_blocklist():
+def test_stage_i_skips_must_have_for_hn_and_no_longer_needs_contact():
     import search_outreach_v2 as so
     ok = {"source": "hn", "post_url": "u1", "full_content": "Need an ML freelancer for a three month remote project. Email a@b.com"}
     no_contact = {"source": "hn", "post_url": "u2", "full_content": "Need an ML freelancer for a three month remote project, apply soon please"}
     li = {"source": "linkedin", "post_url": "u3", "full_content": "Hiring a backend engineer at our startup in the city centre. Email a@b.com"}
     out = so.stage_i_filter([ok, no_contact, li])
-    assert [i["post_url"] for i in out] == ["u1"]  # LinkedIn lead still needs MUST_HAVE
+    assert [i["post_url"] for i in out] == ["u1", "u2"]  # LinkedIn lead still needs MUST_HAVE
 
 
 def test_hn_registered_and_default_source():

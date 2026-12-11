@@ -15,7 +15,7 @@ from v2.experience import fmt_total, total_months
 from v2.skills import find_skill_spans
 
 ROOT = Path(__file__).resolve().parent.parent
-REAL = ROOT / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
+REAL = ROOT / "resumes" / "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx"
 DATA = ROOT / "v2" / "data"
 UTC = timezone.utc
 NOW = datetime(2026, 12, 10, 12, 0, tzinfo=UTC)

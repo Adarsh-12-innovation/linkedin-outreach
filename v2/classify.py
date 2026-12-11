@@ -4,6 +4,61 @@ import re
 
 _MAX_POST = 3000
 
+# Deterministic post-classify guard: only UNAMBIGUOUS country / work-status restrictions (the prompt
+# handles nuance). "US"/"USA" tokens are case-sensitive so "join us only" never matches. Location
+# patterns fire only when US/USA/United States ends the segment, is followed by ")" or "only", and the
+# same clause has no India-compatible cue (India, IST, offshore, shift, process, client, timezone ...).
+_US = r"(?:USA|US|U\.S\.A?\.?|(?i:united\s+states))"
+_END = r"(?=\s*(?:\)|(?i:only)(?![A-Za-z])|[,;|.](?:\s|$)|\s[-–—]\s|$))"
+_LOC_CANCEL = re.compile(r"(?i)(?<![a-z])(?:india|indian|ist|offshore|shifts?|process|clients?|time\s*-?zones?"
+                         r"|overlap|timings?|hours)(?![a-z])")
+_RES_CANCEL = re.compile(r"(?i)(?<![a-z])(?:india|indian|ist|offshore|apac|asia)(?![a-z])")
+_CLAUSE_BREAK = re.compile(r"[\n|•;]|(?<=\w\w)\.(?:\s|$)")
+_REGION = r"(?:the\s+)?(?:us|usa|u\.s\.|united\s+states|uk|united\s+kingdom|canada|europe|eu)(?![a-z])"
+_VISA_CTX = r"(?i:visa|candidates?|gc|usc|h-?1-?b|h4|cpt|work\s+authori[sz]ation)"
+_OPT_EAD = r"(?<![A-Za-z])(?:OPT|EAD)(?![A-Za-z])(?!\s+(?i:not\s+(?:needed|required)))"  # upper-case only
+_GUARD = [  # (name, pattern, clause cancel cues)
+    ("w2", re.compile(r"(?i:(?<![a-z0-9])(?:on\s+w-?2|w-?2\s*(?:only|contract|employees?|employment|position|role"
+                      r"|basis|candidates?)|c2c\s*[/|,&]\s*w-?2|w-?2\s*[/|,&]\s*(?:c2c|1099|c2h))(?![a-z0-9]))"), None),
+    ("1099", re.compile(r"(?i:(?<![a-z0-9])(?:on\s+1099|1099\s*(?:only|contract|basis|position|role)"
+                        r"|c2c\s*[/|,&]\s*1099|1099\s*[/|,&]\s*(?:c2c|w-?2))(?![a-z0-9]))"), None),
+    ("h1b", re.compile(r"(?i:(?<![a-z0-9])(?:(?:no|visa\s*[:\-]?|usc|gc|ead|opt|green\s*card)\s*[/,|&]?\s*h-?1-?b"
+                       r"|h-?1-?b\s*(?:transfer|candidates?|holders?|visa|sponsorship|only|welcome|ok|accepted)"
+                       r"|h-?1-?b\s*[/,|]\s*(?:gc|usc|ead|opt|h4|tn))(?![a-z0-9]))"), None),
+    ("opt_ead", re.compile(_VISA_CTX + r"[^.\n]{0,40}" + _OPT_EAD + "|" + _OPT_EAD + r"[^.\n]{0,40}" + _VISA_CTX),
+     None),
+    ("remote_us", re.compile(r"(?i:remote)\s*[-–—(:,]?\s*" + _US + r"(?![A-Za-z])" + _END, re.M), _LOC_CANCEL),
+    ("us_only", re.compile(r"(?<![A-Za-z])" + _US + r"\s*[-–]?\s*(?:(?i:only)(?![A-Za-z])|(?i:based)" + _END + ")",
+                           re.M), _LOC_CANCEL),
+    ("location_us", re.compile(r"(?i:location)\s*[:\-–]\s*" + _US + r"(?![A-Za-z])" + _END, re.M), _LOC_CANCEL),
+    ("must_reside", re.compile(r"(?i:(?:must|should|need\s+to|required\s+to)\s+(?:reside|be\s+located|be\s+based|live)"
+                               r"\s+in\s+" + _REGION + ")"), _RES_CANCEL),
+    ("located_tz", re.compile(r"(?i:(?:reside|residing|located|based)\s+(?:in|within)\s+(?:the\s+)?"
+                              r"(?:est|pst|cst|mst|et|pt|ct|us|u\.s\.|eastern|pacific|central|mountain)"
+                              r"(?:\s*/\s*[a-z]{2,3})*\s*(?:time\s*-?zones?|tz)\b)"), _RES_CANCEL),
+    ("ir35", re.compile(r"(?<![A-Za-z0-9])IR-?35(?![A-Za-z0-9])", re.I), None),  # UK contractor tax rule
+]
+
+
+def _clause(text: str, m) -> str:
+    """The clause (line / bullet / sentence) around a match."""
+    start = 0
+    for b in _CLAUSE_BREAK.finditer(text, 0, m.start()):
+        start = b.end()
+    nxt = _CLAUSE_BREAK.search(text, m.end())
+    return text[start:nxt.start() if nxt else len(text)]
+
+
+def country_restriction(text: str) -> str | None:
+    """Name of the first unambiguous country/work-status restriction in the post, else None."""
+    t = text or ""
+    for name, rx, cancel in _GUARD:
+        for m in rx.finditer(t):
+            if cancel is not None and cancel.search(_clause(t, m)):
+                continue
+            return name
+    return None
+
 
 def build_prompt(posts: list[str]) -> str:
     posts_block = ""
@@ -19,11 +74,14 @@ Analyze the following job description to determine if it is a GENUINE and RELEVA
 ### **2. STRICT REJECTION CRITERIA (Reject if ANY of these apply):**
 * **Generic Software Engineering:** Reject pure Java, .NET, C#, or C++ developer roles even if they mention "AI-enabled" or "using AI tools." If the primary task is building standard web apps, APIs, or enterprise systems in Java/JS WITHOUT developing/fine-tuning ML models, REJECT.
 * **Design/UX:** Reject AI Product Designers, UX Designers, UI Architects, or any design-first roles. We are looking for CODING and IMPLEMENTATION engineers only.
+* **AI Is Not The Core Work:** Reject roles whose main job is not building AI/ML/data-science systems, even if AI is mentioned: CRM developers (Salesforce, Dynamics, HubSpot), SAP / ABAP / ERP consultants, Data Analyst or BI/reporting roles (dashboards, Excel, Power BI, Tableau, SQL reporting) with no ML model work, Java / full-stack / web developers, and AI security, AI governance, compliance or audit roles. Data Scientist and ML/LLM/GenAI engineering roles are NOT in this group. ACCEPT roles that build AI INTO such systems — e.g. LLM agents or copilots for Salesforce/Dynamics, GenAI or ML integration with SAP/ERP, RAG or chatbots over CRM data, Agentforce or Einstein AI implementation, AI-driven analytics with ML models. Reject only when the main work is traditional CRM/SAP/BI/web development with AI as a side mention.
 * **Non-Technical:** Reject Marketing, Sales, or pure Recruitment roles.
-* **Nature of Work:** Training, teaching, academic internships, or "shadowing" roles.
+* **Nature of Work:** Training, teaching, academic internships, or "shadowing" roles. This includes freelance trainers, "formateurs", instructors, course/bootcamp teachers and tutors, even when the subject is AI.
 * **AI Trainer / Data Annotation:** Reject AI trainer, data annotation, data labeling, RLHF rater, and tutoring roles.
-* **AI-Training Marketplaces:** Reject posts from AI-training or vetting marketplaces such as micro1, Turing, Mercor, Outlier, or Braintrust.
-* **Location & Authorization:** Reject roles that are "US-only", "UK-only", or require "US Citizenship/Green Card". Reject any "Onsite/Hybrid" requirement outside of India. 
+* **Per-Task Gigs:** Reject pay-per-task work: "paid per approved task", "per submission", "per problem", "solve ML problems on your own schedule", benchmark/evaluation-task contributors, and similar piecework with no ongoing engagement.
+* **AI-Training Marketplaces:** Reject posts from AI-training or vetting marketplaces such as micro1, Turing, Mercor, Outlier, Braintrust, Alignerr, DataAnnotation, SuperAnnotate, Deccan AI, Toloka, or Mindrift.
+* **Location & Authorization:** The candidate wants REMOTE work only. ACCEPT remote (global, APAC or India) and unspecified-location roles (no location stated is NOT a reason to reject). REJECT roles that require onsite, hybrid or work-from-office (WFO) attendance in ANY city, including Indian cities (e.g. "Hyderabad/Bangalore – Hybrid", "Pan India Hybrid/WFO", "Onsite Pune"), unless a fully remote option is clearly offered. If the location is one or more specific cities (e.g. "Location: Hyderabad / Bangalore", "Mumbai") and the post never says remote / WFH / work from home, treat it as onsite and REJECT. "PAN India", "anywhere in India" or "India" alone are NOT cities — ACCEPT those. REJECT roles restricted to a country/region that excludes India (e.g. "US-only", "UK-only", "EU residents only"), roles requiring a specific work permit, visa, citizenship, green card or security clearance, and roles that are onsite outside India (including "Onsite/Hybrid" outside India).
+  "Remote" means global ONLY when no country/region qualifier is attached. REJECT: "Remote-USA", "Remote (US)", "Remote – USA", "Location: USA", a US (or other non-India) city or state plus Remote (e.g. "Nashville, TN – Remote"); W2 or 1099 tax status; visa/work-status lists (H1B, OPT, EAD, GC, TN visa, USC); "must reside / be located / be based in the US/UK/EU/Canada..."; "must be located in a US time zone / EST / PST". Also REJECT implicit restrictions: "US remote or <US region>" (e.g. "US remote or Tri-State"), projects for a US state or government agency, UK day rates in £ with IR35 status ("Inside/Outside IR35") or a UK city, and EU day rates tied to an EU city. A location or time-zone RESIDENCE requirement is NOT a working-hours requirement. "C2C" alone is NOT a reason to reject (Indian vendors use it).
 * **NOTE ON TIMINGS:** DO NOT reject roles based on working hours. US timings, UK timings, or Night Shifts are PERFECTLY FINE as long as the role is Remote-Global or Remote-India.
 * **Job Type:** Full-time permanent roles (Only Contract/Freelance/Temporary allowed).
 
