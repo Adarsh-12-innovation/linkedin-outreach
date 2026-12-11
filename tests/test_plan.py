@@ -285,3 +285,23 @@ def test_bench_only_post_skipped(tmp_path):
     [a] = run([lead(full_content="Contract ML engineer, remote. Candidates must be currently on the bench.")],
               tmp_path)
     assert a.kind == "skip" and a.skip_reason == "bench_only"
+
+
+def test_special_application_post_goes_to_manual(tmp_path):
+    [a] = run([lead(full_content="Contract GenAI engineer, remote. Email jane@acme.com with a screen recording "
+                                 "of something you built.")], tmp_path)
+    assert a.kind == "manual" and "screen recording" in a.note and "jane@acme.com" in a.note
+
+
+def test_llm_opener_goes_into_body_and_template_without_it(tmp_path):
+    import json
+    para = ("At Docusign I architected a multi-agent RAG framework with CrewAI, FastAPI and LiteLLM, and at "
+            "Brane Enterprises I built a LangGraph ReAct agent over PostgreSQL and RAG for real-time querying.")
+    [a] = plan_actions([lead()], empty_history(), IDX, APPROVED, EVID, {}, 0, NOW, S, publish=lambda p: False,
+                       generated_dir=tmp_path / "dry", call_llm=lambda p: json.dumps({"opener": para}))
+    assert a.kind == "send" and a.opener == para and para in a.body
+    assert a.body.index(para) < a.body.index("Why I'm a fit:")
+    [b] = plan_actions([lead()], empty_history(), IDX, APPROVED, EVID, {}, 0, NOW, S, publish=lambda p: False,
+                       generated_dir=tmp_path / "dry2",
+                       call_llm=lambda p: json.dumps({"opener": para + " Also ran Kafka clusters."}))
+    assert b.opener is None and "Kafka clusters" not in b.body

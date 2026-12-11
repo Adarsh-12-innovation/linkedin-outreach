@@ -10,10 +10,12 @@ from pathlib import Path
 from typing import Callable, Literal
 
 from v2.classify import country_restriction
-from v2.classify import bench_only, local_language
+from v2.classify import bench_only, local_language, special_application
 from v2.compose import email_body, job_id, subject, whatsapp_text
+from v2.opener import write_opener
 from v2.publish import link_for, publish_variant, resume_url
 from v2.rewrite import rewrite_variant
+from v2.resume_index import extract_text
 from v2.router import route
 from v2.skills import extract_jd_skills, find_skill_spans
 from v2.tailor import (TailorDecision, attachment_name, create_variant, decide, load_variants,
@@ -54,6 +56,8 @@ class Action:
     reply_message_id: str | None = None
     core: list = field(default_factory=list)
     rewrites: list = field(default_factory=list)
+    note: str | None = None
+    opener: str | None = None
 
 
 # ------------------------------------------------------------------ helpers
@@ -117,6 +121,23 @@ _NO_TAILOR = re.compile(r"(?i)data\s+architect|data\s+model|database|salesforce|
 
 def tailor_allowed(title: str | None) -> bool:
     return not _NO_TAILOR.search(title or "")
+
+
+_RESUME_TEXT: dict = {}
+
+
+def _resume_text(attach: str | None, base_dir) -> str:
+    """Text of the attached resume (the fact source for the email opener); '' if unreadable."""
+    if not attach:
+        return ""
+    p = Path(attach) if Path(attach).is_absolute() else Path(base_dir) / attach
+    key = (str(p), p.stat().st_mtime if p.exists() else 0)
+    if key not in _RESUME_TEXT:
+        try:
+            _RESUME_TEXT[key] = extract_text(p)
+        except Exception:
+            _RESUME_TEXT[key] = ""
+    return _RESUME_TEXT[key]
 
 
 def _excluded(email: str | None, excluded_domains) -> bool:
@@ -267,6 +288,10 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
         if not isinstance(fit, (int, float)) or isinstance(fit, bool) or fit < settings.fit_threshold:
             out.append(_skip(lead, "low_fit"))
             continue
+        asks = special_application(lead.get("full_content") or "") if email else None
+        if asks:  # the post wants more than an email (recording, test, form...): apply by hand
+            out.append(Action("manual", lead, note=f"asks for {asks}; email {email}"))
+            continue
         if not email and not phone:
             if lid and (lid in listed or is_duplicate(lead, {"contacted_urns": list(listed)})):
                 out.append(_skip(lead, "manual_listed"))
@@ -340,8 +365,10 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
             out.append(Action("phone_only", lead, whatsapp=wa, **common))
         else:  # new recipient, or a known one with a new post: always a fresh, full email
             subj = subject(title, lead.get("contract_type"), lead.get("location"), today, job_id(content))
-            body = email_body(lead, core, url, evidence, settings.facts, today, prior=kind == "reengage")
-            out.append(Action(kind, lead, to=email, whatsapp=wa, subject=subj, body=body,
+            op = write_opener(content, title or None, _resume_text(attach, base_dir), core, call_llm)
+            body = email_body(lead, core, url, evidence, settings.facts, today, prior=kind == "reengage",
+                              opener=op)
+            out.append(Action(kind, lead, to=email, whatsapp=wa, subject=subj, body=body, opener=op,
                               thread_id=(prev or {}).get("thread_id") if kind == "reengage" else None,
                               **common))
     return out
@@ -359,7 +386,7 @@ def action_dict(a: Action) -> dict:
                                                  "added": list(a.tailor.added),
                                                  "not_added": list(a.tailor.not_added),
                                                  "base": a.tailor.base},
-        "rewrites": [dict(r) for r in a.rewrites],
+        "rewrites": [dict(r) for r in a.rewrites], "note": a.note, "opener": a.opener,
         "lead": {k: lead.get(k) for k in ("post_urn", "post_url", "source", "origin", "poster_name", "poster_email",
                                           "poster_phone", "company", "role_title", "fit_score",
                                           "contract_type", "location")},

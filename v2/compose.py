@@ -110,7 +110,7 @@ def _opener(lead: dict) -> str:
 
 
 def email_body(lead: dict, core, resume_url: str, evidence: dict, facts: dict, today: date,
-               prior: bool = False) -> str:
+               prior: bool = False, opener: str | None = None) -> str:
     first = extract_first_name(lead.get("poster_name"))
     lines = [f"Hello {first or 'Team'},", "", _opener(lead)]
     if prior:
@@ -118,6 +118,8 @@ def email_body(lead: dict, core, resume_url: str, evidence: dict, facts: dict, t
                      "and this one fits my background closely.")
     if lead.get("post_url"):
         lines.append(f"Post link: {lead['post_url']}")
+    if opener:  # post-specific paragraph written by the LLM and validated against the resume
+        lines += ["", opener.strip()]
     matches = match_lines(core, evidence)
     if matches:
         lines += ["", "Why I'm a fit:"] + matches

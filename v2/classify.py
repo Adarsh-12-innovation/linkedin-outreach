@@ -67,6 +67,25 @@ def local_language(text: str) -> bool:
     return foreign >= 8 and foreign > 1.5 * english and not _OPEN_WORLD.search(t)
 
 
+_SPECIAL = [  # (what the post asks for, pattern) — things a generic email cannot deliver
+    ("a screen recording / video", r"screen\s*-?\s*record|\bloom\b|video\s+(?:intro|introduction|of|showing|walkthrough)"
+                                   r"|record(?:ing)?\s+(?:a|of)\s+(?:short\s+)?(?:video|demo)"),
+    ("a take-home / coding test", r"take\s*-?\s*home|coding\s+(?:test|challenge|assignment|assessment)"
+                                  r"|(?:complete|finish)\s+(?:the|an?|our)\s+(?:assignment|assessment)"),
+    ("an application form", r"(?:fill|complete)\s+(?:out|in)?\s*(?:the|this|our)\s+(?:google\s+)?form"
+                            r"|google\s+form|forms\.gle/|typeform|application\s+form"),
+    ("links to things you built", r"links?\s+to\s+(?:things|projects|work|something)\s+(?:you(?:'ve)?\s+)?(?:have\s+)?built"
+                                  r"|portfolio\s+(?:link|url)s?\s+(?:is\s+)?(?:required|mandatory)"),
+]
+_SPECIAL_RX = [(what, re.compile(rx, re.I)) for what, rx in _SPECIAL]
+
+
+def special_application(text: str) -> str | None:
+    """What extra the post asks applicants to send (recording, test, form, links), else None."""
+    found = [what for what, rx in _SPECIAL_RX if rx.search(text or "")]
+    return ", ".join(found) if found else None
+
+
 def bench_only(text: str) -> bool:
     """Vendor-only posts that want consultants 'on the bench' of another company, not freelancers."""
     return bool(_BENCH.search(text or ""))

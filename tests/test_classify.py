@@ -94,3 +94,15 @@ def test_local_language():
           "the role is open to India. Le Mans office not required.")
     assert not local_language(en)
     assert not local_language("")
+
+
+def test_special_application():
+    from v2.classify import special_application
+    afg = ("To apply, email roman@x.com with your resume, 2 or 3 links to things you built, and a link or short "
+           "screen recording of something you built with AI tools.")
+    got = special_application(afg)
+    assert "screen recording" in got and "links to things you built" in got
+    assert special_application("Complete our coding challenge after the first call") == "a take-home / coding test"
+    assert special_application("Please fill out this Google form: forms.gle/abc") == "an application form"
+    assert special_application("Share your resume at hr@x.com. Remote contract, LangGraph, RAG.") is None
+    assert special_application("Build video analytics models with computer vision") is None

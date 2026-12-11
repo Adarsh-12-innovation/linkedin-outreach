@@ -1302,10 +1302,12 @@ def build_summary(sent, reengaged, queued, phone, followed_up, autoreplies, skip
                           f"   Role:     {e.get('role_title')}",
                           f"   Post:     {e.get('url')}"])
     section("📞 PHONE LEADS (manual WhatsApp)", phone, phone_fmt)
-    section("✋ Apply or DM manually (relevant, no email/phone in the post)", list(manual),
+    section("✋ Apply or DM manually (no email/phone in the post, or the post asks for more than an email)",
+            list(manual),
             lambda i, ad: [f"{i}. {(ad.get('lead') or {}).get('role_title') or '?'} "
                            f"({(ad.get('lead') or {}).get('company') or '?'})  fit {(ad.get('lead') or {}).get('fit_score')}",
-                           f"   Post:     {(ad.get('lead') or {}).get('post_url')}"])
+                           f"   Post:     {(ad.get('lead') or {}).get('post_url')}"]
+            + ([f"   Note:     {ad['note']}"] if ad.get("note") else []))
 
     ar_sent = [r for r in autoreplies if r.get("action") == "send"]
     ar_draft = [r for r in autoreplies if r.get("action") == "draft"]
