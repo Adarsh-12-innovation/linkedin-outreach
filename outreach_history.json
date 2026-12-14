@@ -2324,7 +2324,11 @@
     "urn:li:activity:7537906626477961217",
     "urn:li:activity:7537800041860698112",
     "urn:li:activity:7537899148289716224",
-    "urn:li:activity:7537867370346831872"
+    "urn:li:activity:7537867370346831872",
+    "urn:li:activity:7538133931229933568",
+    "urn:li:activity:7538129789346537473",
+    "urn:li:activity:7538125155357753345",
+    "urn:li:activity:7538107446129680384"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3574,7 +3578,9 @@
     "ruchi.patel@vrindaglobal.com",
     "yuvraj.singh@zenithinfotek.com",
     "Hr@techhqglobal.com",
-    "shiva@avinyaastra.in"
+    "shiva@avinyaastra.in",
+    "sonali.convictionhr@gmail.com",
+    "namitha.henry@digitechserve.com"
   ],
   "contacted_details": [
     {
@@ -28360,6 +28366,83 @@
       "subject": "AI Full Stack Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
       "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7538133931229933568",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538133931229933568",
+      "email": "sonali.convictionhr@gmail.com",
+      "thread_id": "1a2735e2eb51a2a9",
+      "message_id": "1a2735e2eb51a2a9",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-14T12:34:42+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior MCP Integration / Platform Engineer",
+      "matched_skill": "Model Context Protocol",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AI_ML_144849.docx",
+      "tailor_action": "create",
+      "subject": "Senior MCP Integration\u2026 (Contract, Pune) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7538129789346537473",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538129789346537473",
+      "email": "hr@unleasedconsultants.com",
+      "thread_id": "1a2735e37a778138",
+      "message_id": "1a2735e37a778138",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-14T12:34:44+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Forward Deployment Engineer \u2013 Agentic AI",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AgenticAIEngineer_553cff.docx",
+      "tailor_action": "create",
+      "subject": "Forward Deployment Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7538125155357753345",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538125155357753345",
+      "email": "hasini.rageesh@vitimcloud.com",
+      "thread_id": "1a2735e3e167eab6",
+      "message_id": "1a2735e3e167eab6",
+      "followed_up": true,
+      "source": "linkedin",
+      "timestamp": "2026-12-14T12:34:46+05:30",
+      "v2": true,
+      "kind": "reengage",
+      "role_title": "AI Engineer \u2013 Generative AI & Agentic AI",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "AI Engineer \u2013 Generative AI\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95,
+      "reply_class": "auto_reply"
+    },
+    {
+      "urn": "urn:li:activity:7538107446129680384",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538107446129680384",
+      "email": "namitha.henry@digitechserve.com",
+      "thread_id": "1a2735e478eb6da9",
+      "message_id": "1a2735e478eb6da9",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-14T12:34:48+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior AI Architect - Agentic AI",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AgenticAIEngineer_59c1db.docx",
+      "tailor_action": "create",
+      "subject": "Senior AI Architect - Agentic AI (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
     }
   ],
   "manual_listed": [
@@ -28458,6 +28541,10 @@
     {
       "id": "urn:li:activity:7537966478688608256",
       "ts": "2026-12-14T04:47:16.586571+00:00"
+    },
+    {
+      "id": "urn:li:activity:7538104390360940544",
+      "ts": "2026-12-14T07:04:21.154547+00:00"
     }
   ]
 }
