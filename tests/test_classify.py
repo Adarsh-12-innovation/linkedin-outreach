@@ -123,3 +123,9 @@ def test_open_to_work():
 def test_prompt_rejects_self_promotion():
     p = build_prompt(["x"])
     assert "Not A Job Post" in p and "#OpenToWork" in p and "HIRING for a role" in p
+
+
+def test_prompt_platform_and_domain_expert_examples():
+    p = build_prompt(["x"])
+    assert "SAP AI Core / Joule agents" in p and "Oracle Fusion AI Studio" in p
+    assert "onboarding\" domain experts" in p

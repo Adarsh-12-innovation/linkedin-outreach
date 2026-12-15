@@ -82,7 +82,9 @@ def test_real_send_records_v2_entry_and_saves_immediately(env):
     assert _raw(g.sent[1])["To"] == ME
 
 
-def test_outside_window_queues_then_flushes(env):
+def test_outside_window_queues_then_flushes(env, monkeypatch):
+    import dataclasses
+    monkeypatch.setattr(so, "SETTINGS", dataclasses.replace(so.SETTINGS, send_window_ist=(9, 20)))
     tmp, g = env
     h = so.load_history()
     out = so.auto_send([lead()], h, dry_run=False, now=OUT_WINDOW)
@@ -496,3 +498,10 @@ def test_gmail_never_opens_browser_on_github_actions(monkeypatch, tmp_path):
     monkeypatch.setitem(so.CONFIG, "GMAIL_TOKEN_FILE", str(tmp_path / "token.json"))
     monkeypatch.setitem(so.CONFIG, "GMAIL_CREDENTIALS_FILE", str(tmp_path / "credentials.json"))
     assert so.get_gmail_service(interactive=True) is None
+
+
+def test_default_sends_at_any_hour(env):
+    tmp, g = env
+    assert so.SETTINGS.send_window_ist == (0, 24)
+    out = so.auto_send([lead()], so.load_history(), dry_run=False, now=OUT_WINDOW)  # 23:30 IST
+    assert len(out["sent"]) == 1 and out["queued"] == []
