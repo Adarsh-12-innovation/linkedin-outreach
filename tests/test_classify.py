@@ -106,3 +106,20 @@ def test_special_application():
     assert special_application("Please fill out this Google form: forms.gle/abc") == "an application form"
     assert special_application("Share your resume at hr@x.com. Remote contract, LangGraph, RAG.") is None
     assert special_application("Build video analytics models with computer vision") is None
+
+
+def test_open_to_work():
+    from v2.classify import open_to_work
+    pascal = ("🚀 Open to Work | Senior AI Engineer | Game Developer | 100% Remote\n\nI'm currently exploring new "
+              "fully remote opportunities where I can contribute. #OpenToWork #Hiring\n📩 Email: x@icloud.com")
+    assert open_to_work(pascal)
+    assert open_to_work("Building a SaaS product? I'm available for freelance projects in GenAI. Hire me.")
+    assert not open_to_work("I'm currently looking for talented professionals to join Convo for the following "
+                            "opportunities: Lead GenAI Engineer (contract, remote).")
+    assert not open_to_work("We're hiring a contract GenAI engineer. #OpenToWork #hiring Share your resume at a@b.com")
+    assert not open_to_work("Remote contract ML engineer needed. Interested candidates send your CV to a@b.com")
+
+
+def test_prompt_rejects_self_promotion():
+    p = build_prompt(["x"])
+    assert "Not A Job Post" in p and "#OpenToWork" in p and "HIRING for a role" in p

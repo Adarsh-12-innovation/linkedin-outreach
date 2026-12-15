@@ -86,6 +86,26 @@ def special_application(text: str) -> str | None:
     return ", ".join(found) if found else None
 
 
+_SELF_PROMO = re.compile(
+    r"(?i)(?:^\W*(?:#\s*)?open\s*to\s*work\b"
+    r"|\b(?:i'?m|i\s+am)\s+(?:currently\s+|actively\s+|now\s+)?(?:open\s+to|exploring|looking\s+for|seeking"
+    r"|available\s+for)\b[^.\n]{0,60}\b(?:opportunit|roles?\b|positions?\b|jobs?\b|work\b|projects?\b"
+    r"|engagements?\b|freelance|contracts?\b|gigs?\b)"
+    r"|\bopen\s+to\s+(?:the\s+following\s+)?(?:new\s+)?(?:opportunities|roles)\b[^.\n]{0,10}(?::|\n)"
+    r"|\bhire\s+me\b|\bif\s+you(?:'re|\s+are)\s+hiring\b)")
+_HIRING = re.compile(
+    r"(?i)\bwe(?:'re|\s+are)\s+(?:hiring|looking\s+for|seeking)\b|\bshare\s+(?:your\s+)?(?:updated\s+)?(?:resume|cv)s?\b"
+    r"|\bsend\s+(?:your|us\s+your|me\s+your)\s+(?:updated\s+)?(?:resume|cv)s?\b|\binterested\s+candidates\b"
+    r"|\bkey\s+responsibilities\b|\bmust[-\s]have\s+skills\b|\bjob\s+description\b"
+    r"|\b(?:professionals|candidates|engineers|developers|people|talent)\s+to\s+join\b|\bjoin\s+our\s+team\b")
+
+
+def open_to_work(text: str) -> bool:
+    """A candidate advertising themselves ('Open to Work', 'I'm exploring new opportunities'), not a job."""
+    t = text or ""
+    return bool(_SELF_PROMO.search(t)) and not _HIRING.search(t)
+
+
 def bench_only(text: str) -> bool:
     """Vendor-only posts that want consultants 'on the bench' of another company, not freelancers."""
     return bool(_BENCH.search(text or ""))
@@ -118,6 +138,7 @@ Analyze the following job description to determine if it is a GENUINE and RELEVA
 * **Design/UX:** Reject AI Product Designers, UX Designers, UI Architects, or any design-first roles. We are looking for CODING and IMPLEMENTATION engineers only.
 * **AI Is Not The Core Work:** Reject roles whose main job is not building AI/ML/data-science systems, even if AI is mentioned: CRM developers (Salesforce, Dynamics, HubSpot), SAP / ABAP / ERP consultants, Data Analyst or BI/reporting roles (dashboards, Excel, Power BI, Tableau, SQL reporting) with no ML model work, Java / full-stack / web developers, and AI security, AI governance, compliance or audit roles. Data Scientist and ML/LLM/GenAI engineering roles are NOT in this group. ACCEPT roles that build AI INTO such systems — e.g. LLM agents or copilots for Salesforce/Dynamics, GenAI or ML integration with SAP/ERP, RAG or chatbots over CRM data, Agentforce or Einstein AI implementation, AI-driven analytics with ML models — but ONLY when the role is mainly AI/ML engineering. REJECT when the role requires years of platform-specific expertise as a must-have (e.g. "5+ years Salesforce", Apex/LWC, Sales/Service Cloud, SAP ABAP/FICO, ServiceNow admin) or is a platform Solution Architect/Consultant role, even if it mentions Agentforce or AI. Reject when the main work is traditional CRM/SAP/BI/web development with AI as a side mention.
 * **Data Architecture Roles:** Reject Data Architect, Data Modeler, Database Architect and semantic-layer / data-warehouse design roles (data modeling, BigQuery/Snowflake warehouse design, dbt, Looker/LookML, data governance) even if they mention GenAI or agents as a nice-to-have.
+* **Not A Job Post:** Reject posts by a candidate advertising themselves ("Open to Work", "#OpenToWork", "I'm exploring new opportunities", "available for freelance projects", portfolio/service offers), vendors advertising available consultants, and opinion, news or advice posts. Only posts where an employer, client or recruiter is HIRING for a role are relevant — even if the candidate's skills match the AI/ML profile perfectly.
 * **Vendor Bench Only:** Reject posts that only accept consultants "on the bench" of a vendor company ("candidates must be currently on the bench", "bench profiles only") — individual freelancers cannot apply.
 * **Local-Language Posts:** Reject posts written mainly in a language other than English (French, German, Dutch, Spanish, ...) for a local market, unless they explicitly say fully remote worldwide or open to India.
 * **Experience:** NEVER reject or lower fit_score because the post asks for more years of experience than the candidate has (e.g. 10+ or 12+ years) — the candidate applies anyway.

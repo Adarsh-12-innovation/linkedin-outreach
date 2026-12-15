@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Callable, Literal
 
 from v2.classify import country_restriction
-from v2.classify import bench_only, local_language, special_application
+from v2.classify import bench_only, local_language, open_to_work, special_application
 from v2.compose import email_body, job_id, subject, whatsapp_text
 from v2.opener import write_opener
 from v2.publish import link_for, publish_variant, resume_url
@@ -277,6 +277,9 @@ def plan_actions(leads: list[dict], history: dict, index: dict, approved: dict, 
             continue
         if country_restriction(lead.get("full_content") or ""):
             out.append(_skip(lead, "country_restricted"))
+            continue
+        if open_to_work(lead.get("full_content") or ""):
+            out.append(_skip(lead, "open_to_work"))
             continue
         if bench_only(lead.get("full_content") or ""):
             out.append(_skip(lead, "bench_only"))

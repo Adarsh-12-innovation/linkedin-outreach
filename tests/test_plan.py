@@ -305,3 +305,9 @@ def test_llm_opener_goes_into_body_and_template_without_it(tmp_path):
                        generated_dir=tmp_path / "dry2",
                        call_llm=lambda p: json.dumps({"opener": para + " Also ran Kafka clusters."}))
     assert b.opener is None and "Kafka clusters" not in b.body
+
+
+def test_open_to_work_post_skipped(tmp_path):
+    [a] = run([lead(full_content="Open to Work | Senior AI Engineer | 100% Remote\nI'm currently exploring new "
+                                 "remote opportunities. Email: jane@acme.com")], tmp_path)
+    assert a.kind == "skip" and a.skip_reason == "open_to_work"
