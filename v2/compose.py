@@ -89,13 +89,27 @@ GENERIC_SKILLS = {"Python", "AWS", "Azure", "GCP", "Docker", "SQL", "Git", "Linu
                   "REST APIs", "Machine Learning", "Pandas", "NumPy", "Kubernetes", "CI/CD", "JavaScript"}
 
 
-def match_lines(core, evidence: dict, limit=3) -> list:
-    out = []
+_TOKEN = re.compile(r"[A-Za-z][A-Za-z0-9+#.-]{2,}")
+_STOP = {"the", "and", "for", "with", "from", "built", "using", "into", "over", "across", "that", "this"}
+
+
+def _repeats(proof: str, avoid: str) -> bool:
+    """True when most of the proof's content words already appear in `avoid` (the email opener)."""
+    words = {w.lower().rstrip(".") for w in _TOKEN.findall(proof)} - _STOP
+    if not words or not avoid:
+        return False
+    seen = avoid.lower()
+    return sum(w in seen for w in words) / len(words) >= 0.5
+
+
+def match_lines(core, evidence: dict, limit=3, avoid: str = "") -> list:
+    out, used = [], set()
     ordered = sorted(core or [], key=lambda s: s in GENERIC_SKILLS)  # stable: keeps JD weight order
     for skill in ordered:
         proof = evidence.get(skill)
-        if proof:
+        if proof and proof not in used and not _repeats(proof, avoid):
             out.append(f"• {skill} — {proof}")
+            used.add(proof)
         if len(out) >= limit:
             break
     return out
@@ -120,7 +134,7 @@ def email_body(lead: dict, core, resume_url: str, evidence: dict, facts: dict, t
         lines.append(f"Post link: {lead['post_url']}")
     if opener:  # post-specific paragraph written by the LLM and validated against the resume
         lines += ["", opener.strip()]
-    matches = match_lines(core, evidence)
+    matches = match_lines(core, evidence, avoid=opener or "")  # don't repeat what the opener said
     if matches:
         lines += ["", "Why I'm a fit:"] + matches
     total = (facts.get("total_exp") or "").strip()

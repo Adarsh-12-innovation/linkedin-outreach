@@ -158,3 +158,13 @@ def test_fit_lines_put_generic_skills_last():
 def test_prior_contact_line():
     b = compose.email_body(LEAD, [], URL, EV, FACTS, TODAY, prior=True)
     assert "We've been in touch before" in b and URL in b and "Quick facts:" in b
+
+
+def test_fit_lines_skip_what_the_opener_already_says():
+    ev = {"Agentic AI": "Architected a multi-agent RAG framework with CrewAI, FastAPI and LiteLLM at Docusign",
+          "LangGraph": "Built a LangGraph ReAct agent over PostgreSQL + RAG at Brane Enterprises",
+          "SQL": "Advanced SQL on Snowflake and PostgreSQL"}
+    op = "At Docusign I architected a multi-agent RAG framework using CrewAI, FastAPI and LiteLLM API."
+    lines = compose.match_lines(["Agentic AI", "LangGraph", "SQL"], ev, avoid=op)
+    assert [l.split(" — ")[0] for l in lines] == ["• LangGraph", "• SQL"]
+    assert len(compose.match_lines(["Agentic AI", "LangGraph"], ev)) == 2

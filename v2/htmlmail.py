@@ -12,10 +12,20 @@ _RULE = re.compile(r"^\s*[-=─]{5,}\s*$")
 _STYLE = "font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#222"
 
 
+# "Why I'm a fit:" alone on a line -> bold section heading
+_HEADING = re.compile(r"^[A-Z][^:\n]{1,40}:$")
+# "Total experience: 7 years", "   Email:    a@b.com" -> bold label (at most 4 words before the colon)
+_LABEL = re.compile(r"^(\s*)([A-Z][\w'’()/&-]*(?: [\w'’()/&-]+){0,3}):(\s+)(\S.*)$")
+
+
 def _line(ln: str) -> str:
     stripped = ln.lstrip(" ")
-    esc = _URL.sub(r'<a href="\1">\1</a>', html.escape(stripped, quote=False))
-    return "&nbsp;" * (len(ln) - len(stripped)) + esc
+    pad = "&nbsp;" * (len(ln) - len(stripped))
+    m = _LABEL.match(stripped)
+    if m and not m.group(2).lower().startswith(("http", "www")):
+        rest = _URL.sub(r'<a href="\1">\1</a>', html.escape(m.group(4), quote=False))
+        return f"{pad}<b>{html.escape(m.group(2), quote=False)}:</b>{m.group(3)}{rest}"
+    return pad + _URL.sub(r'<a href="\1">\1</a>', html.escape(stripped, quote=False))
 
 
 def text_to_html(text: str) -> str:
@@ -31,8 +41,11 @@ def text_to_html(text: str) -> str:
             continue
         if _RULE.match(ln):
             out.append('<hr style="border:0;border-top:1px solid #ccc">')
+        elif _HEADING.match(ln.strip()) and not ln.startswith(" "):
+            out.append(f'<div style="font-weight:bold;font-size:15px;margin-top:6px;margin-bottom:2px">'
+                       f'{html.escape(ln.strip()[:-1], quote=False)}</div>')
         elif not ln.strip():
-            out.append('<div style="height:10px"></div>')
+            out.append('<div style="height:14px"></div>')
         else:
             out.append(f"<div>{_line(ln)}</div>")
         i += 1
