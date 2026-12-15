@@ -220,3 +220,26 @@ def test_r2_auto_send_returns_shown_manual(env):
                   fit_score=75 + i, full_content="Contract ML engineer, remote.") for i in range(22)]
     out = so.auto_send(leads, so.load_history(), dry_run=True, now=IN_WINDOW)
     assert len(out["manual"]) == 20
+
+
+# ------------------------------------------------------------------ 2026-12-15 onsite leaks
+@pytest.mark.parametrize("text", [
+    "🚀 Hiring AI, Java & Python Engineer\n📍 Bangalore | 4+ Years | 6–9 Months Contract\nMail a@b.com",
+    "Lead Engineer, Agentic Backend (contract)\nJob location: Bangalore\nMCP (MCP Servers, Remote Transports, OAuth)",
+    "Senior MCP Integration Engineer, contract\n📍 Location: Pune\nBuild distributed systems with LLM agents.",
+    "We're Hiring | Canada-Based Technology Professionals\nLocation: Canada\nContract roles. Global clients.",
+])
+def test_city_only_or_technical_remote_is_blocked(text):
+    assert so.block_reason(text)
+
+
+@pytest.mark.parametrize("text", [
+    "GenAI contract\nLocation: Bangalore (Remote)\nLangGraph, RAG",
+    "GenAI contract\n📍 PAN India\nLangGraph, RAG",
+    "GenAI contract\nLocation: India\nLangGraph, RAG",
+    "GenAI contract, work from home, Hyderabad office optional",
+    "GenAI contract role. Fully remote. Location: Pune preferred for occasional meetups? no, Pune or remote",
+    "GenAI freelance contract, LangGraph, RAG. Share resume at a@b.com",   # no location at all
+])
+def test_remote_or_unspecified_still_passes(text):
+    assert so.block_reason(text) is None

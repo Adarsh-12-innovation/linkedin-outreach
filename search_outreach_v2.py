@@ -577,15 +577,34 @@ def _negated(text: str, m) -> bool:
                 or _NEG_AFTER.search(text[m.end():m.end() + 30]))
 
 
+# A REMOTE-WORK cue (not "remote transports/servers", "distributed systems", "global capability centre").
+_REMOTE_WORK_RE = re.compile(
+    r"(?<![a-z0-9])(?:remote(?![\s-]*(?:transports?|servers?|procedures?|repositor\w*|execution|sensing|desktops?"
+    r"|access|control|apis?|mcp|tools?|calls?|endpoints?|resources?|state|branch(?:es)?|origin|attestation"
+    r"|code|sites?|monitoring|patient|devices?|sensors?)\b)"
+    r"|wfh|work[\s-]+from[\s-]+(?:home|anywhere)|from\s+anywhere|anywhere\s+in\s+(?:india|the\s+world)"
+    r"|pan[\s-]*india|fully\s+distributed|distributed\s+team|remote-first|telecommut\w*)(?![a-z0-9])")
+# "📍 Bangalore", "Location: Pune (Hybrid)", "Job location - Hyderabad": an explicit location line.
+_LOC_LINE_RE = re.compile(r"(?im)^[^\w\n📍]*(?:📍|(?:job\s+|work\s+|base\s+)?location\b\s*[:\-–|]?)\s*([^\n]{2,80})")
+_LOC_OK_RE = re.compile(r"(?i)pan[\s-]*india|^\W*india\W*$|anywhere|global|worldwide|not\s+specified|flexible")
+
+
 def block_reason(content: str) -> str | None:
-    """Shared Stage I block logic (all sources): hard block, or onsite/hybrid without any remote cue."""
+    """Shared Stage I block logic (all sources): hard block, or onsite/hybrid/city-only without a
+    remote-work cue."""
     text = (content or "").lower()
     for m in _HARD_RE.finditer(text):
         if not _negated(text, m):
             return f"hard:{m.group(0)}"
+    if _REMOTE_WORK_RE.search(text):
+        return None
     m = _COND_RE.search(text)
-    if m and not _REMOTE_RE.search(text):
+    if m:
         return f"no_remote:{m.group(0)}"
+    for lm in _LOC_LINE_RE.finditer(content or ""):
+        val = lm.group(1).strip()
+        if val and not _LOC_OK_RE.search(val):
+            return f"no_remote:location {val[:40]}"
     return None
 
 
