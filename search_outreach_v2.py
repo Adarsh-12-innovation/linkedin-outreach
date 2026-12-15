@@ -1689,6 +1689,28 @@ def git_sync_pull(run=subprocess.run) -> bool:
     return True
 
 
+def send_queue_only(no_git_sync: bool = False, now=None) -> list[dict]:
+    """--send-queue: pull history, send the queued emails (dedupe + throttle re-checked), save, push."""
+    now = now or datetime.now(timezone.utc)
+    if not no_git_sync and not git_sync_pull():
+        no_git_sync = True  # never push from a tree we could not fast-forward
+    pending = queue_load(CONFIG["QUEUE_FILE"])
+    if not pending:
+        log.info("Send queue is empty; nothing to send.")
+        return []
+    gmail = get_gmail_service()
+    if gmail is None:
+        log.error("No Gmail client; queue left untouched.")
+        return []
+    history = load_history()
+    sent = flush_queue(gmail, history, now, lambda: save_history(history))
+    save_history(history)
+    log.info(f"Sent {len(sent)} of {len(pending)} queued emails.")
+    if sent and not no_git_sync:
+        git_sync_push()
+    return sent
+
+
 def git_sync_push(run=subprocess.run):
     """Commit and push history/results to origin main. Only on branch main."""
     branch = _git_branch(run)
@@ -1775,6 +1797,8 @@ def main():
     parser = argparse.ArgumentParser(description="LinkedIn Keyword Search Outreach Agent v2")
     parser.add_argument("--dry-run", action="store_true", help="Plan everything, send nothing, write no history")
     parser.add_argument("--no-git-sync", action="store_true", help="Skip auto git pull/push")
+    parser.add_argument("--send-queue", action="store_true",
+                        help="Only send the emails waiting in the send queue (no search), then sync history")
     parser.add_argument("--test", action="store_true", help="Test mode: --dry-run + --no-git-sync")
     parser.add_argument("--use-cffi", action="store_true", help="Use curl_cffi for Chrome TLS fingerprint")
     parser.add_argument("--backtest-routing", type=int, metavar="N",
@@ -1794,6 +1818,10 @@ def main():
     if args.backtest_routing is not None:
         from v2.backtest import main as backtest_main
         backtest_main(args.backtest_routing)
+        return
+
+    if args.send_queue:
+        send_queue_only(no_git_sync=args.no_git_sync)
         return
 
     # --test is shorthand for --dry-run + --no-git-sync; replays never send;

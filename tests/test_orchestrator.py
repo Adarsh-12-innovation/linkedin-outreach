@@ -505,3 +505,16 @@ def test_default_sends_at_any_hour(env):
     assert so.SETTINGS.send_window_ist == (0, 24)
     out = so.auto_send([lead()], so.load_history(), dry_run=False, now=OUT_WINDOW)  # 23:30 IST
     assert len(out["sent"]) == 1 and out["queued"] == []
+
+
+def test_send_queue_only_sends_and_empties_queue(env, monkeypatch):
+    import dataclasses
+    tmp, g = env
+    monkeypatch.setattr(so, "SETTINGS", dataclasses.replace(so.SETTINGS, send_window_ist=(9, 20)))
+    so.auto_send([lead()], so.load_history(), dry_run=False, now=OUT_WINDOW)  # 23:30 IST -> queued
+    g.sent.clear()
+    monkeypatch.setattr(so, "get_gmail_service", lambda *a, **k: g)
+    sent = so.send_queue_only(no_git_sync=True, now=OUT_WINDOW + timedelta(minutes=5))
+    assert len(sent) == 1 and _raw(g.sent[0])["To"] == "jane@acme.com" and len(g.sent) == 1  # no summary
+    assert json.loads((tmp / "queue.json").read_text(encoding="utf-8")) == []
+    assert so.send_queue_only(no_git_sync=True) == []
