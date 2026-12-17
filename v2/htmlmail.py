@@ -18,14 +18,23 @@ _HEADING = re.compile(r"^[A-Z][^:\n]{1,40}:$")
 _LABEL = re.compile(r"^(\s*)([A-Z][\w'’()/&-]*(?: [\w'’()/&-]+){0,3}):(\s+)(\S.*)$")
 
 
+_PLACEHOLDER = re.compile(r"\[TO FILL[^\]]*\]")
+
+
+def _decorate(escaped: str) -> str:
+    """Link URLs and highlight '[TO FILL: ...]' placeholders so an unfinished draft is hard to send."""
+    out = _URL.sub(r'<a href="\1">\1</a>', escaped)
+    return _PLACEHOLDER.sub(lambda m: f'<mark style="background:#fff176;color:#000">{m.group(0)}</mark>', out)
+
+
 def _line(ln: str) -> str:
     stripped = ln.lstrip(" ")
     pad = "&nbsp;" * (len(ln) - len(stripped))
     m = _LABEL.match(stripped)
     if m and not m.group(2).lower().startswith(("http", "www")):
-        rest = _URL.sub(r'<a href="\1">\1</a>', html.escape(m.group(4), quote=False))
+        rest = _decorate(html.escape(m.group(4), quote=False))
         return f"{pad}<b>{html.escape(m.group(2), quote=False)}:</b>{m.group(3)}{rest}"
-    return pad + _URL.sub(r'<a href="\1">\1</a>', html.escape(stripped, quote=False))
+    return pad + _decorate(html.escape(stripped, quote=False))
 
 
 def text_to_html(text: str) -> str:

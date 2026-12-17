@@ -30,3 +30,9 @@ def test_section_headings_and_labels_bold():
 def test_sentences_with_colons_are_not_bolded():
     h = text_to_html("Your post centres on two things from the description: agents and RAG.")
     assert "<b>" not in h
+
+
+def test_to_fill_placeholders_are_highlighted():
+    h = text_to_html("Passport Number: [TO FILL: passport number]\nPermanent Address: [TO FILL]\nNationality: Indian")
+    assert h.count("<mark") == 2 and "[TO FILL: passport number]</mark>" in h
+    assert "<mark" not in text_to_html("Nationality: Indian")
