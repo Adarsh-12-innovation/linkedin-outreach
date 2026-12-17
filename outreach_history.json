@@ -2385,7 +2385,8 @@
     "urn:li:activity:7539202585707159552",
     "urn:li:activity:7539086744240041984",
     "urn:li:activity:7539060971085111297",
-    "urn:li:activity:7539101411737894913"
+    "urn:li:activity:7539101411737894913",
+    "urn:li:activity:7539276913568104448"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3672,7 +3673,8 @@
     "arshi.bari@talentzone.ca",
     "jigyasa.pandey@consultstm.com",
     "recruiting@stradem.com",
-    "info@bravotime.it"
+    "info@bravotime.it",
+    "tarun.kumar@vaiticka.com"
   ],
   "contacted_details": [
     {
@@ -29334,7 +29336,7 @@
       "email": "tanvi.a@eniacsys.com",
       "thread_id": "1a27e61f0c4ae84f",
       "message_id": "1a27e61f0c4ae84f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-16T15:54:37+05:30",
       "v2": true,
@@ -29345,7 +29347,9 @@
       "tailor_action": "use",
       "subject": "AI Platform / Agent Platform\u2026 (C2H, PAN India) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 92
+      "fit_score": 92,
+      "followup_timestamp": "2026-12-17T18:02:39+05:30",
+      "followup_message_id": "1a283fd8102b3800"
     },
     {
       "urn": "urn:li:activity:7538909258701033472",
@@ -29353,7 +29357,7 @@
       "email": "hr@qualityeducation.in",
       "thread_id": "1a27e61f7f10ac68",
       "message_id": "1a27e61f7f10ac68",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-16T15:54:39+05:30",
       "v2": true,
@@ -29364,7 +29368,9 @@
       "tailor_action": "use",
       "subject": "Freelance Full-Stack Web\u2026 (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
-      "fit_score": 75
+      "fit_score": 75,
+      "followup_timestamp": "2026-12-17T18:02:41+05:30",
+      "followup_message_id": "1a283fd89e7543a9"
     },
     {
       "urn": "urn:li:activity:7538872718956503041",
@@ -29372,7 +29378,7 @@
       "email": "letsdocivilengg@gmail.com",
       "thread_id": "1a27e61ff88d1dc3",
       "message_id": "1a27e61ff88d1dc3",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-16T15:54:41+05:30",
       "v2": true,
@@ -29383,7 +29389,9 @@
       "tailor_action": "use",
       "subject": "AI Engineer (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-17T18:02:43+05:30",
+      "followup_message_id": "1a283fd93511ca33"
     },
     {
       "urn": "urn:li:activity:7538890676101591040",
@@ -29448,7 +29456,7 @@
       "email": "aditi.bhargava@oaktreecloud.com",
       "thread_id": "1a27e621fd9b8b31",
       "message_id": "1a27e621fd9b8b31",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-16T15:54:50+05:30",
       "v2": true,
@@ -29459,7 +29467,9 @@
       "tailor_action": "use",
       "subject": "Senior GPU Programmer / GPU\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
-      "fit_score": 75
+      "fit_score": 75,
+      "followup_timestamp": "2026-12-17T18:02:46+05:30",
+      "followup_message_id": "1a283fd9d32ec5b9"
     },
     {
       "urn": "urn:li:activity:7539196708874792960",
@@ -29650,6 +29660,25 @@
       "subject": "Data Scientist (Freelance, Da remoto) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
       "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7539276913568104448",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539276913568104448",
+      "email": "tarun.kumar@vaiticka.com",
+      "thread_id": "1a283fd771ba34dd",
+      "message_id": "1a283fd771ba34dd",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-17T18:02:36+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "DevOps Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "tailor_action": "use",
+      "subject": "DevOps Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
+      "fit_score": 75
     }
   ],
   "manual_listed": [
@@ -29888,6 +29917,14 @@
     {
       "id": "urn:li:activity:7539220190581137408",
       "ts": "2026-12-17T09:39:01.062161+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539271737134194688",
+      "ts": "2026-12-17T12:32:32.786656+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539279891343540224",
+      "ts": "2026-12-17T12:32:32.786656+00:00"
     }
   ]
 }
