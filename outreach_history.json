@@ -2386,7 +2386,12 @@
     "urn:li:activity:7539086744240041984",
     "urn:li:activity:7539060971085111297",
     "urn:li:activity:7539101411737894913",
-    "urn:li:activity:7539276913568104448"
+    "urn:li:activity:7539276913568104448",
+    "urn:li:activity:7539244298211471360",
+    "urn:li:activity:7539345480913412096",
+    "urn:li:activity:7539307022580707328",
+    "urn:li:activity:7539338207596011520",
+    "urn:li:activity:7539331894287601665"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3674,7 +3679,11 @@
     "jigyasa.pandey@consultstm.com",
     "recruiting@stradem.com",
     "info@bravotime.it",
-    "tarun.kumar@vaiticka.com"
+    "tarun.kumar@vaiticka.com",
+    "hema@adroitpeople.com",
+    "recruiters@confidentialhr.in",
+    "rakesh@eitprofessionals.com",
+    "rm4@transcendit.io"
   ],
   "contacted_details": [
     {
@@ -29679,6 +29688,101 @@
       "subject": "DevOps Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
       "fit_score": 75
+    },
+    {
+      "urn": "urn:li:activity:7539244298211471360",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539244298211471360",
+      "email": "hema@adroitpeople.com",
+      "thread_id": "1a2849a73c74f9a6",
+      "message_id": "1a2849a73c74f9a6",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-17T20:54:04+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Agentic AI Engineer / Architect",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Senior Agentic AI Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7539345480913412096",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539345480913412096",
+      "email": "recruiters@confidentialhr.in",
+      "thread_id": "1a2849a7abcdc246",
+      "message_id": "1a2849a7abcdc246",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-17T20:54:06+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Data Engineers / AI & ML Professionals",
+      "matched_skill": "Azure",
+      "resume_file": "resumes/generated/Adarsh_Bansal_MLEngineer_52e07f.docx",
+      "tailor_action": "create",
+      "subject": "Data Engineers / AI & ML\u2026 (Contract, PAN India) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
+      "fit_score": 75
+    },
+    {
+      "urn": "urn:li:activity:7539307022580707328",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539307022580707328",
+      "email": "jayasri.bhaskaran@timusconsulting.com",
+      "thread_id": "1a2849a827e1d50b",
+      "message_id": "1a2849a827e1d50b",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-17T20:54:08+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI/ML Engineer",
+      "matched_skill": "Machine Learning",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "AI/ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7539338207596011520",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539338207596011520",
+      "email": "rakesh@eitprofessionals.com",
+      "thread_id": "1a2849a8ac3309f1",
+      "message_id": "1a2849a8ac3309f1",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-17T20:54:10+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Audit & Traceability Engineer \u2013 AI/Agentic Automation",
+      "matched_skill": null,
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Audit & Traceability Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7539331894287601665",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539331894287601665",
+      "email": "rm4@transcendit.io",
+      "thread_id": "1a2849a93317e1c0",
+      "message_id": "1a2849a93317e1c0",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-17T20:54:12+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI Product Engineer",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "AI Product Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 85
     }
   ],
   "manual_listed": [
@@ -29925,6 +30029,26 @@
     {
       "id": "urn:li:activity:7539279891343540224",
       "ts": "2026-12-17T12:32:32.786656+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539343439646191616",
+      "ts": "2026-12-17T15:23:19.392510+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539333382246125569",
+      "ts": "2026-12-17T15:23:19.392510+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539339298635112448",
+      "ts": "2026-12-17T15:23:19.392510+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539328301857800192",
+      "ts": "2026-12-17T15:23:19.392510+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539343402153299968",
+      "ts": "2026-12-17T15:23:19.392510+00:00"
     }
   ]
 }
