@@ -2415,7 +2415,9 @@
     "urn:li:activity:7539618457248591872",
     "urn:li:activity:7539618103530434560",
     "urn:li:activity:7539617063078809601",
-    "urn:li:activity:7539646009451384832"
+    "urn:li:activity:7539646009451384832",
+    "urn:li:activity:7539618468560707585",
+    "urn:li:activity:7539628629111148544"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3720,7 +3722,8 @@
     "Varambujji85@gmail.com",
     "anusha@kelsaconsult.com",
     "Yashika.agarwal@brihatisglobal.com",
-    "quentin.navellou@neuralk-ai.com"
+    "quentin.navellou@neuralk-ai.com",
+    "arjun@araxservices.com"
   ],
   "contacted_details": [
     {
@@ -29725,7 +29728,7 @@
       "email": "tarun.kumar@vaiticka.com",
       "thread_id": "1a283fd771ba34dd",
       "message_id": "1a283fd771ba34dd",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-17T18:02:36+05:30",
       "v2": true,
@@ -29736,7 +29739,9 @@
       "tailor_action": "use",
       "subject": "DevOps Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh Bansal_CV_2026_CTM_ANM.pdf",
-      "fit_score": 75
+      "fit_score": 75,
+      "followup_timestamp": "2026-12-18T19:08:00+05:30",
+      "followup_message_id": "1a2895fb58bc5ba6"
     },
     {
       "urn": "urn:li:activity:7539244298211471360",
@@ -30206,7 +30211,7 @@
       "email": "Yashika.agarwal@brihatisglobal.com",
       "thread_id": "1a2890f5031fa4cd",
       "message_id": "1a2890f5031fa4cd",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-18T17:40:11+05:30",
       "v2": true,
@@ -30276,6 +30281,44 @@
       "subject": "Forward Deployed Engineer\u2026 (Freelance, Paris) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
       "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7539618468560707585",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539618468560707585",
+      "email": "Yashika.agarwal@brihatisglobal.com",
+      "thread_id": "1a2895fa4201619a",
+      "message_id": "1a2895fa4201619a",
+      "followed_up": true,
+      "source": "linkedin",
+      "timestamp": "2026-12-18T19:07:56+05:30",
+      "v2": true,
+      "kind": "reengage",
+      "role_title": "AI Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7539628629111148544",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539628629111148544",
+      "email": "arjun@araxservices.com",
+      "thread_id": "1a2895faa9f9198b",
+      "message_id": "1a2895faa9f9198b",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-18T19:07:58+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "UiPath Developer",
+      "matched_skill": "UiPath",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "UiPath Developer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 75
     }
   ],
   "manual_listed": [
@@ -30614,6 +30657,10 @@
     {
       "id": "urn:li:activity:7539657102714200064",
       "ts": "2026-12-18T12:09:43.089859+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539679158751371266",
+      "ts": "2026-12-18T13:37:44.894274+00:00"
     }
   ]
 }
