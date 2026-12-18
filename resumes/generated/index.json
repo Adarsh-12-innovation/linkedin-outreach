@@ -87,6 +87,11 @@
   "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|Bedrock|Kubernetes|Pinecone|Semantic Kernel#AI Architect": {
     "file": "resumes/generated/Adarsh_Bansal_AIArchitect_19d933.docx",
     "created": "2026-12-18T08:05:53+00:00",
+    "uses": 1
+  },
+  "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|RabbitMQ|Speech Recognition|TypeScript|Voice AI#AI Engineer": {
+    "file": "resumes/generated/Adarsh_Bansal_AIEngineer_18e14f.docx",
+    "created": "2026-12-18T08:06:00+00:00",
     "uses": 0
   }
 }
