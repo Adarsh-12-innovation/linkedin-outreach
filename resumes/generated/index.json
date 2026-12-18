@@ -82,6 +82,11 @@
   "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|Computer Vision|Kubernetes|OCR#": {
     "file": "resumes/generated/Adarsh_Bansal_AI_ML_7197c8.docx",
     "created": "2026-12-18T08:05:43+00:00",
+    "uses": 1
+  },
+  "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|Bedrock|Kubernetes|Pinecone|Semantic Kernel#AI Architect": {
+    "file": "resumes/generated/Adarsh_Bansal_AIArchitect_19d933.docx",
+    "created": "2026-12-18T08:05:53+00:00",
     "uses": 0
   }
 }
