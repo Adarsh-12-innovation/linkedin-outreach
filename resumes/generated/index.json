@@ -93,5 +93,10 @@
     "file": "resumes/generated/Adarsh_Bansal_AIEngineer_18e14f.docx",
     "created": "2026-12-18T08:06:00+00:00",
     "uses": 1
+  },
+  "Adarsh_Bansal_GenAI_Conversational_AI_Engineer|Bedrock Agents|Terraform#ML Engineer": {
+    "file": "resumes/generated/Adarsh_Bansal_MLEngineer_3bbb1f.docx",
+    "created": "2026-12-18T12:09:57+00:00",
+    "uses": 0
   }
 }
