@@ -2422,7 +2422,12 @@
     "urn:li:activity:7539777590111404032",
     "urn:li:activity:7539777284740927489",
     "urn:li:activity:7539742756760412160",
-    "urn:li:activity:7539956748976078848"
+    "urn:li:activity:7539956748976078848",
+    "urn:li:activity:7540001239636369408",
+    "urn:li:activity:7539774215022108672",
+    "urn:li:activity:7539787894547476480",
+    "urn:li:activity:7539742526254182400",
+    "urn:li:activity:7539737362998845440"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3732,7 +3737,10 @@
     "Swarnali@vloforcesolutions.com",
     "sarvans@lancesoft.com",
     "varambujji85@gmail.com",
-    "rekasenthilhr@outlook.com"
+    "rekasenthilhr@outlook.com",
+    "ks@cynosuretechnologies.com",
+    "shaik.imran@tekishub.us",
+    "saikumar@3coresystems.com"
   ],
   "contacted_details": [
     {
@@ -30460,6 +30468,101 @@
       "subject": "IT Consultants / Software Developers (C2H, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf",
       "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7540001239636369408",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540001239636369408",
+      "email": "nidhibalar754@gmail.com",
+      "thread_id": "1a28dfaa9709df76",
+      "message_id": "1a28dfaa9709df76",
+      "followed_up": true,
+      "source": "linkedin",
+      "timestamp": "2026-12-19T16:35:44+05:30",
+      "v2": true,
+      "kind": "reengage",
+      "role_title": "Senior ML Engineer",
+      "matched_skill": "PyTorch",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Senior ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7539774215022108672",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539774215022108672",
+      "email": "ankush@tekishub.com",
+      "thread_id": "1a28dfab00fd06af",
+      "message_id": "1a28dfab00fd06af",
+      "followed_up": true,
+      "source": "linkedin",
+      "timestamp": "2026-12-19T16:35:46+05:30",
+      "v2": true,
+      "kind": "reengage",
+      "role_title": "Senior React Developer with Python and Agentic AI Experience",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AgenticAIEngineer_476692.docx",
+      "tailor_action": "create",
+      "subject": "Senior React Developer with\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7539787894547476480",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539787894547476480",
+      "email": "ks@cynosuretechnologies.com",
+      "thread_id": "1a28dfab96469852",
+      "message_id": "1a28dfab96469852",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-19T16:35:48+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior React Developer (Python & Agentic AI Mandatory)",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Senior React Developer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7539742526254182400",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539742526254182400",
+      "email": "shaik.imran@tekishub.us",
+      "thread_id": "1a28dfac3b403a25",
+      "message_id": "1a28dfac3b403a25",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-19T16:35:50+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Agentic AI Architect - Healthcare",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AgenticAIEngineer_2c5ff8.docx",
+      "tailor_action": "create",
+      "subject": "Agentic AI Architect\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7539737362998845440",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539737362998845440",
+      "email": "saikumar@3coresystems.com",
+      "thread_id": "1a28dfacaadfe62b",
+      "message_id": "1a28dfacaadfe62b",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-19T16:35:53+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Lead AI Engineer",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIEngineer_82c4ef.docx",
+      "tailor_action": "create",
+      "subject": "Lead AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 90
     }
   ],
   "manual_listed": [
@@ -30854,6 +30957,30 @@
     {
       "id": "urn:li:activity:7539844526299856896",
       "ts": "2026-12-19T09:19:39.910149+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540005880742842368",
+      "ts": "2026-12-19T11:05:07.956731+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540005653277302785",
+      "ts": "2026-12-19T11:05:07.956731+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540005340248137728",
+      "ts": "2026-12-19T11:05:07.956731+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539942025622839296",
+      "ts": "2026-12-19T11:05:07.956731+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539942842585059328",
+      "ts": "2026-12-19T11:05:07.956731+00:00"
+    },
+    {
+      "id": "urn:li:activity:7539941291825213440",
+      "ts": "2026-12-19T11:05:07.956731+00:00"
     }
   ]
 }
