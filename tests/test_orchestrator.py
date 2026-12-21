@@ -302,22 +302,94 @@ def test_phrase_respects_page_cap_and_counts_pages(no_sleep):
     assert len(got) == 60 and s.calls == 3 and stats["pages"] == 3
 
 
-def test_run_page_budget_caps_later_phrases(monkeypatch):
+def _page_budget_run(monkeypatch, phrases, per_phrase, per_run, used):
+    """Run fetch_all_search_results with a fake search that uses `used(phrase, share)` pages."""
     monkeypatch.setitem(so.CONFIG, "MAX_POSTS_PER_RUN", 1000)
-    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a", "b", "c"])
-    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_PHRASE", 4)
-    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_RUN", 6)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", phrases)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_PHRASE", per_phrase)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_RUN", per_run)
     monkeypatch.setattr(so, "_human_delay", lambda *a: None)
     caps, n = [], iter(range(10**12, 10**13))
 
     def fake_search(session, phrase, seen_ids, limit=None, prior_ids=None, max_pages=None, stats=None):
         caps.append(max_pages)
-        stats["pages"] += max_pages
+        k = used(phrase, max_pages)
+        stats["pages"] += k
+        stats["end"] = "page_cap" if k == max_pages else "caught_up"
         return [{"post_urn": f"urn:li:activity:{next(n)}"}]
 
     monkeypatch.setattr(so, "search_linkedin_posts", fake_search)
     so.fetch_all_search_results(object(), {"contacted_urns": []})
-    assert caps == [4, 2]  # "c" skipped: run page budget spent
+    return caps
+
+
+def test_page_budget_is_shared_fairly_and_rolls_forward(monkeypatch):
+    # 8 pages over 4 phrases = 2 each; "a" stops after 1 page, so its spare page rolls forward
+    caps = _page_budget_run(monkeypatch, ["a", "b", "c", "d"], 4, 8,
+                            lambda p, share: 1 if p == "a" else share)
+    assert caps == [2, 3, 2, 2]
+
+
+def test_every_phrase_gets_pages_even_when_early_ones_use_their_cap(monkeypatch):
+    caps = _page_budget_run(monkeypatch, ["a", "b", "c"], 5, 6, lambda p, share: share)
+    assert caps == [2, 2, 2]  # first-come would have been [5, 1] and skipped "c"
+
+
+def test_per_phrase_cap_still_applies(monkeypatch):
+    caps = _page_budget_run(monkeypatch, ["a", "b"], 3, 25, lambda p, share: share)
+    assert caps == [3, 3]
+
+
+def test_phrase_coverage_is_recorded_and_truncation_flagged(monkeypatch):
+    _page_budget_run(monkeypatch, ["a", "b"], 4, 8, lambda p, share: share if p == "a" else 1)
+    rows = {r["phrase"]: r for r in so.LAST_SEARCH_STATS}
+    assert rows["a"]["end"] == "page_cap" and rows["a"]["pages"] == 4
+    assert rows["b"]["end"] == "caught_up"
+    text = so.phrase_coverage_text(so.LAST_SEARCH_STATS)
+    assert "possibly truncated" in text and "1 phrase(s) may have unread posts: a" in text
+
+
+def test_phrases_skipped_by_post_budget_are_reported(monkeypatch):
+    monkeypatch.setitem(so.CONFIG, "MAX_POSTS_PER_RUN", 1)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a", "b"])
+    monkeypatch.setattr(so, "_human_delay", lambda *a: None)
+    monkeypatch.setattr(so, "search_linkedin_posts",
+                        lambda s, p, seen, limit=None, stats=None, **kw:
+                        stats.update(end="post_share") or [{"post_urn": "urn:li:activity:1000000000001"}])
+    so.fetch_all_search_results(object(), {"contacted_urns": []})
+    assert [r["end"] for r in so.LAST_SEARCH_STATS] == ["post_share", "skipped"]
+
+
+@pytest.mark.parametrize("pages, limit, max_pages, prior, end", [
+    ([_page(_ids(0, 20)), _page(_ids(20, 20))], 100, 2, set(), "page_cap"),
+    ([_page(_ids(0, 20)), _page(_ids(20, 20))], 10, 5, set(), "post_share"),
+    ([_page(_ids(0, 20)), _page(_ids(20, 3), token=None)], 100, 5, set(), "exhausted"),
+    ([_page(_ids(0, 20))], 100, 5, set(_ids(0, 20)), "caught_up"),
+    ([], 100, 5, set(), "exhausted"),
+])
+def test_search_reports_why_a_phrase_stopped(no_sleep, pages, limit, max_pages, prior, end):
+    stats = {"pages": 0}
+    so.search_linkedin_posts(_Session(pages), "x", set(prior), limit=limit, prior_ids=prior,
+                             max_pages=max_pages, stats=stats)
+    assert stats["end"] == end
+
+
+def test_search_reports_request_errors(no_sleep):
+    class Bad:
+        def get(self, url, timeout=20):
+            raise ConnectionError("down")
+    stats = {"pages": 0}
+    assert so.search_linkedin_posts(Bad(), "x", set(), limit=10, max_pages=3, stats=stats) == []
+    assert stats["end"] == "error"
+
+
+def test_phrase_stats_are_appended(tmp_path):
+    p = tmp_path / "stats.jsonl"
+    row = {"phrase": "a", "pages": 1, "page_share": 3, "new": 4, "post_share": 34, "end": "caught_up"}
+    so.save_phrase_stats([row], datetime(2026, 12, 21, tzinfo=timezone.utc), p)
+    so.save_phrase_stats([row], datetime(2026, 12, 22, tzinfo=timezone.utc), p)
+    lines = [json.loads(x) for x in p.read_text(encoding="utf-8").splitlines()]
+    assert len(lines) == 2 and lines[0]["phrases"] == [row]
 
 
 def test_prior_run_posts_are_skipped(monkeypatch):

@@ -128,7 +128,7 @@ CONFIG = {
     ],
     "SEARCH_QUERYID": "voyagerSearchDashClusters.05111e1b90ee7fea15bebe9f9410ced9",
     "SEARCH_MAX_PAGES_PER_PHRASE": int(os.getenv("SEARCH_MAX_PAGES_PER_PHRASE") or 5),
-    "SEARCH_MAX_PAGES_PER_RUN": int(os.getenv("SEARCH_MAX_PAGES_PER_RUN") or 40),  # ~8 min of page gaps
+    "SEARCH_MAX_PAGES_PER_RUN": int(os.getenv("SEARCH_MAX_PAGES_PER_RUN") or 25),  # ~5 min of page gaps
     "MAX_POSTS_PER_RUN": int(os.getenv("MAX_POSTS_PER_RUN") or 50),
     "EXCLUDED_DOMAINS": [d.strip().lower() for d in os.getenv("EXCLUDED_DOMAINS", "").split(",") if d.strip()],
 }
@@ -313,6 +313,15 @@ def _normalize_seen_urns(seen_urns: set) -> set:
 
 
 CAUGHT_UP_SHARE = 2 / 3  # a page this full of earlier-run posts means the rest is older and already seen
+END_REASONS = {
+    "caught_up": "caught up with earlier runs",
+    "exhausted": "no more results in the past 24 h",
+    "page_cap": "hit its page share before catching up, more posts likely unread",
+    "post_share": "hit its new-post share before catching up, more posts likely unread",
+    "error": "request failed",
+    "auth": "LinkedIn auth failed",
+}
+TRUNCATED = {"page_cap", "post_share"}
 
 
 def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None = None,
@@ -323,7 +332,8 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
     Pages until one of: `limit` NEW posts collected (already-seen posts don't count), `max_pages`
     pages read, or a page made mostly of posts from earlier runs (`prior_ids`) — newest-first, so
     everything after it was covered by the previous run. Pagination gaps (8-15s) and request jitter.
-    `stats["pages"]` is incremented per page requested.
+    `stats["pages"]` is incremented per page requested; `stats["end"]` says why the phrase stopped
+    (see END_REASONS). "page_cap" / "post_share" mean newer-than-last-run posts may remain unread.
     """
     graphql_base = "https://www.linkedin.com/voyager/api/graphql"
     query_id = CONFIG["SEARCH_QUERYID"]
@@ -335,6 +345,12 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
     pagination_token = None
     start_offset = 0
     pages = 0
+    end = "post_share" if max_posts_limit <= 0 else "page_cap"
+
+    def _done(reason):
+        if stats is not None:
+            stats["end"] = reason
+        return results[:max_posts_limit]
 
     while len(results) < max_posts_limit and pages < max_pages:
         pages += 1
@@ -369,10 +385,10 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
                 log.error(f"  Auth error ({status}) — li_at + JSESSIONID likely expired.")
                 session._auth_failed = True
                 send_linkedin_auth_error_notification(status)
-                return results
-            if status != 200: break
+                return _done("auth")
+            if status != 200: return _done("error")
             data = resp.json()
-        except: break
+        except Exception: return _done("error")
 
         # ── EXTRACT DATA DIRECTLY ──
         # Map URNs to their text content within the same response
@@ -412,7 +428,7 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
 
         find_results(data)
 
-        if not page_results: break
+        if not page_results: return _done("exhausted")
 
         new_on_page = 0
         for res in page_results:
@@ -441,7 +457,7 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
                  f"({new_on_page} new, {from_prior} from earlier runs)")
         if from_prior >= CAUGHT_UP_SHARE * len(page_results):
             log.info("    Caught up with earlier runs; older posts were already seen.")
-            break
+            return _done("caught_up")
 
         # ── FIND PAGINATION TOKEN ──
         next_token = None
@@ -456,28 +472,30 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
                 for i in obj: find_token(i)
         find_token(data)
 
-        if not next_token and len(page_results) < 5: break
-        
+        if not next_token and len(page_results) < 5: return _done("exhausted")
+
         # ── PREPARE NEXT CALL ──
         pagination_token = next_token
         start_offset += len(page_results)
 
-        if len(results) >= max_posts_limit or pages >= max_pages: break
+        if len(results) >= max_posts_limit: return _done("post_share")
+        if pages >= max_pages: return _done("page_cap")
 
         # THE PAGINATION GAP: Simulate reading time (8-15s)
         gap = random.uniform(8.0, 15.0)
         log.info(f"    Simulating reading time... ({gap:.1f}s delay)")
         time.sleep(gap)
 
-    return results[:max_posts_limit]
+    return _done(end)
 
 def fetch_all_search_results(session, history: dict, prior_ids: set | None = None) -> list[dict]:
     """
     Run all configured search phrases and collect unique new post URNs.
-    Phrases share the MAX_POSTS_PER_RUN budget of NEW posts: each gets ceil(remaining / phrases_left),
-    so unused budget rolls forward to later phrases. Pages are capped per phrase
-    (SEARCH_MAX_PAGES_PER_PHRASE) and per run (SEARCH_MAX_PAGES_PER_RUN). `prior_ids` are posts
-    fetched by earlier runs: skipped, and used to stop a phrase once it has caught up.
+    Phrases share two budgets the same way — the MAX_POSTS_PER_RUN budget of NEW posts and the
+    SEARCH_MAX_PAGES_PER_RUN page budget: each phrase gets ceil(left / phrases_left), so whatever a
+    phrase doesn't use rolls forward to later ones. SEARCH_MAX_PAGES_PER_PHRASE caps any single
+    phrase. `prior_ids` are posts fetched by earlier runs: skipped, and used to stop a phrase once it
+    has caught up. Per-phrase outcomes are kept in LAST_SEARCH_STATS.
     """
     prior_ids = set(prior_ids or ())
     seen_ids = _normalize_seen_urns(set(history.get("contacted_urns", []))) | prior_ids
@@ -485,6 +503,8 @@ def fetch_all_search_results(session, history: dict, prior_ids: set | None = Non
     budget = CONFIG["MAX_POSTS_PER_RUN"]
     page_budget = CONFIG["SEARCH_MAX_PAGES_PER_RUN"]
     stats = {"pages": 0}
+    per_phrase = LAST_SEARCH_STATS
+    per_phrase.clear()
 
     phrases = CONFIG["SEARCH_PHRASES"]
     for i, phrase in enumerate(phrases):
@@ -496,14 +516,20 @@ def fetch_all_search_results(session, history: dict, prior_ids: set | None = Non
         if pages_left <= 0:
             log.info("  Page budget (SEARCH_MAX_PAGES_PER_RUN) used up; skipping remaining phrases.")
             break
-        share = -(-remaining // (len(phrases) - i))  # ceil
-        max_pages = min(CONFIG["SEARCH_MAX_PAGES_PER_PHRASE"], pages_left)
+        phrases_left = len(phrases) - i
+        share = -(-remaining // phrases_left)  # ceil
+        max_pages = min(CONFIG["SEARCH_MAX_PAGES_PER_PHRASE"], -(-pages_left // phrases_left))
         log.info(f"\n  Searching: \"{phrase}\" (sorted by latest, budget {share} of {remaining}, "
-                 f"up to {max_pages} pages)...")
+                 f"{max_pages} of {pages_left} pages)...")
+        before = stats["pages"]
+        stats.pop("end", None)
         phrase_results = search_linkedin_posts(session, phrase, seen_ids, limit=share,
                                                prior_ids=prior_ids, max_pages=max_pages, stats=stats)
         all_results.extend(phrase_results)
-        log.info(f"  \"{phrase}\": {len(phrase_results)} new posts")
+        end = stats.get("end", "exhausted")
+        per_phrase.append({"phrase": phrase, "pages": stats["pages"] - before, "page_share": max_pages,
+                           "new": len(phrase_results), "post_share": share, "end": end})
+        log.info(f"  \"{phrase}\": {len(phrase_results)} new posts — {END_REASONS.get(end, end)}")
         if getattr(session, "_auth_failed", False):
             log.error("  LinkedIn auth failed; skipping remaining phrases.")
             break
@@ -516,7 +542,41 @@ def fetch_all_search_results(session, history: dict, prior_ids: set | None = Non
         if m: unique[m.group(1)] = r
 
     log.info(f"\n  Total unique new posts across all phrases: {len(unique)} ({stats['pages']} pages read)")
+    searched = {p["phrase"] for p in per_phrase}
+    for p in phrases:
+        if p not in searched:
+            per_phrase.append({"phrase": p, "pages": 0, "page_share": 0, "new": 0, "post_share": 0,
+                               "end": "skipped"})
+    log.info(phrase_coverage_text(per_phrase))
     return list(unique.values())
+
+
+LAST_SEARCH_STATS: list[dict] = []
+PHRASE_STATS_PATH = Path("v2/.cache/phrase_stats.jsonl")  # one line per real run, for tuning phrases
+
+
+def phrase_coverage_text(rows: list[dict]) -> str:
+    """Per-phrase table for the log; flags phrases that stopped with posts likely left unread."""
+    lines = ["  Phrase coverage (pages used/share, new posts, why it stopped):"]
+    for r in rows:
+        flag = "  <- possibly truncated" if r["end"] in TRUNCATED else ""
+        why = "skipped, run budget spent" if r["end"] == "skipped" else END_REASONS.get(r["end"], r["end"])
+        lines.append(f"    {r['phrase']:<30} {r['pages']}/{r['page_share']} pages, {r['new']:>3} new — {why}{flag}")
+    cut = [r["phrase"] for r in rows if r["end"] in TRUNCATED or r["end"] == "skipped"]
+    if cut:
+        lines.append(f"  {len(cut)} phrase(s) may have unread posts: {', '.join(cut)}")
+    return "\n".join(lines)
+
+
+def save_phrase_stats(rows: list[dict], now: datetime, path: Path = PHRASE_STATS_PATH) -> None:
+    if not rows:
+        return
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        with path.open("a", encoding="utf-8") as f:
+            f.write(json.dumps({"ts": now.isoformat(), "phrases": rows}) + "\n")
+    except OSError as e:
+        log.warning(f"  Could not write {path}: {e}")
 
 
 # ═══════════════════════════════════════════════
@@ -1628,6 +1688,8 @@ def fetch_linkedin(ctx: dict) -> list[dict]:
     # Decoy disabled — extra API calls trigger session invalidation
     prior = set(load_seen(SEEN_PATH, datetime.now(timezone.utc)))
     results = fetch_all_search_results(session, ctx["history"], prior_ids=prior)
+    if not ctx.get("dry_run"):
+        save_phrase_stats(LAST_SEARCH_STATS, datetime.now(timezone.utc))
     return fetch_all_post_contents(session, results)
 
 
