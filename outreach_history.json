@@ -2443,7 +2443,11 @@
     "urn:li:activity:7540649067308072960",
     "urn:li:activity:7540678083830525952",
     "urn:li:activity:7540662051103457280",
-    "urn:li:activity:7540401791256035328"
+    "urn:li:activity:7540401791256035328",
+    "urn:li:activity:7540739054015758336",
+    "urn:li:activity:7540722960135872512",
+    "urn:li:activity:7540698334664151040",
+    "urn:li:activity:7540710598175567872"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3767,7 +3771,11 @@
     "hafiz@dwttechnology.com",
     "pranay.d@vorizoit.com",
     "rithanya.v@hclguvi.com",
-    "shravani.v@martinettetechnologies.com"
+    "shravani.v@martinettetechnologies.com",
+    "chetan.kamble@pletratech.com",
+    "hr@aeonovatech.com",
+    "Ritik@brightsol.ai",
+    "deepa.dsouza@teliolabs.com"
   ],
   "contacted_details": [
     {
@@ -30903,6 +30911,82 @@
       "subject": "Full Stack AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
       "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7540739054015758336",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540739054015758336",
+      "email": "chetan.kamble@pletratech.com",
+      "thread_id": "1a298603dec96768",
+      "message_id": "1a298603dec96768",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T17:02:54+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Full-Stack Software Engineer \u2013 Applied AI",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIEngineer_3ae5e0.docx",
+      "tailor_action": "use",
+      "subject": "Full-Stack Software Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 92
+    },
+    {
+      "urn": "urn:li:activity:7540722960135872512",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540722960135872512",
+      "email": "hr@aeonovatech.com",
+      "thread_id": "1a29860440d0e503",
+      "message_id": "1a29860440d0e503",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T17:02:56+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Palantir Foundry Full Stack Engineer",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AI_ML_144849.docx",
+      "tailor_action": "use",
+      "subject": "Palantir Foundry Full Stack\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7540698334664151040",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540698334664151040",
+      "email": "Ritik@brightsol.ai",
+      "thread_id": "1a298604cf2a2b20",
+      "message_id": "1a298604cf2a2b20",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T17:02:57+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Data Scientist",
+      "matched_skill": "Machine Learning",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Senior Data Scientist (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7540710598175567872",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540710598175567872",
+      "email": "deepa.dsouza@teliolabs.com",
+      "thread_id": "1a2986053e64a822",
+      "message_id": "1a2986053e64a822",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T17:02:59+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Lead DevOps Engineer",
+      "matched_skill": "GCP",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AI_ML_7197c8.docx",
+      "tailor_action": "use",
+      "subject": "Lead DevOps Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 75
     }
   ],
   "manual_listed": [
@@ -31373,6 +31457,18 @@
     {
       "id": "urn:li:activity:7540551765981659136",
       "ts": "2026-12-21T09:07:26.777975+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540723344430628864",
+      "ts": "2026-12-21T11:32:35.462001+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540719557133660160",
+      "ts": "2026-12-21T11:32:35.462001+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540739031274303488",
+      "ts": "2026-12-21T11:32:35.462001+00:00"
     }
   ]
 }
