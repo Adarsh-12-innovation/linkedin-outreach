@@ -235,7 +235,7 @@ def test_phrase_budget_is_split_and_rolls_forward(monkeypatch):
     monkeypatch.setattr(so, "_human_delay", lambda *a: None)
     limits, n = [], iter(range(10**12, 10**13))
 
-    def fake_search(session, phrase, seen_ids, limit=None):
+    def fake_search(session, phrase, seen_ids, limit=None, **kw):
         limits.append(limit)
         got = 5 if phrase == "a" else limit  # "a" under-uses its share
         return [{"post_urn": f"urn:li:activity:{next(n)}"} for _ in range(got)]
@@ -243,6 +243,95 @@ def test_phrase_budget_is_split_and_rolls_forward(monkeypatch):
     monkeypatch.setattr(so, "search_linkedin_posts", fake_search)
     so.fetch_all_search_results(object(), {"contacted_urns": []})
     assert limits == [20, 24, 24, 24, 23]
+
+
+# ── per-phrase paging ──
+
+class _SearchResp:
+    def __init__(self, data):
+        self.status_code, self._data = 200, data
+
+    def json(self):
+        return self._data
+
+
+def _page(ids, token="tok"):
+    return {"included": [{"$type": "com.linkedin.voyager.dash.feed.Update",
+                          "entityUrn": f"urn:li:fsd_update:(urn:li:activity:{i},X)",
+                          "commentary": {"text": {"text": f"post {i}"}}} for i in ids],
+            "data": {"elements": [{"*update": f"urn:li:fsd_update:(urn:li:activity:{i},X)"} for i in ids],
+                     "paginationToken": token}}
+
+
+class _Session:
+    def __init__(self, pages):
+        self.pages, self.calls = list(pages), 0
+
+    def get(self, url, timeout=20):
+        self.calls += 1
+        return _SearchResp(self.pages.pop(0) if self.pages else {"included": [], "data": {}})
+
+
+def _ids(start, n):
+    return [str(10**12 + start + k) for k in range(n)]
+
+
+@pytest.fixture
+def no_sleep(monkeypatch):
+    monkeypatch.setattr(so.time, "sleep", lambda s: None)
+
+
+def test_seen_posts_do_not_use_up_the_phrase_budget(no_sleep):
+    s = _Session([_page(_ids(0, 20)), _page(_ids(20, 20))])
+    seen = set(_ids(0, 20))  # page 1 already found by an earlier phrase in this run
+    got = so.search_linkedin_posts(s, "x", seen, limit=15, max_pages=5)
+    assert len(got) == 15 and s.calls == 2
+
+
+def test_phrase_stops_when_caught_up_with_earlier_runs(no_sleep):
+    prior = set(_ids(5, 15))  # 15 of page 1's 20 were fetched by the previous run
+    s = _Session([_page(_ids(0, 20)), _page(_ids(20, 20))])
+    got = so.search_linkedin_posts(s, "x", set(prior), limit=100, prior_ids=prior, max_pages=5)
+    assert len(got) == 5 and s.calls == 1
+
+
+def test_phrase_respects_page_cap_and_counts_pages(no_sleep):
+    s = _Session([_page(_ids(k * 20, 20)) for k in range(6)])
+    stats = {"pages": 0}
+    got = so.search_linkedin_posts(s, "x", set(), limit=1000, max_pages=3, stats=stats)
+    assert len(got) == 60 and s.calls == 3 and stats["pages"] == 3
+
+
+def test_run_page_budget_caps_later_phrases(monkeypatch):
+    monkeypatch.setitem(so.CONFIG, "MAX_POSTS_PER_RUN", 1000)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a", "b", "c"])
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_PHRASE", 4)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_RUN", 6)
+    monkeypatch.setattr(so, "_human_delay", lambda *a: None)
+    caps, n = [], iter(range(10**12, 10**13))
+
+    def fake_search(session, phrase, seen_ids, limit=None, prior_ids=None, max_pages=None, stats=None):
+        caps.append(max_pages)
+        stats["pages"] += max_pages
+        return [{"post_urn": f"urn:li:activity:{next(n)}"}]
+
+    monkeypatch.setattr(so, "search_linkedin_posts", fake_search)
+    so.fetch_all_search_results(object(), {"contacted_urns": []})
+    assert caps == [4, 2]  # "c" skipped: run page budget spent
+
+
+def test_prior_run_posts_are_skipped(monkeypatch):
+    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a"])
+    got = {}
+
+    def fake_search(session, phrase, seen_ids, limit=None, prior_ids=None, **kw):
+        got["seen"], got["prior"] = set(seen_ids), prior_ids
+        return []
+
+    monkeypatch.setattr(so, "search_linkedin_posts", fake_search)
+    so.fetch_all_search_results(object(), {"contacted_urns": ["urn:li:activity:1111111111111"]},
+                                prior_ids={"2222222222222"})
+    assert got["seen"] == {"1111111111111", "2222222222222"} and got["prior"] == {"2222222222222"}
 
 
 def test_dry_run_flag_implies_no_git_sync(monkeypatch):

@@ -68,6 +68,7 @@ from v2.htmlmail import body_part  # noqa: E402
 from v2.publish import publish_variant, resume_url  # noqa: E402
 from v2.replies import classify_thread, metrics, metrics_text  # noqa: E402
 from v2.resume_index import ROOT as RESUME_ROOT, relative_index, root_docx_paths  # noqa: E402
+from v2.seen import DEFAULT_PATH as SEEN_DEFAULT, load_seen, remember  # noqa: E402
 from v2.tailor import APPROVED_PATH, attachment_name, load_variants, role_family  # noqa: E402
 from v2.throttle import decide_recipient, in_send_window, queue_load, queue_save, recipient_log  # noqa: E402
 
@@ -127,6 +128,7 @@ CONFIG = {
     ],
     "SEARCH_QUERYID": "voyagerSearchDashClusters.05111e1b90ee7fea15bebe9f9410ced9",
     "SEARCH_MAX_PAGES_PER_PHRASE": int(os.getenv("SEARCH_MAX_PAGES_PER_PHRASE") or 5),
+    "SEARCH_MAX_PAGES_PER_RUN": int(os.getenv("SEARCH_MAX_PAGES_PER_RUN") or 40),  # ~8 min of page gaps
     "MAX_POSTS_PER_RUN": int(os.getenv("MAX_POSTS_PER_RUN") or 50),
     "EXCLUDED_DOMAINS": [d.strip().lower() for d in os.getenv("EXCLUDED_DOMAINS", "").split(",") if d.strip()],
 }
@@ -135,6 +137,7 @@ DRYRUN_DIR = Path("v2/.cache/dryrun_variants")
 DRYRUN_OUT = Path("v2/.cache/dryrun")  # run logs / WhatsApp queue of dry and test runs (gitignored)
 CLASSIFY_BATCH = 10
 PENDING_PATH = Path("v2/.cache/pending_classify.json")  # failed classify batches, retried next run
+SEEN_PATH = SEEN_DEFAULT  # posts fetched by earlier real runs (3 days)
 PENDING_MAX_AGE = timedelta(hours=48)
 PENDING_MAX_RETRY = 50                  # pending posts retried per run (oldest first); the rest stay stored
 MANUAL_MAX = 20                         # manual-list entries shown per summary (top by fit)
@@ -309,24 +312,34 @@ def _normalize_seen_urns(seen_urns: set) -> set:
     return ids
 
 
-def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None = None) -> list[dict]:
+CAUGHT_UP_SHARE = 2 / 3  # a page this full of earlier-run posts means the rest is older and already seen
+
+
+def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None = None,
+                          prior_ids: set | None = None, max_pages: int | None = None,
+                          stats: dict | None = None) -> list[dict]:
     """
-    Search LinkedIn content posts by keyword phrase, sorted by 'latest'.
-    Directly extracts post content from GraphQL to minimize API calls.
-    Implements: Respects MAX_POSTS_PER_RUN, Pagination Gaps (8-15s), and Request Jitter.
+    Search LinkedIn content posts by keyword phrase, sorted by 'latest' (past 24 h).
+    Pages until one of: `limit` NEW posts collected (already-seen posts don't count), `max_pages`
+    pages read, or a page made mostly of posts from earlier runs (`prior_ids`) — newest-first, so
+    everything after it was covered by the previous run. Pagination gaps (8-15s) and request jitter.
+    `stats["pages"]` is incremented per page requested.
     """
     graphql_base = "https://www.linkedin.com/voyager/api/graphql"
     query_id = CONFIG["SEARCH_QUERYID"]
-    
-    # Respect the dynamic limit from CONFIG
+
     max_posts_limit = CONFIG["MAX_POSTS_PER_RUN"] if limit is None else limit
+    max_pages = CONFIG["SEARCH_MAX_PAGES_PER_PHRASE"] if max_pages is None else max_pages
+    prior_ids = prior_ids or set()
     results = []
     pagination_token = None
-    total_fetched = 0
     start_offset = 0
+    pages = 0
 
-    # Continue searching until we hit the total limit for this run
-    while total_fetched < max_posts_limit:
+    while len(results) < max_posts_limit and pages < max_pages:
+        pages += 1
+        if stats is not None:
+            stats["pages"] = stats.get("pages", 0) + 1
         # REQUEST JITTER: Randomize count around 20 (Max results per page)
         current_batch_size = random.randint(18, 22)
         
@@ -423,7 +436,12 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
                 seen_ids.add(act_id)
                 new_on_page += 1
 
-        log.info(f"  Search '{phrase}': {len(page_results)} items ({new_on_page} new)")
+        from_prior = sum(r["id"] in prior_ids for r in page_results)
+        log.info(f"  Search '{phrase}' page {pages}: {len(page_results)} items "
+                 f"({new_on_page} new, {from_prior} from earlier runs)")
+        if from_prior >= CAUGHT_UP_SHARE * len(page_results):
+            log.info("    Caught up with earlier runs; older posts were already seen.")
+            break
 
         # ── FIND PAGINATION TOKEN ──
         next_token = None
@@ -443,9 +461,8 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
         # ── PREPARE NEXT CALL ──
         pagination_token = next_token
         start_offset += len(page_results)
-        total_fetched += len(page_results)
-        
-        if total_fetched >= max_posts_limit or len(results) >= max_posts_limit: break
+
+        if len(results) >= max_posts_limit or pages >= max_pages: break
 
         # THE PAGINATION GAP: Simulate reading time (8-15s)
         gap = random.uniform(8.0, 15.0)
@@ -454,16 +471,20 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
 
     return results[:max_posts_limit]
 
-def fetch_all_search_results(session, history: dict) -> list[dict]:
+def fetch_all_search_results(session, history: dict, prior_ids: set | None = None) -> list[dict]:
     """
     Run all configured search phrases and collect unique new post URNs.
-    Phrases share the MAX_POSTS_PER_RUN budget: each gets ceil(remaining / phrases_left),
-    so unused budget rolls forward to later phrases.
+    Phrases share the MAX_POSTS_PER_RUN budget of NEW posts: each gets ceil(remaining / phrases_left),
+    so unused budget rolls forward to later phrases. Pages are capped per phrase
+    (SEARCH_MAX_PAGES_PER_PHRASE) and per run (SEARCH_MAX_PAGES_PER_RUN). `prior_ids` are posts
+    fetched by earlier runs: skipped, and used to stop a phrase once it has caught up.
     """
-    seen_urns = set(history.get("contacted_urns", []))
-    seen_ids = _normalize_seen_urns(seen_urns)
+    prior_ids = set(prior_ids or ())
+    seen_ids = _normalize_seen_urns(set(history.get("contacted_urns", []))) | prior_ids
     all_results = []
     budget = CONFIG["MAX_POSTS_PER_RUN"]
+    page_budget = CONFIG["SEARCH_MAX_PAGES_PER_RUN"]
+    stats = {"pages": 0}
 
     phrases = CONFIG["SEARCH_PHRASES"]
     for i, phrase in enumerate(phrases):
@@ -471,9 +492,16 @@ def fetch_all_search_results(session, history: dict) -> list[dict]:
         if remaining <= 0:
             log.info("  Post budget (MAX_POSTS_PER_RUN) used up; skipping remaining phrases.")
             break
+        pages_left = page_budget - stats["pages"]
+        if pages_left <= 0:
+            log.info("  Page budget (SEARCH_MAX_PAGES_PER_RUN) used up; skipping remaining phrases.")
+            break
         share = -(-remaining // (len(phrases) - i))  # ceil
-        log.info(f"\n  Searching: \"{phrase}\" (sorted by latest, budget {share} of {remaining})...")
-        phrase_results = search_linkedin_posts(session, phrase, seen_ids, limit=share)
+        max_pages = min(CONFIG["SEARCH_MAX_PAGES_PER_PHRASE"], pages_left)
+        log.info(f"\n  Searching: \"{phrase}\" (sorted by latest, budget {share} of {remaining}, "
+                 f"up to {max_pages} pages)...")
+        phrase_results = search_linkedin_posts(session, phrase, seen_ids, limit=share,
+                                               prior_ids=prior_ids, max_pages=max_pages, stats=stats)
         all_results.extend(phrase_results)
         log.info(f"  \"{phrase}\": {len(phrase_results)} new posts")
         if getattr(session, "_auth_failed", False):
@@ -487,7 +515,7 @@ def fetch_all_search_results(session, history: dict) -> list[dict]:
         m = re.search(r"(\d{10,})", r["post_urn"])
         if m: unique[m.group(1)] = r
 
-    log.info(f"\n  Total unique new posts across all phrases: {len(unique)}")
+    log.info(f"\n  Total unique new posts across all phrases: {len(unique)} ({stats['pages']} pages read)")
     return list(unique.values())
 
 
@@ -1598,8 +1626,19 @@ def fetch_linkedin(ctx: dict) -> list[dict]:
     session = create_linkedin_session(use_cffi=ctx.get("use_cffi", False))
     ctx["linkedin_session"] = session  # reused by the x-ray source
     # Decoy disabled — extra API calls trigger session invalidation
-    results = fetch_all_search_results(session, ctx["history"])
+    prior = set(load_seen(SEEN_PATH, datetime.now(timezone.utc)))
+    results = fetch_all_search_results(session, ctx["history"], prior_ids=prior)
     return fetch_all_post_contents(session, results)
+
+
+def remember_seen(posts: list[dict], now: datetime) -> None:
+    """Record fetched LinkedIn posts so later runs skip them (real runs only)."""
+    urns = [p.get("post_urn") for p in posts if p.get("source", "linkedin") == "linkedin"]
+    if urns:
+        try:
+            remember(urns, now, SEEN_PATH)
+        except OSError as e:
+            log.warning(f"  Could not update {SEEN_PATH}: {e}")
 
 
 def fetch_hn(ctx: dict) -> list[dict]:
@@ -1909,7 +1948,10 @@ def main():
     if pending:
         log.info(f"  Retrying {len(pending)} posts from failed classify batches.")
     to_classify = pending + stage1_passed
+    real = not args.replay_results and not args.dry_run
     if not to_classify:
+        if real:
+            remember_seen(search_results, now_run)
         log.info("No new posts found." if not fresh else "No posts passed Stage I filter.")
         finish(search_results, stage1_passed, outcome=maintenance())
         return
@@ -1918,8 +1960,9 @@ def main():
     log.info(f"\n[STEP 3] Stage II — merged classify ({len(to_classify)} posts)...")
     failed: list = []
     relevant, extracted = classify_leads(to_classify, failed=failed)
-    if not args.replay_results and not args.dry_run:
+    if real:
         save_pending(PENDING_PATH, failed + pending_rest, now_run, ts_by_id=pending_ts(PENDING_PATH))
+        remember_seen(search_results, now_run)  # failed batches stay retryable via the pending store
         if failed:
             log.warning(f"  {len(failed)} posts kept in {PENDING_PATH} for the next run.")
     elif failed:
