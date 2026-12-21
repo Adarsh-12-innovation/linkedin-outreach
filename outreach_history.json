@@ -2430,7 +2430,15 @@
     "urn:li:activity:7539737362998845440",
     "urn:li:activity:7539955618330222592",
     "urn:li:activity:7540432136634318848",
-    "urn:li:activity:7540366855367155712"
+    "urn:li:activity:7540366855367155712",
+    "urn:li:activity:7540670796365668353",
+    "urn:li:activity:7540668331217985536",
+    "urn:li:activity:7540625104305782784",
+    "urn:li:activity:7540525224975433729",
+    "urn:li:activity:7540652303918370816",
+    "urn:li:activity:7540648921321312256",
+    "urn:li:activity:7540436307345551360",
+    "urn:li:activity:7540657719402475520"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3746,7 +3754,12 @@
     "saikumar@3coresystems.com",
     "prajings@outlook.com",
     "tyagishaini06@gmail.com",
-    "apply@mhtechin.com"
+    "apply@mhtechin.com",
+    "sameer.bisht@techmatys.com",
+    "mounika.a@martinettechnologies.com",
+    "gopi@qualtura.com",
+    "hr@getdirectsupport.com",
+    "hafiz@dwttechnology.com"
   ],
   "contacted_details": [
     {
@@ -30223,7 +30236,8 @@
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
       "fit_score": 95,
       "followup_timestamp": "2026-12-21T10:16:16+05:30",
-      "followup_message_id": "1a296ebf5ddc9c26"
+      "followup_message_id": "1a296ebf5ddc9c26",
+      "reply_class": "positive"
     },
     {
       "urn": "urn:li:activity:7539654092906721280",
@@ -30388,7 +30402,8 @@
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
       "fit_score": 75,
       "followup_timestamp": "2026-12-21T10:16:28+05:30",
-      "followup_message_id": "1a296ec236c72cd3"
+      "followup_message_id": "1a296ec236c72cd3",
+      "reply_class": "positive"
     },
     {
       "urn": "urn:li:activity:7539973912940433408",
@@ -30649,6 +30664,140 @@
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
       "fit_score": 90,
       "reply_class": "bounce"
+    },
+    {
+      "urn": "urn:li:activity:7540670796365668353",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540670796365668353",
+      "email": "sameer.bisht@techmatys.com",
+      "thread_id": "1a2976933b2c83f0",
+      "message_id": "1a2976933b2c83f0",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T12:33:04+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Agentic AI Engineer",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Senior Agentic AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7540668331217985536",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540668331217985536",
+      "email": "mounika.a@martinettechnologies.com",
+      "thread_id": "1a297693b7ed77a0",
+      "message_id": "1a297693b7ed77a0",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T12:33:06+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Python Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AI_ML_baf278.docx",
+      "tailor_action": "create",
+      "subject": "Senior Python Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7540625104305782784",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540625104305782784",
+      "email": "gopi@qualtura.com",
+      "thread_id": "1a2976943d6195b3",
+      "message_id": "1a2976943d6195b3",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T12:33:07+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI Programmer",
+      "matched_skill": "LLM",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "AI Programmer (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7540525224975433729",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540525224975433729",
+      "email": "hr@getdirectsupport.com",
+      "thread_id": "1a2976949d416f42",
+      "message_id": "1a2976949d416f42",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T12:33:09+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Software Engineer \u2013 Enterprise Applications, Integrations & AI",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIEngineer_0e6032.docx",
+      "tailor_action": "create",
+      "subject": "Software Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7540652303918370816",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540652303918370816",
+      "email": "rikhitapadmaa@gmail.com",
+      "thread_id": "1a2976950427c1bd",
+      "message_id": "1a2976950427c1bd",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T12:33:11+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI/ML Engineer",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_MLEngineer_92c24a.docx",
+      "tailor_action": "use",
+      "subject": "AI/ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7540648921321312256",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540648921321312256",
+      "email": "apply-rsharma1@forcecraver.com",
+      "thread_id": "1a29769588205440",
+      "message_id": "1a29769588205440",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T12:33:13+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior AI Architect / Agentic AI Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx",
+      "tailor_action": "use",
+      "subject": "Senior AI Architect / Agentic\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95,
+      "reply_class": "bounce"
+    },
+    {
+      "urn": "urn:li:activity:7540436307345551360",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540436307345551360",
+      "email": "hafiz@dwttechnology.com",
+      "thread_id": "1a297695ff733dfa",
+      "message_id": "1a297695ff733dfa",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-21T12:33:15+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Full Stack AI Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIEngineer_3ae5e0.docx",
+      "tailor_action": "create",
+      "subject": "Full Stack AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 95
     }
   ],
   "manual_listed": [
@@ -31079,6 +31228,34 @@
     {
       "id": "urn:li:activity:7540315361343365120",
       "ts": "2026-12-21T04:45:55.091670+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540550835013943298",
+      "ts": "2026-12-21T07:02:26.863643+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540427042169851904",
+      "ts": "2026-12-21T07:02:26.863643+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540334131931582464",
+      "ts": "2026-12-21T07:02:26.863643+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540446447381581824",
+      "ts": "2026-12-21T07:02:26.863643+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540385919497859072",
+      "ts": "2026-12-21T07:02:26.863643+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540326995679899648",
+      "ts": "2026-12-21T07:02:26.863643+00:00"
+    },
+    {
+      "id": "urn:li:activity:7540327009441378305",
+      "ts": "2026-12-21T07:02:26.863643+00:00"
     }
   ]
 }
