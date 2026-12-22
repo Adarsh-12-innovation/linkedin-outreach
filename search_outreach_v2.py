@@ -114,9 +114,9 @@ CONFIG = {
     "WHATSAPP_QUEUE_FILE": "whatsapp_queue.html",
     "EXCLUDED_EMAILS": [e.strip().lower() for e in os.getenv("EXCLUDED_EMAILS", "").split(",") if e.strip()],
 
-    # Search config (phrases share the MAX_POSTS_PER_RUN budget)
+    # Search config (phrases share the MAX_POSTS_PER_RUN budget). Order matters: unused budget rolls
+    # forward, so the busiest phrase goes last and gets whatever the quieter ones leave.
     "SEARCH_PHRASES": [
-        "ai contract hiring",
         "genai contract",
         "llm freelance",
         "machine learning c2h",
@@ -125,6 +125,7 @@ CONFIG = {
         "data scientist contract",
         "remote contract llm engineer",
         "ai consultant contract",
+        "ai contract hiring",  # busiest: hit its share in every run when it was first
     ],
     "SEARCH_QUERYID": "voyagerSearchDashClusters.05111e1b90ee7fea15bebe9f9410ced9",
     "SEARCH_MAX_PAGES_PER_PHRASE": int(os.getenv("SEARCH_MAX_PAGES_PER_PHRASE") or 5),
