@@ -63,7 +63,7 @@ from v2.config import SETTINGS  # noqa: E402
 from v2.contacts import validate_lead  # noqa: E402
 from v2.experience import refresh_docx  # noqa: E402
 from v2.plan import (RECENT_CONTACT, action_dict, created_today_count, is_duplicate,  # noqa: E402
-                     lead_id, manual_ids, plan_actions)
+                     lead_id, manual_ids, normalize_domains, plan_actions)
 from v2.htmlmail import body_part  # noqa: E402
 from v2.publish import publish_variant, resume_url  # noqa: E402
 from v2.replies import classify_thread, metrics, metrics_text  # noqa: E402
@@ -130,7 +130,7 @@ CONFIG = {
     "SEARCH_MAX_PAGES_PER_PHRASE": int(os.getenv("SEARCH_MAX_PAGES_PER_PHRASE") or 5),
     "SEARCH_MAX_PAGES_PER_RUN": int(os.getenv("SEARCH_MAX_PAGES_PER_RUN") or 25),  # ~5 min of page gaps
     "MAX_POSTS_PER_RUN": int(os.getenv("MAX_POSTS_PER_RUN") or 50),
-    "EXCLUDED_DOMAINS": [d.strip().lower() for d in os.getenv("EXCLUDED_DOMAINS", "").split(",") if d.strip()],
+    "EXCLUDED_DOMAINS": normalize_domains(os.getenv("EXCLUDED_DOMAINS", "")),
 }
 
 DRYRUN_DIR = Path("v2/.cache/dryrun_variants")
@@ -386,9 +386,20 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
                 session._auth_failed = True
                 send_linkedin_auth_error_notification(status)
                 return _done("auth")
-            if status != 200: return _done("error")
+            if status != 200:
+                retry = (getattr(resp, "headers", None) or {}).get("Retry-After")
+                detail = f"HTTP {status}" + (f", Retry-After {retry}" if retry else "")
+                log.warning(f"  Search '{phrase}' page {pages}: request failed ({detail}).")
+                if stats is not None:
+                    stats["error"] = detail
+                return _done("error")
             data = resp.json()
-        except Exception: return _done("error")
+        except Exception as e:
+            detail = f"{type(e).__name__}: {str(e)[:120]}"
+            log.warning(f"  Search '{phrase}' page {pages}: request failed ({detail}).")
+            if stats is not None:
+                stats["error"] = detail
+            return _done("error")
 
         # ── EXTRACT DATA DIRECTLY ──
         # Map URNs to their text content within the same response
@@ -523,13 +534,18 @@ def fetch_all_search_results(session, history: dict, prior_ids: set | None = Non
                  f"{max_pages} of {pages_left} pages)...")
         before = stats["pages"]
         stats.pop("end", None)
+        stats.pop("error", None)
         phrase_results = search_linkedin_posts(session, phrase, seen_ids, limit=share,
                                                prior_ids=prior_ids, max_pages=max_pages, stats=stats)
         all_results.extend(phrase_results)
         end = stats.get("end", "exhausted")
-        per_phrase.append({"phrase": phrase, "pages": stats["pages"] - before, "page_share": max_pages,
-                           "new": len(phrase_results), "post_share": share, "end": end})
-        log.info(f"  \"{phrase}\": {len(phrase_results)} new posts — {END_REASONS.get(end, end)}")
+        row = {"phrase": phrase, "pages": stats["pages"] - before, "page_share": max_pages,
+               "new": len(phrase_results), "post_share": share, "end": end}
+        if stats.get("error"):
+            row["error"] = stats["error"]
+        per_phrase.append(row)
+        log.info(f"  \"{phrase}\": {len(phrase_results)} new posts — {END_REASONS.get(end, end)}"
+                 + (f" ({row['error']})" if row.get("error") else ""))
         if getattr(session, "_auth_failed", False):
             log.error("  LinkedIn auth failed; skipping remaining phrases.")
             break
@@ -561,6 +577,8 @@ def phrase_coverage_text(rows: list[dict]) -> str:
     for r in rows:
         flag = "  <- possibly truncated" if r["end"] in TRUNCATED else ""
         why = "skipped, run budget spent" if r["end"] == "skipped" else END_REASONS.get(r["end"], r["end"])
+        if r.get("error"):
+            why += f" ({r['error']})"
         lines.append(f"    {r['phrase']:<30} {r['pages']}/{r['page_share']} pages, {r['new']:>3} new — {why}{flag}")
     cut = [r["phrase"] for r in rows if r["end"] in TRUNCATED or r["end"] == "skipped"]
     if cut:

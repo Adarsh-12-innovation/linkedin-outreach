@@ -140,9 +140,21 @@ def _resume_text(attach: str | None, base_dir) -> str:
     return _RESUME_TEXT[key]
 
 
+def normalize_domains(raw) -> list[str]:
+    """Domains from a comma-separated string or list, tolerant of how people write them:
+    `a.com, @b.com`, `['@a.com','@b.com']`, `"a.com"`. Returns lowercase bare domains."""
+    items = raw.split(",") if isinstance(raw, str) else list(raw or [])
+    out = []
+    for d in items:
+        d = str(d).strip().strip("[](){}\"'` \t").lstrip("@").strip().lower()
+        if d and d not in out:
+            out.append(d)
+    return out
+
+
 def _excluded(email: str | None, excluded_domains) -> bool:
     dom = _domain(email)
-    return bool(dom) and dom in {d.strip().lower() for d in excluded_domains or [] if d}
+    return bool(dom) and dom in set(normalize_domains(excluded_domains))
 
 
 def _rel(path) -> str:

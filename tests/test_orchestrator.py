@@ -374,13 +374,36 @@ def test_search_reports_why_a_phrase_stopped(no_sleep, pages, limit, max_pages, 
     assert stats["end"] == end
 
 
-def test_search_reports_request_errors(no_sleep):
+def test_search_reports_request_errors(no_sleep, caplog):
     class Bad:
         def get(self, url, timeout=20):
             raise ConnectionError("down")
     stats = {"pages": 0}
     assert so.search_linkedin_posts(Bad(), "x", set(), limit=10, max_pages=3, stats=stats) == []
-    assert stats["end"] == "error"
+    assert stats["end"] == "error" and stats["error"] == "ConnectionError: down"
+
+
+def test_http_error_status_and_retry_after_are_logged(no_sleep, caplog):
+    class Throttled:
+        status_code, headers = 429, {"Retry-After": "120"}
+
+    class Sess:
+        def get(self, url, timeout=20):
+            return Throttled()
+    stats = {"pages": 0}
+    with caplog.at_level("WARNING"):
+        assert so.search_linkedin_posts(Sess(), "genai", set(), limit=10, max_pages=3, stats=stats) == []
+    assert stats["end"] == "error" and stats["error"] == "HTTP 429, Retry-After 120"
+    assert "HTTP 429, Retry-After 120" in caplog.text
+
+
+def test_request_error_detail_reaches_phrase_stats(monkeypatch):
+    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a"])
+    monkeypatch.setattr(so, "search_linkedin_posts",
+                        lambda s, p, seen, limit=None, stats=None, **kw: stats.update(end="error", error="HTTP 999") or [])
+    so.fetch_all_search_results(object(), {"contacted_urns": []})
+    assert so.LAST_SEARCH_STATS[0]["error"] == "HTTP 999"
+    assert "HTTP 999" in so.phrase_coverage_text(so.LAST_SEARCH_STATS)
 
 
 def test_phrase_stats_are_appended(tmp_path):

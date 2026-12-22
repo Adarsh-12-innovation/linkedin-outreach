@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from v2.config import SETTINGS
-from v2.plan import Action, plan_actions, created_today_count, is_duplicate
+from v2.plan import Action, plan_actions, created_today_count, is_duplicate, normalize_domains
 from v2.publish import resume_url
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -127,6 +127,20 @@ def test_same_recipient_twice_in_one_run(tmp_path):
 def test_excluded_domain(tmp_path):
     [a] = run([lead()], tmp_path, excluded=["acme.com"])
     assert a.kind == "skip" and a.skip_reason == "excluded_domain"
+
+
+@pytest.mark.parametrize("raw", [
+    "acme.com", "@acme.com", "x.com, @acme.com", "['@x.com','@acme.com']", '["acme.com"]', " 'ACME.com' ",
+])
+def test_excluded_domain_accepts_common_formats(tmp_path, raw):
+    [a] = run([lead()], tmp_path, excluded=normalize_domains(raw))
+    assert a.kind == "skip" and a.skip_reason == "excluded_domain"
+
+
+def test_normalize_domains():
+    assert normalize_domains("['@a.com','@b.com']") == ["a.com", "b.com"]
+    assert normalize_domains("") == [] and normalize_domains(None) == []
+    assert normalize_domains(["@A.com", "a.com"]) == ["a.com"]
 
 
 @pytest.mark.parametrize("kw", [
