@@ -177,6 +177,11 @@
   "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|Azure Data Factory|Azure DevOps|Data Engineering|Serverless#Data Engineer": {
     "file": "resumes/generated/Adarsh_Bansal_DataEngineer_d26ef6.docx",
     "created": "2026-12-23T08:00:13+00:00",
+    "uses": 1
+  },
+  "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|Data Engineering#GenAI Engineer": {
+    "file": "resumes/generated/Adarsh_Bansal_GenAIEngineer_d92f81.docx",
+    "created": "2026-12-23T08:00:22+00:00",
     "uses": 0
   }
 }
