@@ -2492,7 +2492,9 @@
     "urn:li:activity:7541466997210054656",
     "urn:li:activity:7541462450416791552",
     "urn:li:activity:7541441650619961345",
-    "urn:li:activity:7541454643516555265"
+    "urn:li:activity:7541454643516555265",
+    "urn:li:activity:7541502103949705216",
+    "urn:li:activity:7541498763278843904"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3844,7 +3846,9 @@
     "venkat@infosmartsys.com",
     "joinfraud@adobe.com",
     "himanshi@stasx.com.au",
-    "mohd.sohail@rushmysolutions.com"
+    "mohd.sohail@rushmysolutions.com",
+    "careers@rainkernel.com",
+    "nikhila@merrivant.com"
   ],
   "contacted_details": [
     {
@@ -31577,7 +31581,7 @@
       "email": "saloni@aaryavinservices.com",
       "thread_id": "1a29da10b998d53e",
       "message_id": "1a29da10b998d53e",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-22T17:31:47+05:30",
       "v2": true,
@@ -31588,7 +31592,9 @@
       "tailor_action": "use",
       "subject": "AI API Testing Agent Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-23T19:45:10+05:30",
+      "followup_message_id": "1a2a341851e5354c"
     },
     {
       "urn": "urn:li:activity:7541095775771164672",
@@ -31932,6 +31938,44 @@
       "subject": "AI Forward Deployed Solutions Lead (C2H, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
       "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7541502103949705216",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541502103949705216",
+      "email": "careers@rainkernel.com",
+      "thread_id": "1a2a341739189221",
+      "message_id": "1a2a341739189221",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-23T19:45:05+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior GenAI / Agentic AI Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Senior GenAI / Agentic AI\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7541498763278843904",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541498763278843904",
+      "email": "nikhila@merrivant.com",
+      "thread_id": "1a2a3417bd848025",
+      "message_id": "1a2a3417bd848025",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-23T19:45:07+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Data Engineer (AWS & LLM)",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_GenAIEngineer_124f8e.docx",
+      "tailor_action": "reuse",
+      "subject": "Data Engineer (AWS & LLM) (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_GenAIEngineer_Resume.docx",
+      "fit_score": 90
     }
   ],
   "manual_listed": [
@@ -32562,6 +32606,10 @@
     {
       "id": "urn:li:activity:7541457593257422848",
       "ts": "2026-12-23T11:59:45.158216+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541482178782867456",
+      "ts": "2026-12-23T14:14:52.736581+00:00"
     }
   ]
 }
