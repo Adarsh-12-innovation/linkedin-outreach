@@ -2485,7 +2485,9 @@
     "urn:li:activity:7541364108554801152",
     "urn:li:activity:7541250570930794497",
     "urn:li:activity:7541231319763234816",
-    "urn:li:activity:7541178992800886784"
+    "urn:li:activity:7541178992800886784",
+    "urn:li:activity:7541257308023140352",
+    "urn:li:activity:7541282629124411392"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3834,7 +3836,8 @@
     "anisha.kammanathi@claaps.com",
     "Vikas.Kardam@tanishasystems.com",
     "lalit.kumar@Exlneo.com",
-    "venkat@infosmartsys.com"
+    "venkat@infosmartsys.com",
+    "joinfraud@adobe.com"
   ],
   "contacted_details": [
     {
@@ -31797,6 +31800,44 @@
       "subject": "AI/ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
       "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7541257308023140352",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541257308023140352",
+      "email": "joinfraud@adobe.com",
+      "thread_id": "1a2a244761b7310a",
+      "message_id": "1a2a244761b7310a",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-23T15:08:45+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Data Scientist, ML Enablement & Fraud Analytics",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Data Scientist, ML Enablement\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
+      "fit_score": 80
+    },
+    {
+      "urn": "urn:li:activity:7541282629124411392",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541282629124411392",
+      "email": "VishaIC@vbeyond.com",
+      "thread_id": "1a2a2447d366d153",
+      "message_id": "1a2a2447d366d153",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-23T15:08:47+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Data Engineering + GenAI/LLM Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_GenAIEngineer_124f8e.docx",
+      "tailor_action": "create",
+      "subject": "Senior Data Engineering +\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_GenAIEngineer_Resume.docx",
+      "fit_score": 95
     }
   ],
   "manual_listed": [
@@ -32395,6 +32436,26 @@
     {
       "id": "urn:li:activity:7541404667688148992",
       "ts": "2026-12-23T07:59:32.846918+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541422322105155584",
+      "ts": "2026-12-23T09:38:32.523500+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541419753731543040",
+      "ts": "2026-12-23T09:38:32.523500+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541291421224312832",
+      "ts": "2026-12-23T09:38:32.523500+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541255122635427841",
+      "ts": "2026-12-23T09:38:32.523500+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541414023704211456",
+      "ts": "2026-12-23T09:38:32.523500+00:00"
     }
   ]
 }
