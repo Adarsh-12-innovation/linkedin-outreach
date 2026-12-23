@@ -340,6 +340,22 @@ def test_per_phrase_cap_still_applies(monkeypatch):
     assert caps == [3, 3]
 
 
+def test_phrase_specific_cap_overrides_default(monkeypatch):
+    monkeypatch.setattr(so, "PHRASE_PAGE_CAPS", {"b": 7})
+    caps = _page_budget_run(monkeypatch, ["a", "b"], 3, 25, lambda p, share: 1)
+    assert caps == [3, 7]  # "b" gets its own cap; "a" keeps the default
+
+
+def test_phrase_specific_cap_still_limited_by_page_budget(monkeypatch):
+    monkeypatch.setattr(so, "PHRASE_PAGE_CAPS", {"b": 7})
+    caps = _page_budget_run(monkeypatch, ["a", "b"], 3, 4, lambda p, share: 1)
+    assert caps == [2, 3]  # 4 pages total: "b" can't exceed what is left
+
+
+def test_ai_contract_hiring_has_a_cap_of_7():
+    assert so.PHRASE_PAGE_CAPS["ai contract hiring"] == 7
+
+
 def test_phrase_coverage_is_recorded_and_truncation_flagged(monkeypatch):
     _page_budget_run(monkeypatch, ["a", "b"], 4, 8, lambda p, share: share if p == "a" else 1)
     rows = {r["phrase"]: r for r in so.LAST_SEARCH_STATS}

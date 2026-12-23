@@ -138,6 +138,8 @@ DRYRUN_DIR = Path("v2/.cache/dryrun_variants")
 DRYRUN_OUT = Path("v2/.cache/dryrun")  # run logs / WhatsApp queue of dry and test runs (gitignored)
 CLASSIFY_BATCH = 10
 PENDING_PATH = Path("v2/.cache/pending_classify.json")  # failed classify batches, retried next run
+# Busiest phrase hit the 5-page cap in consecutive runs while still finding new posts.
+PHRASE_PAGE_CAPS = {"ai contract hiring": 7}
 SEEN_PATH = SEEN_DEFAULT  # posts fetched by earlier real runs (3 days)
 PENDING_MAX_AGE = timedelta(hours=48)
 PENDING_MAX_RETRY = 50                  # pending posts retried per run (oldest first); the rest stay stored
@@ -530,7 +532,8 @@ def fetch_all_search_results(session, history: dict, prior_ids: set | None = Non
             break
         phrases_left = len(phrases) - i
         share = -(-remaining // phrases_left)  # ceil
-        max_pages = min(CONFIG["SEARCH_MAX_PAGES_PER_PHRASE"], -(-pages_left // phrases_left))
+        phrase_cap = PHRASE_PAGE_CAPS.get(phrase, CONFIG["SEARCH_MAX_PAGES_PER_PHRASE"])
+        max_pages = min(phrase_cap, -(-pages_left // phrases_left))
         log.info(f"\n  Searching: \"{phrase}\" (sorted by latest, budget {share} of {remaining}, "
                  f"{max_pages} of {pages_left} pages)...")
         before = stats["pages"]
