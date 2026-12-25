@@ -32041,7 +32041,8 @@
       "tailor_action": "create",
       "subject": "Senior Full Stack Engineer\u2026 (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_GenAIEngineer_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "reply_class": "positive"
     },
     {
       "urn": "urn:li:activity:7542065105132380160",
@@ -32795,6 +32796,38 @@
     {
       "id": "urn:li:activity:7542086729818836992",
       "ts": "2026-12-25T09:18:35.052353+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542192051824525313",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542167765412134912",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542158935928147968",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542178901935042560",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542168018525548545",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542165220681465857",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542182453612834816",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542182448722235392",
+      "ts": "2026-12-25T12:33:16.747962+00:00"
     }
   ]
 }
