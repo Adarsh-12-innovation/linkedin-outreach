@@ -2494,7 +2494,13 @@
     "urn:li:activity:7541441650619961345",
     "urn:li:activity:7541454643516555265",
     "urn:li:activity:7541502103949705216",
-    "urn:li:activity:7541498763278843904"
+    "urn:li:activity:7541498763278843904",
+    "urn:li:activity:7542147313264123904",
+    "urn:li:activity:7542065105132380160",
+    "urn:li:activity:7541869876727156736",
+    "urn:li:activity:7541863434888372224",
+    "urn:li:activity:7541883932250648576",
+    "urn:li:activity:7542109098134294528"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3848,7 +3854,13 @@
     "himanshi@stasx.com.au",
     "mohd.sohail@rushmysolutions.com",
     "careers@rainkernel.com",
-    "nikhila@merrivant.com"
+    "nikhila@merrivant.com",
+    "yashasvinikukadia@gmail.com",
+    "hiring@smitechgroup.com",
+    "Satya@Openkyber.com",
+    "pavan.recruiter424@gmail.com",
+    "krishna@readpointe.com",
+    "connect@gajanandsoftech.in"
   ],
   "contacted_details": [
     {
@@ -31512,7 +31524,8 @@
       "attach_name": "Adarsh_Bansal_AIArchitect_Resume.docx",
       "fit_score": 95,
       "followup_timestamp": "2026-12-23T17:30:32+05:30",
-      "followup_message_id": "1a2a2c6437b0d2eb"
+      "followup_message_id": "1a2a2c6437b0d2eb",
+      "reply_class": "positive"
     },
     {
       "urn": "urn:li:activity:7541027735972823041",
@@ -31621,7 +31634,7 @@
       "email": "ravinder.m@mlopssol.com",
       "thread_id": "1a2a1eaa16ee1d01",
       "message_id": "1a2a1eaa16ee1d01",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:38+05:30",
       "v2": true,
@@ -31632,7 +31645,9 @@
       "tailor_action": "use",
       "subject": "DevOps Engineer (Lower\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
-      "fit_score": 75
+      "fit_score": 75,
+      "followup_timestamp": "2026-12-25T14:49:41+05:30",
+      "followup_message_id": "1a2ac7fb913905db"
     },
     {
       "urn": "urn:li:activity:7541347517569908736",
@@ -31659,7 +31674,7 @@
       "email": "career@ccpharma.co.in",
       "thread_id": "1a2a1eaaed47b73d",
       "message_id": "1a2a1eaaed47b73d",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:41+05:30",
       "v2": true,
@@ -31670,7 +31685,9 @@
       "tailor_action": "use",
       "subject": "Applied AI Developer / AI\u2026 (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-25T14:49:43+05:30",
+      "followup_message_id": "1a2ac7fc39182fea"
     },
     {
       "urn": "urn:li:activity:7541371971306164224",
@@ -31678,7 +31695,7 @@
       "email": "vedika.pakhale@huemot.com",
       "thread_id": "1a2a1eab5dc48a1a",
       "message_id": "1a2a1eab5dc48a1a",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:43+05:30",
       "v2": true,
@@ -31689,7 +31706,9 @@
       "tailor_action": "use",
       "subject": "AI/LLM & Data Engineering\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf",
-      "fit_score": 85
+      "fit_score": 85,
+      "followup_timestamp": "2026-12-25T14:49:46+05:30",
+      "followup_message_id": "1a2ac7fcf53ebc3d"
     },
     {
       "urn": "urn:li:activity:7541185895677202432",
@@ -31697,7 +31716,7 @@
       "email": "talents@damlab.agency",
       "thread_id": "1a2a1eabc05973c3",
       "message_id": "1a2a1eabc05973c3",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:45+05:30",
       "v2": true,
@@ -31708,7 +31727,9 @@
       "tailor_action": "use",
       "subject": "AI, Automation & Data Developer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf",
-      "fit_score": 85
+      "fit_score": 85,
+      "followup_timestamp": "2026-12-25T14:49:48+05:30",
+      "followup_message_id": "1a2ac7fd6072a12b"
     },
     {
       "urn": "urn:li:activity:7541349509054889985",
@@ -31716,7 +31737,7 @@
       "email": "lavanya.k@connectrz.in",
       "thread_id": "1a2a1eac452d142a",
       "message_id": "1a2a1eac452d142a",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:47+05:30",
       "v2": true,
@@ -31727,7 +31748,9 @@
       "tailor_action": "create",
       "subject": "Senior Cloud AI\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
-      "fit_score": 88
+      "fit_score": 88,
+      "followup_timestamp": "2026-12-25T14:49:51+05:30",
+      "followup_message_id": "1a2ac7fe11b681c1"
     },
     {
       "urn": "urn:li:activity:7541182953083666432",
@@ -31735,7 +31758,7 @@
       "email": "lalitha@instaserve.co",
       "thread_id": "1a2a1eaca15624cf",
       "message_id": "1a2a1eaca15624cf",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:49+05:30",
       "v2": true,
@@ -31746,7 +31769,9 @@
       "tailor_action": "reuse",
       "subject": "Senior Cloud AI Infra & MLOps\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-25T14:49:53+05:30",
+      "followup_message_id": "1a2ac7fe82fc79b2"
     },
     {
       "urn": "urn:li:activity:7541364108554801152",
@@ -31754,7 +31779,7 @@
       "email": "anisha.kammanathi@claaps.com",
       "thread_id": "1a2a1ead2b63264b",
       "message_id": "1a2a1ead2b63264b",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:51+05:30",
       "v2": true,
@@ -31765,7 +31790,9 @@
       "tailor_action": "create",
       "subject": "Senior Azure Data Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataEngineer_Resume.docx",
-      "fit_score": 75
+      "fit_score": 75,
+      "followup_timestamp": "2026-12-25T14:49:55+05:30",
+      "followup_message_id": "1a2ac7ff24ac84ce"
     },
     {
       "urn": "urn:li:activity:7541250570930794497",
@@ -31773,7 +31800,7 @@
       "email": "Vikas.Kardam@tanishasystems.com",
       "thread_id": "1a2a1eadadb121c3",
       "message_id": "1a2a1eadadb121c3",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:53+05:30",
       "v2": true,
@@ -31784,7 +31811,9 @@
       "tailor_action": "use",
       "subject": "Full Stack AI Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-25T14:49:58+05:30",
+      "followup_message_id": "1a2ac7ffcef4e49e"
     },
     {
       "urn": "urn:li:activity:7541231319763234816",
@@ -31792,7 +31821,7 @@
       "email": "lalit.kumar@Exlneo.com",
       "thread_id": "1a2a1eae2093d8b4",
       "message_id": "1a2a1eae2093d8b4",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:55+05:30",
       "v2": true,
@@ -31803,7 +31832,9 @@
       "tailor_action": "create",
       "subject": "Senior Data Engineer + GenAI/LLM (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_GenAIEngineer_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-25T14:50:01+05:30",
+      "followup_message_id": "1a2ac8007c249c22"
     },
     {
       "urn": "urn:li:activity:7541178992800886784",
@@ -31811,7 +31842,7 @@
       "email": "venkat@infosmartsys.com",
       "thread_id": "1a2a1eae906a45dd",
       "message_id": "1a2a1eae906a45dd",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T13:30:56+05:30",
       "v2": true,
@@ -31822,7 +31853,9 @@
       "tailor_action": "use",
       "subject": "AI/ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-25T14:50:03+05:30",
+      "followup_message_id": "1a2ac8013b9bbe97"
     },
     {
       "urn": "urn:li:activity:7541257308023140352",
@@ -31830,7 +31863,7 @@
       "email": "joinfraud@adobe.com",
       "thread_id": "1a2a244761b7310a",
       "message_id": "1a2a244761b7310a",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T15:08:45+05:30",
       "v2": true,
@@ -31841,7 +31874,9 @@
       "tailor_action": "use",
       "subject": "Data Scientist, ML Enablement\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
-      "fit_score": 80
+      "fit_score": 80,
+      "followup_timestamp": "2026-12-25T14:50:06+05:30",
+      "followup_message_id": "1a2ac801aab6d971"
     },
     {
       "urn": "urn:li:activity:7541282629124411392",
@@ -31849,7 +31884,7 @@
       "email": "VishaIC@vbeyond.com",
       "thread_id": "1a2a2447d366d153",
       "message_id": "1a2a2447d366d153",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T15:08:47+05:30",
       "v2": true,
@@ -31869,7 +31904,7 @@
       "email": "himanshi@stasx.com.au",
       "thread_id": "1a2a2c60fcf81fd3",
       "message_id": "1a2a2c60fcf81fd3",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T17:30:19+05:30",
       "v2": true,
@@ -31880,7 +31915,9 @@
       "tailor_action": "create",
       "subject": "Agent Developer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-25T14:50:09+05:30",
+      "followup_message_id": "1a2ac802687048d2"
     },
     {
       "urn": "urn:li:activity:7541466997210054656",
@@ -31888,7 +31925,7 @@
       "email": "praveenm@vrdella.com",
       "thread_id": "1a2a2c6163960bd6",
       "message_id": "1a2a2c6163960bd6",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T17:30:21+05:30",
       "v2": true,
@@ -31899,7 +31936,9 @@
       "tailor_action": "use",
       "subject": "AI/ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-25T14:50:11+05:30",
+      "followup_message_id": "1a2ac802fdef9e2c"
     },
     {
       "urn": "urn:li:activity:7541462450416791552",
@@ -31907,7 +31946,7 @@
       "email": "Sujaan.gurjar@4mationpartners.com",
       "thread_id": "1a2a2c61e0f7cb08",
       "message_id": "1a2a2c61e0f7cb08",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T17:30:22+05:30",
       "v2": true,
@@ -31918,7 +31957,9 @@
       "tailor_action": "use",
       "subject": "Data Scientist (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-25T14:50:13+05:30",
+      "followup_message_id": "1a2ac803985adc23"
     },
     {
       "urn": "urn:li:activity:7541441650619961345",
@@ -31926,7 +31967,7 @@
       "email": "mohd.sohail@rushmysolutions.com",
       "thread_id": "1a2a2c62569d53c5",
       "message_id": "1a2a2c62569d53c5",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T17:30:24+05:30",
       "v2": true,
@@ -31937,7 +31978,9 @@
       "tailor_action": "use",
       "subject": "AI Forward Deployed Solutions Lead (C2H, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 85
+      "fit_score": 85,
+      "followup_timestamp": "2026-12-25T14:50:16+05:30",
+      "followup_message_id": "1a2ac80408956ac9"
     },
     {
       "urn": "urn:li:activity:7541502103949705216",
@@ -31945,7 +31988,7 @@
       "email": "careers@rainkernel.com",
       "thread_id": "1a2a341739189221",
       "message_id": "1a2a341739189221",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T19:45:05+05:30",
       "v2": true,
@@ -31956,7 +31999,9 @@
       "tailor_action": "use",
       "subject": "Senior GenAI / Agentic AI\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-25T14:50:18+05:30",
+      "followup_message_id": "1a2ac804a98dd6db"
     },
     {
       "urn": "urn:li:activity:7541498763278843904",
@@ -31964,7 +32009,7 @@
       "email": "nikhila@merrivant.com",
       "thread_id": "1a2a3417bd848025",
       "message_id": "1a2a3417bd848025",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-23T19:45:07+05:30",
       "v2": true,
@@ -31975,7 +32020,123 @@
       "tailor_action": "reuse",
       "subject": "Data Engineer (AWS & LLM) (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_GenAIEngineer_Resume.docx",
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-25T14:50:20+05:30",
+      "followup_message_id": "1a2ac8052658213a"
+    },
+    {
+      "urn": "urn:li:activity:7542147313264123904",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542147313264123904",
+      "email": "yashasvinikukadia@gmail.com",
+      "thread_id": "1a2ac7f8b5f17cf0",
+      "message_id": "1a2ac7f8b5f17cf0",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-25T14:49:29+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Full Stack Engineer \u2013 Generative AI",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_GenAIEngineer_ae8c9c.docx",
+      "tailor_action": "create",
+      "subject": "Senior Full Stack Engineer\u2026 (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_GenAIEngineer_Resume.docx",
       "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7542065105132380160",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542065105132380160",
+      "email": "hiring@smitechgroup.com",
+      "thread_id": "1a2ac7f92eb582a4",
+      "message_id": "1a2ac7f92eb582a4",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-25T14:49:31+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Microsoft Platform Engineer (AI Governance)",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIEngineer_9c52de.docx",
+      "tailor_action": "create",
+      "subject": "Microsoft Platform Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7541869876727156736",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541869876727156736",
+      "email": "Satya@Openkyber.com",
+      "thread_id": "1a2ac7f9a9e3480e",
+      "message_id": "1a2ac7f9a9e3480e",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-25T14:49:33+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Lang Chain Developer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AI_ML_1373d5.docx",
+      "tailor_action": "create",
+      "subject": "Senior Lang Chain Developer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7541863434888372224",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541863434888372224",
+      "email": "pavan.recruiter424@gmail.com",
+      "thread_id": "1a2ac7fa273c4628",
+      "message_id": "1a2ac7fa273c4628",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-25T14:49:35+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI Developer (Agentic AI)",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AgenticAIEngineer_95f0e1.docx",
+      "tailor_action": "create",
+      "subject": "AI Developer (Agentic AI) (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7541883932250648576",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541883932250648576",
+      "email": "krishna@readpointe.com",
+      "thread_id": "1a2ac7fa866ddcba",
+      "message_id": "1a2ac7fa866ddcba",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-25T14:49:37+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Data Scientist",
+      "matched_skill": "Azure",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Senior Data Scientist (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7542109098134294528",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542109098134294528",
+      "email": "connect@gajanandsoftech.in",
+      "thread_id": "1a2ac7fb0491b564",
+      "message_id": "1a2ac7fb0491b564",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-25T14:49:39+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI/ML Engineer",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "AI/ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_MLEngineer_Resume.docx",
+      "fit_score": 95
     }
   ],
   "manual_listed": [
@@ -32610,6 +32771,30 @@
     {
       "id": "urn:li:activity:7541482178782867456",
       "ts": "2026-12-23T14:14:52.736581+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542129841471639552",
+      "ts": "2026-12-25T09:18:35.052353+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541888320692252672",
+      "ts": "2026-12-25T09:18:35.052353+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541920157670055936",
+      "ts": "2026-12-25T09:18:35.052353+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541963876674957312",
+      "ts": "2026-12-25T09:18:35.052353+00:00"
+    },
+    {
+      "id": "urn:li:activity:7541929244160086017",
+      "ts": "2026-12-25T09:18:35.052353+00:00"
+    },
+    {
+      "id": "urn:li:activity:7542086729818836992",
+      "ts": "2026-12-25T09:18:35.052353+00:00"
     }
   ]
 }
