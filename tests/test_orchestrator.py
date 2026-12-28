@@ -431,6 +431,61 @@ def test_phrase_stats_are_appended(tmp_path):
     assert len(lines) == 2 and lines[0]["phrases"] == [row]
 
 
+def test_catchup_detected_from_last_run_gap(tmp_path):
+    p = tmp_path / "stats.jsonl"
+    now = datetime(2026, 12, 28, 6, tzinfo=timezone.utc)
+    assert so.is_catchup_run(now, p)  # no earlier run on record
+    so.save_phrase_stats([{"phrase": "a"}], now - timedelta(days=2), p)
+    so.save_phrase_stats([{"phrase": "a"}], now - timedelta(hours=3), p)  # the LAST line counts
+    assert not so.is_catchup_run(now, p)
+    assert not so.is_catchup_run(now + timedelta(hours=4, minutes=59), p)  # 7h59m gap
+    assert so.is_catchup_run(now + timedelta(hours=9), p)  # 12 h gap, e.g. overnight
+
+
+def test_catchup_tolerates_a_corrupt_stats_file(tmp_path):
+    p = tmp_path / "stats.jsonl"
+    p.write_text("not json\n", encoding="utf-8")
+    assert so.is_catchup_run(datetime(2026, 12, 28, tzinfo=timezone.utc), p)
+
+
+def test_catchup_run_uses_the_larger_budgets(monkeypatch):
+    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a", "b"])
+    monkeypatch.setitem(so.CONFIG, "MAX_POSTS_PER_RUN", 300)
+    monkeypatch.setitem(so.CONFIG, "MAX_POSTS_PER_CATCHUP_RUN", 500)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_RUN", 25)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_CATCHUP_RUN", 40)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_PHRASE", 100)
+    monkeypatch.setattr(so, "_human_delay", lambda *a: None)
+    seen = []
+
+    def fake_search(session, phrase, seen_ids, limit=None, prior_ids=None, max_pages=None, stats=None):
+        seen.append((limit, max_pages))
+        return []
+
+    monkeypatch.setattr(so, "search_linkedin_posts", fake_search)
+    so.fetch_all_search_results(object(), {"contacted_urns": []})
+    so.fetch_all_search_results(object(), {"contacted_urns": []}, catchup=True)
+    assert seen == [(150, 13), (300, 25), (250, 20), (500, 40)]
+
+
+def test_catchup_never_lowers_the_normal_budget(monkeypatch):
+    monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a"])
+    monkeypatch.setitem(so.CONFIG, "MAX_POSTS_PER_RUN", 600)
+    monkeypatch.setitem(so.CONFIG, "MAX_POSTS_PER_CATCHUP_RUN", 500)
+    monkeypatch.setitem(so.CONFIG, "SEARCH_MAX_PAGES_PER_PHRASE", 100)
+    got = []
+    monkeypatch.setattr(so, "search_linkedin_posts",
+                        lambda *a, limit=None, **k: got.append(limit) or [])
+    so.fetch_all_search_results(object(), {"contacted_urns": []}, catchup=True)
+    assert got == [600]
+
+
+def test_phrase_stats_record_catchup_flag(tmp_path):
+    p = tmp_path / "stats.jsonl"
+    so.save_phrase_stats([{"phrase": "a"}], datetime(2026, 12, 28, tzinfo=timezone.utc), p, catchup=True)
+    assert json.loads(p.read_text(encoding="utf-8"))["catchup"] is True
+
+
 def test_prior_run_posts_are_skipped(monkeypatch):
     monkeypatch.setitem(so.CONFIG, "SEARCH_PHRASES", ["a"])
     got = {}

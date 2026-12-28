@@ -131,6 +131,10 @@ CONFIG = {
     "SEARCH_MAX_PAGES_PER_PHRASE": int(os.getenv("SEARCH_MAX_PAGES_PER_PHRASE") or 5),
     "SEARCH_MAX_PAGES_PER_RUN": int(os.getenv("SEARCH_MAX_PAGES_PER_RUN") or 25),  # ~5 min of page gaps
     "MAX_POSTS_PER_RUN": int(os.getenv("MAX_POSTS_PER_RUN") or 50),
+    # First run after a long gap (e.g. overnight) finds a full day of posts: larger budgets.
+    "CATCHUP_AFTER_HOURS": float(os.getenv("CATCHUP_AFTER_HOURS") or 8),
+    "MAX_POSTS_PER_CATCHUP_RUN": int(os.getenv("MAX_POSTS_PER_CATCHUP_RUN") or 500),
+    "SEARCH_MAX_PAGES_PER_CATCHUP_RUN": int(os.getenv("SEARCH_MAX_PAGES_PER_CATCHUP_RUN") or 40),
     "EXCLUDED_DOMAINS": normalize_domains(os.getenv("EXCLUDED_DOMAINS", "")),
 }
 
@@ -502,20 +506,27 @@ def search_linkedin_posts(session, phrase: str, seen_ids: set, limit: int | None
 
     return _done(end)
 
-def fetch_all_search_results(session, history: dict, prior_ids: set | None = None) -> list[dict]:
+def fetch_all_search_results(session, history: dict, prior_ids: set | None = None,
+                             catchup: bool = False) -> list[dict]:
     """
     Run all configured search phrases and collect unique new post URNs.
     Phrases share two budgets the same way — the MAX_POSTS_PER_RUN budget of NEW posts and the
     SEARCH_MAX_PAGES_PER_RUN page budget: each phrase gets ceil(left / phrases_left), so whatever a
     phrase doesn't use rolls forward to later ones. SEARCH_MAX_PAGES_PER_PHRASE caps any single
     phrase. `prior_ids` are posts fetched by earlier runs: skipped, and used to stop a phrase once it
-    has caught up. Per-phrase outcomes are kept in LAST_SEARCH_STATS.
+    has caught up. A `catchup` run (first after a long gap) uses the larger *_CATCHUP_RUN budgets.
+    Per-phrase outcomes are kept in LAST_SEARCH_STATS.
     """
     prior_ids = set(prior_ids or ())
     seen_ids = _normalize_seen_urns(set(history.get("contacted_urns", []))) | prior_ids
     all_results = []
     budget = CONFIG["MAX_POSTS_PER_RUN"]
     page_budget = CONFIG["SEARCH_MAX_PAGES_PER_RUN"]
+    if catchup:
+        budget = max(budget, CONFIG["MAX_POSTS_PER_CATCHUP_RUN"])
+        page_budget = max(page_budget, CONFIG["SEARCH_MAX_PAGES_PER_CATCHUP_RUN"])
+        log.info(f"  Catch-up run (last run over {CONFIG['CATCHUP_AFTER_HOURS']:g} h ago): "
+                 f"budget {budget} posts, {page_budget} pages")
     stats = {"pages": 0}
     per_phrase = LAST_SEARCH_STATS
     per_phrase.clear()
@@ -590,15 +601,27 @@ def phrase_coverage_text(rows: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def save_phrase_stats(rows: list[dict], now: datetime, path: Path = PHRASE_STATS_PATH) -> None:
+def save_phrase_stats(rows: list[dict], now: datetime, path: Path = PHRASE_STATS_PATH,
+                      catchup: bool = False) -> None:
     if not rows:
         return
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
         with path.open("a", encoding="utf-8") as f:
-            f.write(json.dumps({"ts": now.isoformat(), "phrases": rows}) + "\n")
+            f.write(json.dumps({"ts": now.isoformat(), "catchup": catchup, "phrases": rows}) + "\n")
     except OSError as e:
         log.warning(f"  Could not write {path}: {e}")
+
+
+def is_catchup_run(now: datetime, path: Path = PHRASE_STATS_PATH) -> bool:
+    """True when the last real run (last line of the phrase-stats log) was over
+    CATCHUP_AFTER_HOURS ago, or none is on record / the log can't be read."""
+    try:
+        lines = [l for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+        last = datetime.fromisoformat(json.loads(lines[-1])["ts"])
+    except (OSError, IndexError, ValueError, KeyError, TypeError):
+        return True
+    return now - last > timedelta(hours=CONFIG["CATCHUP_AFTER_HOURS"])
 
 
 # ═══════════════════════════════════════════════
@@ -1708,10 +1731,12 @@ def fetch_linkedin(ctx: dict) -> list[dict]:
     session = create_linkedin_session(use_cffi=ctx.get("use_cffi", False))
     ctx["linkedin_session"] = session  # reused by the x-ray source
     # Decoy disabled — extra API calls trigger session invalidation
-    prior = set(load_seen(SEEN_PATH, datetime.now(timezone.utc)))
-    results = fetch_all_search_results(session, ctx["history"], prior_ids=prior)
+    now = datetime.now(timezone.utc)
+    prior = set(load_seen(SEEN_PATH, now))
+    catchup = is_catchup_run(now)
+    results = fetch_all_search_results(session, ctx["history"], prior_ids=prior, catchup=catchup)
     if not ctx.get("dry_run"):
-        save_phrase_stats(LAST_SEARCH_STATS, datetime.now(timezone.utc))
+        save_phrase_stats(LAST_SEARCH_STATS, datetime.now(timezone.utc), catchup=catchup)
     return fetch_all_post_contents(session, results)
 
 
