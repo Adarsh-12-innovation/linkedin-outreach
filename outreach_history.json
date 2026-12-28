@@ -2506,7 +2506,11 @@
     "urn:li:activity:7543171408051359744",
     "urn:li:activity:7542925375392145408",
     "urn:li:activity:7542934704400982016",
-    "urn:li:activity:7542865158545551360"
+    "urn:li:activity:7542865158545551360",
+    "urn:li:activity:7543221853939650560",
+    "urn:li:activity:7543216821899018241",
+    "urn:li:activity:7543206667065372672",
+    "urn:li:activity:7543220189526573056"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3868,7 +3872,9 @@
     "krishna@readpointe.com",
     "connect@gajanandsoftech.in",
     "richa.v@divvaatechh.com",
-    "mailtochander1996@gmail.com"
+    "mailtochander1996@gmail.com",
+    "sushil.das@staffingine.com",
+    "rkondamudi@primusglobal.com"
   ],
   "contacted_details": [
     {
@@ -32251,7 +32257,65 @@
       "tailor_action": "use",
       "subject": "Oracle Fusion HCM REST API\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
-      "fit_score": 75
+      "fit_score": 75,
+      "reply_class": "positive"
+    },
+    {
+      "urn": "urn:li:activity:7543221853939650560",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543221853939650560",
+      "email": "sushil.das@staffingine.com",
+      "thread_id": "1a2bbd1d99ae8c98",
+      "message_id": "1a2bbd1d99ae8c98",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-28T14:13:42+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI Solution Architect \u2013 LLM, Generative AI & Agentic AI",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AgenticAIEngineer_4f1384.docx",
+      "tailor_action": "use",
+      "subject": "AI Solution Architect \u2013 LLM\u2026 (C2H, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7543216821899018241",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543216821899018241",
+      "email": "rkondamudi@primusglobal.com",
+      "thread_id": "1a2bbd1e0a7501ba",
+      "message_id": "1a2bbd1e0a7501ba",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-28T14:13:44+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior Data Scientist \u2013 Optimization & Operations Research",
+      "matched_skill": "Machine Learning",
+      "resume_file": "resumes/generated/Adarsh_Bansal_DataScientist_de3b1f.docx",
+      "tailor_action": "create",
+      "subject": "Senior Data Scientist\u2026 (C2H, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7543206667065372672",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543206667065372672",
+      "email": "talentglobalacquisition@gmail.com",
+      "thread_id": "1a2bbd1e9bafb50f",
+      "message_id": "1a2bbd1e9bafb50f",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-28T14:13:46+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "CUDA Engineering Expert",
+      "matched_skill": "C++",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "CUDA Engineering Expert (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 85
     }
   ],
   "manual_listed": [
@@ -32994,6 +33058,18 @@
     {
       "id": "urn:li:activity:7543104425641287680",
       "ts": "2026-12-28T06:20:00.175313+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543222636957470720",
+      "ts": "2026-12-28T08:43:10.607022+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543206323593621504",
+      "ts": "2026-12-28T08:43:10.607022+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543210640040148993",
+      "ts": "2026-12-28T08:43:10.607022+00:00"
     }
   ]
 }
