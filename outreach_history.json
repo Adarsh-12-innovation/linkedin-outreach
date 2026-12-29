@@ -2525,7 +2525,11 @@
     "urn:li:activity:7543379320396816384",
     "urn:li:activity:7543573529234030592",
     "urn:li:activity:7543561632086679552",
-    "urn:li:activity:7543551865020649473"
+    "urn:li:activity:7543551865020649473",
+    "urn:li:activity:7543594266149908481",
+    "urn:li:activity:7543590213508419584",
+    "urn:li:activity:7543586363275907072",
+    "urn:li:activity:7543585774366195713"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3899,7 +3903,8 @@
     "harsh.h@gvrinfotek.com",
     "parker@narveetech.com",
     "vishal.kumar@scaleupally.io",
-    "swathi.s@xevyte.com"
+    "swathi.s@xevyte.com",
+    "info@kraftnext.com"
   ],
   "contacted_details": [
     {
@@ -32300,7 +32305,7 @@
       "email": "sushil.das@staffingine.com",
       "thread_id": "1a2bbd1d99ae8c98",
       "message_id": "1a2bbd1d99ae8c98",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T14:13:42+05:30",
       "v2": true,
@@ -32311,7 +32316,9 @@
       "tailor_action": "use",
       "subject": "AI Solution Architect \u2013 LLM\u2026 (C2H, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-29T16:55:52+05:30",
+      "followup_message_id": "1a2c18cb0d9f0fdc"
     },
     {
       "urn": "urn:li:activity:7543216821899018241",
@@ -32319,7 +32326,7 @@
       "email": "rkondamudi@primusglobal.com",
       "thread_id": "1a2bbd1e0a7501ba",
       "message_id": "1a2bbd1e0a7501ba",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T14:13:44+05:30",
       "v2": true,
@@ -32330,7 +32337,9 @@
       "tailor_action": "create",
       "subject": "Senior Data Scientist\u2026 (C2H, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-29T16:55:54+05:30",
+      "followup_message_id": "1a2c18cb8681fb7c"
     },
     {
       "urn": "urn:li:activity:7543206667065372672",
@@ -32338,7 +32347,7 @@
       "email": "talentglobalacquisition@gmail.com",
       "thread_id": "1a2bbd1e9bafb50f",
       "message_id": "1a2bbd1e9bafb50f",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T14:13:46+05:30",
       "v2": true,
@@ -32598,6 +32607,82 @@
       "subject": "Principal Application\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
       "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7543594266149908481",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543594266149908481",
+      "email": "sahil@sapmindsconsulting.com",
+      "thread_id": "1a2c18c8fd7381a8",
+      "message_id": "1a2c18c8fd7381a8",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-29T16:55:44+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI Architect",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIArchitect_d15b7e.docx",
+      "tailor_action": "create",
+      "subject": "AI Architect (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIArchitect_Resume.docx",
+      "fit_score": 90
+    },
+    {
+      "urn": "urn:li:activity:7543590213508419584",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543590213508419584",
+      "email": "pragya.d@sapmindsconsulting.com",
+      "thread_id": "1a2c18c973a5c6a6",
+      "message_id": "1a2c18c973a5c6a6",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-29T16:55:46+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior AI Architect / Agentic AI Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx",
+      "tailor_action": "use",
+      "subject": "Senior AI Architect / Agentic\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7543586363275907072",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543586363275907072",
+      "email": "nandini.g@sapmindsconsulting.com",
+      "thread_id": "1a2c18c9f713161d",
+      "message_id": "1a2c18c9f713161d",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-29T16:55:48+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Senior AI Architect / Agentic AI Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/Adarsh_Bansal_GenAI_Conversational_AI_Engineer.docx",
+      "tailor_action": "use",
+      "subject": "Senior AI Architect / Agentic\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AgenticAIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7543585774366195713",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543585774366195713",
+      "email": "info@kraftnext.com",
+      "thread_id": "1a2c18ca76077ae2",
+      "message_id": "1a2c18ca76077ae2",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-29T16:55:50+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Lead Technical Consultant (GCP Data Platforms)",
+      "matched_skill": "GCP",
+      "resume_file": "resumes/Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf",
+      "tailor_action": "use",
+      "subject": "Lead Technical Consultant\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_CV_2026_CTM_SAPCRM.pdf",
+      "fit_score": 90
     }
   ],
   "manual_listed": [
@@ -33404,6 +33489,34 @@
     {
       "id": "urn:li:activity:7543558882095243265",
       "ts": "2026-12-29T07:23:08.878210+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543616424217477120",
+      "ts": "2026-12-29T11:25:19.425958+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543631381436895233",
+      "ts": "2026-12-29T11:25:19.425958+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543635711854288896",
+      "ts": "2026-12-29T11:25:19.425958+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543628492077391872",
+      "ts": "2026-12-29T11:25:19.425958+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543609270806827008",
+      "ts": "2026-12-29T11:25:19.425958+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543624846828769281",
+      "ts": "2026-12-29T11:25:19.425958+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543610114889641984",
+      "ts": "2026-12-29T11:25:19.425958+00:00"
     }
   ]
 }
