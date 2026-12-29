@@ -242,6 +242,11 @@
   "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|Data Engineering|Terraform|dbt#Data Engineer": {
     "file": "resumes/generated/Adarsh_Bansal_DataEngineer_9066fb.docx",
     "created": "2026-12-29T07:23:12+00:00",
+    "uses": 1
+  },
+  "Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest|Agile|BigQuery|Java#": {
+    "file": "resumes/generated/Adarsh_Bansal_AI_ML_0a6697.docx",
+    "created": "2026-12-29T07:23:59+00:00",
     "uses": 0
   }
 }
