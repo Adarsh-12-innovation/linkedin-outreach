@@ -32367,7 +32367,7 @@
       "email": "contact@workflyersolutions.com",
       "thread_id": "1a2bc6d6aca45b88",
       "message_id": "1a2bc6d6aca45b88",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T17:03:38+05:30",
       "v2": true,
@@ -32378,7 +32378,9 @@
       "tailor_action": "use",
       "subject": "Senior AI Research Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-29T19:53:31+05:30",
+      "followup_message_id": "1a2c22f5554982e5"
     },
     {
       "urn": "urn:li:activity:7543256213862555648",
@@ -32386,7 +32388,7 @@
       "email": "nupur@pinakinkantha.com",
       "thread_id": "1a2bc6d735827cad",
       "message_id": "1a2bc6d735827cad",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T17:03:40+05:30",
       "v2": true,
@@ -32397,7 +32399,9 @@
       "tailor_action": "use",
       "subject": "Generative AI (GenAI)\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_GenAIEngineer_Resume.docx",
-      "fit_score": 98
+      "fit_score": 98,
+      "followup_timestamp": "2026-12-29T19:53:33+05:30",
+      "followup_message_id": "1a2c22f5d5b6ca44"
     },
     {
       "urn": "urn:li:activity:7543265557631090688",
@@ -32405,7 +32409,7 @@
       "email": "hiring.antima@gmail.com",
       "thread_id": "1a2bc6d7bb4dffc7",
       "message_id": "1a2bc6d7bb4dffc7",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T17:03:42+05:30",
       "v2": true,
@@ -32416,7 +32420,9 @@
       "tailor_action": "use",
       "subject": "Data Scientist / ML Engineer (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-29T19:53:35+05:30",
+      "followup_message_id": "1a2c22f66bfa8990"
     },
     {
       "urn": "urn:li:activity:7543270986255847424",
@@ -32424,7 +32430,7 @@
       "email": "karthikp@digiquadsolutions.com",
       "thread_id": "1a2bc6d83e2867b0",
       "message_id": "1a2bc6d83e2867b0",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T17:03:44+05:30",
       "v2": true,
@@ -32435,7 +32441,9 @@
       "tailor_action": "create",
       "subject": "Senior Python Software\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 85
+      "fit_score": 85,
+      "followup_timestamp": "2026-12-29T19:53:37+05:30",
+      "followup_message_id": "1a2c22f6e019915d"
     },
     {
       "urn": "urn:li:activity:7543262715989868544",
@@ -32443,7 +32451,7 @@
       "email": "hr@agnotic.com",
       "thread_id": "1a2bc6d894dbae3c",
       "message_id": "1a2bc6d894dbae3c",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T17:03:46+05:30",
       "v2": true,
@@ -32454,7 +32462,9 @@
       "tailor_action": "use",
       "subject": "AI Developer / Full-Stack\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-29T19:53:40+05:30",
+      "followup_message_id": "1a2c22f77384d044"
     },
     {
       "urn": "urn:li:activity:7543257369598709761",
@@ -32462,7 +32472,7 @@
       "email": "micolla@getrosoft.com",
       "thread_id": "1a2bc6d92efa233d",
       "message_id": "1a2bc6d92efa233d",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-28T17:03:48+05:30",
       "v2": true,
@@ -32473,7 +32483,9 @@
       "tailor_action": "use",
       "subject": "Microsoft Fabric Architect\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
-      "fit_score": 85
+      "fit_score": 85,
+      "followup_timestamp": "2026-12-29T19:53:42+05:30",
+      "followup_message_id": "1a2c22f812fe7875"
     },
     {
       "urn": "urn:li:activity:7543246121792323584",
@@ -33517,6 +33529,14 @@
     {
       "id": "urn:li:activity:7543610114889641984",
       "ts": "2026-12-29T11:25:19.425958+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543672610438635520",
+      "ts": "2026-12-29T14:23:28.736813+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543673441170812928",
+      "ts": "2026-12-29T14:23:28.736813+00:00"
     }
   ]
 }
