@@ -2539,7 +2539,11 @@
     "urn:li:activity:7543921186934710272",
     "urn:li:activity:7543940049722265600",
     "urn:li:activity:7543914060396986368",
-    "urn:li:activity:7543922288379707392"
+    "urn:li:activity:7543922288379707392",
+    "urn:li:activity:7543970202493980673",
+    "urn:li:activity:7543967617460523008",
+    "urn:li:activity:7543963895292448769",
+    "urn:li:activity:7543976076335812608"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3918,7 +3922,10 @@
     "manoj@inteliroute.net",
     "mamta@arkhyatech.com",
     "suryasri.velpula@braceinfotech.com",
-    "info@culturafi.com"
+    "info@culturafi.com",
+    "hr@nexdraco.com",
+    "aniket.sharma@trbitix.com",
+    "hr@trbitix.com"
   ],
   "contacted_details": [
     {
@@ -32499,7 +32506,8 @@
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
       "fit_score": 85,
       "followup_timestamp": "2026-12-29T19:53:42+05:30",
-      "followup_message_id": "1a2c22f812fe7875"
+      "followup_message_id": "1a2c22f812fe7875",
+      "reply_class": "negative"
     },
     {
       "urn": "urn:li:activity:7543246121792323584",
@@ -32853,7 +32861,8 @@
       "tailor_action": "use",
       "subject": "Data Scientist (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
-      "fit_score": 85
+      "fit_score": 85,
+      "reply_class": "positive"
     },
     {
       "urn": "urn:li:activity:7543940049722265600",
@@ -32892,6 +32901,63 @@
       "subject": "Senior AWS Developer \u2013 AI Agents (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
       "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7543970202493980673",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543970202493980673",
+      "email": "hr@nexdraco.com",
+      "thread_id": "1a2c6ab6cc733f09",
+      "message_id": "1a2c6ab6cc733f09",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-30T16:47:33+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "AI Engineer / Platform AI Engineer / DevOps SRE AI Engineer / Forward Deployed Engineer",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/generated/Adarsh_Bansal_AIEngineer_3ae5e0.docx",
+      "tailor_action": "use",
+      "subject": "AI Engineer / Platform AI\u2026 (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 95
+    },
+    {
+      "urn": "urn:li:activity:7543967617460523008",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543967617460523008",
+      "email": "aniket.sharma@trbitix.com",
+      "thread_id": "1a2c6ab75fd48bf2",
+      "message_id": "1a2c6ab75fd48bf2",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-30T16:47:35+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "DevOps & Security Engineer \u2013 Semantic & AI Platforms",
+      "matched_skill": "AWS",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "DevOps & Security Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
+      "fit_score": 75
+    },
+    {
+      "urn": "urn:li:activity:7543963895292448769",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543963895292448769",
+      "email": "hr@trbitix.com",
+      "thread_id": "1a2c6ab7ba8212cc",
+      "message_id": "1a2c6ab7ba8212cc",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-30T16:47:37+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "Enterprise Semantic Layer / Ontology Architect",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "Enterprise Semantic Layer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 90
     }
   ],
   "manual_listed": [
@@ -33790,6 +33856,38 @@
     {
       "id": "urn:li:activity:7543918801969659904",
       "ts": "2026-12-30T08:25:40.028314+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543995991281176576",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543966827748483072",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543975433197887488",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543971685276999680",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543964461167054848",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543964343491702784",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543990057548976128",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
+    },
+    {
+      "id": "urn:li:activity:7543992269998313472",
+      "ts": "2026-12-30T11:16:46.067212+00:00"
     }
   ]
 }
