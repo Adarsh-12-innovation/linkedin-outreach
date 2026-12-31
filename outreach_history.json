@@ -2546,7 +2546,8 @@
     "urn:li:activity:7543976076335812608",
     "urn:li:activity:7544289133200990209",
     "urn:li:activity:7544069493698924545",
-    "urn:li:activity:7544054855049551872"
+    "urn:li:activity:7544054855049551872",
+    "urn:li:activity:7544342159903125504"
   ],
   "contacted_emails": [
     "sujith.g@eniacsys.com",
@@ -3930,7 +3931,8 @@
     "aniket.sharma@trbitix.com",
     "hr@trbitix.com",
     "pallavi.giri@appzime.com",
-    "vidhi@rampwork.dev"
+    "vidhi@rampwork.dev",
+    "sales@mitrahsoft.com"
   ],
   "contacted_details": [
     {
@@ -32934,7 +32936,7 @@
       "email": "hr@nexdraco.com",
       "thread_id": "1a2c6ab6cc733f09",
       "message_id": "1a2c6ab6cc733f09",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-30T16:47:33+05:30",
       "v2": true,
@@ -32945,7 +32947,9 @@
       "tailor_action": "use",
       "subject": "AI Engineer / Platform AI\u2026 (Freelance, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 95
+      "fit_score": 95,
+      "followup_timestamp": "2026-12-31T17:22:58+05:30",
+      "followup_message_id": "1a2cbf2359d497b3"
     },
     {
       "urn": "urn:li:activity:7543967617460523008",
@@ -32953,7 +32957,7 @@
       "email": "aniket.sharma@trbitix.com",
       "thread_id": "1a2c6ab75fd48bf2",
       "message_id": "1a2c6ab75fd48bf2",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-30T16:47:35+05:30",
       "v2": true,
@@ -32964,7 +32968,9 @@
       "tailor_action": "use",
       "subject": "DevOps & Security Engineer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AIEngineer_Resume.docx",
-      "fit_score": 75
+      "fit_score": 75,
+      "followup_timestamp": "2026-12-31T17:23:01+05:30",
+      "followup_message_id": "1a2cbf23ecde7e89"
     },
     {
       "urn": "urn:li:activity:7543963895292448769",
@@ -32972,7 +32978,7 @@
       "email": "hr@trbitix.com",
       "thread_id": "1a2c6ab7ba8212cc",
       "message_id": "1a2c6ab7ba8212cc",
-      "followed_up": false,
+      "followed_up": true,
       "source": "linkedin",
       "timestamp": "2026-12-30T16:47:37+05:30",
       "v2": true,
@@ -32983,7 +32989,9 @@
       "tailor_action": "use",
       "subject": "Enterprise Semantic Layer\u2026 (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
-      "fit_score": 90
+      "fit_score": 90,
+      "followup_timestamp": "2026-12-31T17:23:04+05:30",
+      "followup_message_id": "1a2cbf249bc38cf2"
     },
     {
       "urn": "urn:li:activity:7544289133200990209",
@@ -33041,6 +33049,25 @@
       "subject": "Data Scientist (Contract, Remote) \u2014 7 yrs | Immediate joiner",
       "attach_name": "Adarsh_Bansal_DataScientist_Resume.docx",
       "fit_score": 85
+    },
+    {
+      "urn": "urn:li:activity:7544342159903125504",
+      "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544342159903125504",
+      "email": "sales@mitrahsoft.com",
+      "thread_id": "1a2cbf229a7cdbf2",
+      "message_id": "1a2cbf229a7cdbf2",
+      "followed_up": false,
+      "source": "linkedin",
+      "timestamp": "2026-12-31T17:22:55+05:30",
+      "v2": true,
+      "kind": "new",
+      "role_title": "IT Staffing & Technology Partner",
+      "matched_skill": "Agentic AI",
+      "resume_file": "resumes/Adarsh_Bansal_ML_GenAI_Agentic_AI_Latest.docx",
+      "tailor_action": "use",
+      "subject": "IT Staffing & Technology Partner (Contract, India) \u2014 7 yrs | Immediate joiner",
+      "attach_name": "Adarsh_Bansal_AI_ML_Resume.docx",
+      "fit_score": 75
     }
   ],
   "manual_listed": [
@@ -34047,6 +34074,30 @@
     {
       "id": "urn:li:activity:7544315194945032193",
       "ts": "2026-12-31T09:04:18.736556+00:00"
+    },
+    {
+      "id": "urn:li:activity:7544345814593208320",
+      "ts": "2026-12-31T11:52:47.687547+00:00"
+    },
+    {
+      "id": "urn:li:activity:7544337939565076480",
+      "ts": "2026-12-31T11:52:47.687547+00:00"
+    },
+    {
+      "id": "urn:li:activity:7544326602889887744",
+      "ts": "2026-12-31T11:52:47.687547+00:00"
+    },
+    {
+      "id": "urn:li:activity:7544330268979986432",
+      "ts": "2026-12-31T11:52:47.687547+00:00"
+    },
+    {
+      "id": "urn:li:activity:7544341624638840833",
+      "ts": "2026-12-31T11:52:47.687547+00:00"
+    },
+    {
+      "id": "urn:li:activity:7544330275950977024",
+      "ts": "2026-12-31T11:52:47.687547+00:00"
     }
   ]
 }
